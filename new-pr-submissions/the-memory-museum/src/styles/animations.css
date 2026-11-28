@@ -1,0 +1,52 @@
+/* ─── The Memory Museum · Atmospheric & Cinematic Animations ────────────── */
+
+/* Ambient Breathing Environment */
+@keyframes ambientBreathing {
+  0% { transform: scale(1) translate(0, 0); }
+  50% { transform: scale(1.025) translate(-0.35%, -0.2%); }
+  100% { transform: scale(1) translate(0, 0); }
+}
+
+/* Floating Magical Motes / Golden Dust */
+@keyframes magicalFloat {
+  0% {
+    transform: translateY(0px) translateX(0px) scale(0.85);
+  }
+  33% {
+    transform: translateY(-28px) translateX(10px) scale(1.15);
+  }
+  66% {
+    transform: translateY(-56px) translateX(-8px) scale(0.9);
+  }
+  100% {
+    transform: translateY(-90px) translateX(12px) scale(0.7);
+    opacity: 0;
+  }
+}
+
+/* Lantern Sconce Pulsing Glow */
+@keyframes lanternPulse {
+  0% { opacity: 0.65; transform: scale(0.94); }
+  50% { opacity: 0.95; transform: scale(1.1); }
+  100% { opacity: 0.7; transform: scale(0.97); }
+}
+
+/* Golden Shimmer Shine across buttons */
+@keyframes buttonShimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Camera Entrance Push into the Doorway */
+.camera-entering {
+  transform: scale(1.38) translate(3%, -3%) !important;
+  filter: brightness(1.22) contrast(1.08);
+  transition: transform 1.55s cubic-bezier(0.25, 0.85, 0.25, 1), filter 1.4s ease;
+}
+
+/* Smooth Fade and Slide Out for UI Panels */
+.panel-fade-out {
+  opacity: 0 !important;
+  transform: translateY(20px) scale(0.96) !important;
+  transition: opacity 0.45s ease, transform 0.5s ease;
+}
