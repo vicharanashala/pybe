@@ -1,0 +1,964 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   Full-Screen Learning Presentation Styles
+   Light, luxurious museum aesthetic with prominent, easy-to-read educational cards
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* Viewport stage container */
+.fsl-viewport {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--pearl-soft, #FDF9FF);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Background museum gallery */
+.fsl-bg-wrapper {
+  position: absolute;
+  top: 64px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: calc(100% - 64px);
+  overflow: hidden;
+  z-index: 1;
+}
+
+.fsl-bg-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+}
+
+.fsl-lighting-grade {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 45% 45%, rgba(255, 251, 255, 0.08) 0%, rgba(237, 226, 247, 0.12) 100%);
+  pointer-events: none;
+}
+
+/* Floating soft dust motes */
+.fsl-particles-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  overflow: hidden;
+}
+
+.fsl-particle {
+  position: absolute;
+  background: radial-gradient(circle, #FFF2BA 0%, #E7C77A 70%, transparent 100%);
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(231, 199, 122, 0.6);
+  animation: fslFloat linear infinite;
+}
+
+@keyframes fslFloat {
+  0% { transform: translateY(-10px) translateX(0) scale(0.8); opacity: 0; }
+  20% { opacity: 0.7; }
+  80% { opacity: 0.6; }
+  100% { transform: translateY(120px) translateX(12px) scale(1.1); opacity: 0; }
+}
+
+/* Characters on bottom-left */
+.fsl-characters-stage {
+  position: absolute;
+  bottom: clamp(14px, 2.2vh, 28px);
+  left: clamp(16px, 2.5vw, 40px);
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(8px, 1.2vw, 16px);
+  z-index: 15;
+  pointer-events: none;
+}
+
+.fsl-mira-art {
+  width: clamp(120px, 12vw, 160px);
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 18px rgba(64, 48, 77, 0.22));
+}
+
+.fsl-explorer-art {
+  width: clamp(105px, 10vw, 140px);
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 18px rgba(64, 48, 77, 0.22));
+  margin-bottom: clamp(2px, 0.8vh, 6px);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   Prominent Presentation Card (Center Stage or Side Card)
+   ══════════════════════════════════════════════════════════════════════════ */
+.fsl-stage-container {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -50%);
+  width: min(1080px, 86vw);
+  max-height: min(88vh, calc(100vh - 105px));
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Side Card Layout Variant: Keeps Antique Notebook & Both Labels Uncovered */
+.fsl-stage-container.fsl-layout-side {
+  left: auto;
+  right: clamp(24px, 3.2vw, 56px);
+  top: calc(50% + 22px);
+  transform: translateY(-50%);
+  width: clamp(400px, 36vw, 520px);
+  max-height: min(86vh, calc(100vh - 120px));
+}
+
+.fsl-stage-container.fsl-layout-side.fsl-step3-active {
+  width: clamp(520px, 45vw, 680px);
+}
+
+.fsl-stage-container.fsl-layout-side .fsl-presentation-card {
+  padding: clamp(20px, 2.5vh, 28px) clamp(22px, 2.5vw, 32px);
+  border-radius: var(--radius-xl, 26px);
+}
+
+.fsl-presentation-card {
+  position: relative;
+  width: 100%;
+  background: linear-gradient(178deg, var(--pearl-white) 0%, var(--pearl-soft) 60%, var(--lavender-surface) 100%);
+  border: 2px solid var(--border-lavender);
+  border-radius: 28px;
+  padding: clamp(24px, 2.8vh, 34px) clamp(26px, 3vw, 40px);
+  box-shadow:
+    0 18px 50px rgba(64, 48, 77, 0.1),
+    0 2px 8px rgba(128, 82, 173, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  overflow-y: auto;
+  max-height: min(86vh, calc(100vh - 110px));
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-lavender) transparent;
+  animation: fslCardFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fslCardFadeIn {
+  0% { opacity: 0; transform: translateY(12px) scale(0.99); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Frame border decoration */
+.fsl-frame-border {
+  position: absolute;
+  inset: 6px;
+  border: 1px dashed rgba(198, 165, 232, 0.45);
+  border-radius: 22px;
+  pointer-events: none;
+}
+
+.fsl-card-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 1.8vh, 20px);
+}
+
+/* ── Top Header Section ── */
+.fsl-card-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.fsl-mystery-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--purple-deep);
+  background: var(--lavender-pale);
+  border: 1px solid var(--border-lavender);
+  padding: 4px 14px;
+  border-radius: 9999px;
+}
+
+.fsl-card-title {
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 2.5vw, 36px);
+  font-weight: 700;
+  color: var(--text-plum-deep);
+  margin: 0;
+  line-height: 1.25;
+}
+
+/* Step 3 Header with Mira Profile & Concept Tag */
+.fsl-step3-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-bottom: 1.5px solid var(--border-lavender);
+  padding-bottom: 12px;
+}
+
+.fsl-speaker-meta-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.fsl-speaker-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--purple-secondary);
+  box-shadow: 0 2px 8px rgba(128, 82, 173, 0.2);
+  object-fit: cover;
+}
+
+.fsl-step3-title {
+  font-family: var(--font-serif);
+  font-size: clamp(22px, 1.8vw, 26px);
+  font-weight: 700;
+  color: var(--text-plum-deep);
+  margin: 0;
+}
+
+.fsl-concept-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--purple-deep);
+  background: var(--lavender-pale);
+  border: 1.5px solid var(--lavender-primary);
+  padding: 5px 14px;
+  border-radius: 9999px;
+}
+
+.fsl-step3-subtitle {
+  font-family: var(--font-sans);
+  font-size: clamp(15px, 1.1vw, 17px);
+  color: var(--text-muted);
+  margin: 0;
+  line-height: 1.5;
+  text-align: center;
+  width: 100%;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   STEP 1: STORY SITUATION & EXPLANATION
+   ══════════════════════════════════════════════════════════════════════════ */
+.fsl-step1-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(14px, 1.8vh, 20px);
+  width: 100%;
+}
+
+.fsl-illustration-frame {
+  width: 100%;
+  min-height: auto;
+  background: var(--lavender-surface);
+  border: 1.5px solid var(--border-lavender);
+  border-radius: 18px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 1px 4px rgba(64, 48, 77, 0.04);
+}
+
+.fsl-explanation-banner {
+  width: 100%;
+  background: var(--lavender-surface);
+  border: 1.5px solid var(--border-lavender);
+  border-radius: 16px;
+  padding: 12px 18px;
+  text-align: center;
+  box-shadow: 0 4px 14px rgba(128, 82, 173, 0.08);
+}
+
+.fsl-explanation-banner p {
+  font-family: var(--font-sans);
+  font-size: clamp(15.5px, 1.15vw, 17.5px);
+  color: #493653;
+  margin: 0;
+  line-height: 1.55;
+  font-weight: 500;
+}
+
+.fsl-highlight-pill {
+  display: inline-block;
+  background: var(--lavender-pale);
+  color: var(--purple-deep);
+  border: 1px solid var(--lavender-primary);
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 8px;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   STEP 2: CONCEPT REVEAL ("What just happened?")
+   ══════════════════════════════════════════════════════════════════════════ */
+.fsl-step2-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: clamp(14px, 1.8vh, 20px);
+  width: 100%;
+  padding: 6px 8px;
+}
+
+.fsl-hero-concept-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--lavender-surface);
+  border: 2px solid var(--border-lavender);
+  border-radius: 9999px;
+  padding: 8px 24px;
+  box-shadow: 0 4px 16px rgba(128, 82, 173, 0.12);
+}
+
+.fsl-hero-icon {
+  font-size: 24px;
+}
+
+.fsl-hero-term {
+  font-family: var(--font-serif);
+  font-size: clamp(22px, 1.8vw, 28px);
+  font-weight: 700;
+  color: #493653;
+}
+
+.fsl-concept-explanation-text {
+  font-family: var(--font-sans);
+  font-size: clamp(15.5px, 1.15vw, 17.5px);
+  color: #493653;
+  max-width: 720px;
+  margin: 0;
+  line-height: 1.55;
+  font-weight: 500;
+}
+
+.fsl-key-idea-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  background: #FFFFFF;
+  border: 1.5px solid var(--border-lavender);
+  border-left: 4px solid var(--purple-deep);
+  border-radius: 16px;
+  padding: 12px 18px;
+  text-align: left;
+  box-shadow: 0 4px 14px rgba(64, 48, 77, 0.05);
+}
+
+.fsl-idea-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.fsl-idea-text {
+  font-family: var(--font-sans);
+  font-size: clamp(14px, 1vw, 15.5px);
+  color: #493653;
+  margin: 0;
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+.fsl-idea-text strong {
+  color: var(--purple-deep);
+  font-weight: 700;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   Step 1 Exhibit Focus Callout (The Mystery of Two Names)
+   ══════════════════════════════════════════════════════════════════════════ */
+.fsl-two-tags-badge-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: var(--lavender-surface);
+  border: 1.5px solid var(--border-lavender);
+  border-radius: 16px;
+  width: 100%;
+}
+
+.fsl-tag-callout-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.fsl-callout-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.fsl-tag-mini-chip {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--purple-deep);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.fsl-tag-name-display {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 700;
+  font-style: italic;
+  color: var(--text-plum-deep);
+  background: #FFFFFF;
+  border: 1.5px solid var(--border-lavender);
+  padding: 3px 14px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(64, 48, 77, 0.06);
+}
+
+.fsl-callout-arrow {
+  color: var(--purple-secondary);
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.fsl-callout-book-focus {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  background: var(--lavender-pale);
+  border: 1.5px solid var(--purple-deep);
+  padding: 6px 14px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(128, 82, 173, 0.15);
+}
+
+.fsl-book-badge-icon {
+  font-size: 18px;
+}
+
+.fsl-book-badge-label {
+  font-family: var(--font-serif);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--purple-deep);
+  letter-spacing: 0.02em;
+}
+
+.fsl-callout-subtext {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--text-muted);
+  text-align: center;
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   STEP 3: PYTHON CODE & VISUAL MEMORY MAP (SPACIOUS SIDE-BY-SIDE)
+   ══════════════════════════════════════════════════════════════════════════ */
+.fsl-step3-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  gap: clamp(16px, 2vw, 24px);
+  align-items: stretch;
+  width: 100%;
+}
+
+/* Code & Output Column */
+.fsl-code-column {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fsl-code-window {
+  background: #FFFFFF;
+  border: 1.5px solid rgba(210, 185, 145, 0.65);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(73, 56, 45, 0.06);
+}
+
+.fsl-window-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 14px;
+  background: #FBF7F0;
+  border-bottom: 1px solid rgba(210, 185, 145, 0.4);
+}
+
+.fsl-window-title {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #6B5543;
+}
+
+.fsl-window-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.fsl-window-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #D8CCBD;
+}
+
+.fsl-code-body {
+  margin: 0;
+  padding: 14px 16px;
+  font-family: 'Fira Code', 'Courier New', monospace;
+  font-size: clamp(14px, 1vw, 15.5px);
+  line-height: 1.65;
+  color: #33241A;
+  background: #FFFDF9;
+  white-space: pre-wrap;
+}
+
+.fsl-code-line {
+  display: flex;
+  gap: 14px;
+}
+
+.fsl-line-num {
+  color: #A89584;
+  font-size: 13px;
+  user-select: none;
+  min-width: 16px;
+  text-align: right;
+}
+
+/* Output window */
+.fsl-output-window {
+  background: var(--pearl-white);
+  border: 1.5px solid var(--border-lavender);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(128, 82, 173, 0.08);
+}
+
+.fsl-output-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: var(--lavender-pale);
+  border-bottom: 1px solid var(--border-lavender);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--purple-deep);
+}
+
+.fsl-output-body {
+  margin: 0;
+  padding: 10px 16px;
+  background: var(--lavender-surface);
+  font-family: 'Fira Code', 'Courier New', monospace;
+  font-size: clamp(14.5px, 1.05vw, 16px);
+  line-height: 1.55;
+  color: var(--text-plum-deep);
+  white-space: pre-wrap;
+}
+
+/* Visual Memory Map Column */
+.fsl-map-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.fsl-map-container {
+  flex: 1;
+  background: #FFFFFF;
+  border: 1.5px solid rgba(210, 185, 145, 0.65);
+  border-radius: 16px;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 16px rgba(73, 56, 45, 0.06);
+}
+
+.fsl-map-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 9px;
+  border-bottom: 1.5px solid rgba(220, 195, 150, 0.35);
+  margin-bottom: 12px;
+}
+
+.fsl-map-header-icon {
+  font-size: 15px;
+  color: #C89B3C;
+}
+
+.fsl-map-header-title {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #6B5543;
+}
+
+.fsl-map-viewport {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 150px;
+  padding: 6px 4px;
+}
+
+.fsl-info-callout {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  background: var(--lavender-surface);
+  border: 1px solid var(--border-lavender);
+  border-radius: 10px;
+  padding: 8px 14px;
+}
+
+.fsl-info-icon {
+  font-size: 15px;
+  color: var(--purple-deep);
+  flex-shrink: 0;
+}
+
+.fsl-info-text {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  color: #554437;
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   Footer Navigation Bar (Bottom Section)
+   ══════════════════════════════════════════════════════════════════════════ */
+.fsl-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1.5px solid rgba(220, 195, 150, 0.35);
+  gap: 16px;
+}
+
+.fsl-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  border-radius: 9999px;
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.fsl-btn-prev {
+  background: var(--pearl-white);
+  border: 1.5px solid var(--border-lavender);
+  color: var(--text-plum-deep);
+  box-shadow: 0 2px 8px rgba(64, 48, 77, 0.06);
+}
+
+.fsl-btn-prev:hover:not(:disabled) {
+  background: var(--lavender-pale);
+  border-color: var(--purple-secondary);
+  transform: translateY(-1px);
+}
+
+.fsl-btn-next-sage {
+  background: var(--purple-deep);
+  border: 1.5px solid var(--purple-hover);
+  color: var(--pearl-white);
+  box-shadow: 0 4px 14px rgba(128, 82, 173, 0.3);
+}
+
+.fsl-btn-next-sage:hover {
+  background: var(--purple-hover);
+  box-shadow: 0 6px 18px rgba(128, 82, 173, 0.4);
+  transform: translateY(-1px);
+}
+
+/* 3 Progress Dots */
+.fsl-progress-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fsl-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--lavender-pale);
+  border: 1px solid var(--border-lavender);
+  transition: all 0.25s ease;
+}
+
+.fsl-dot.fsl-dot-active {
+  width: 24px;
+  border-radius: 6px;
+  background: var(--purple-deep);
+  box-shadow: 0 0 10px rgba(128, 82, 173, 0.4);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   Step 1 & Step 3 Diagram & Illustration Components
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* Step 1 Illustrations */
+.fsl-illus-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  width: 100%;
+}
+
+.fsl-notebook-art {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.fsl-book-card {
+  width: 120px;
+  height: 140px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: 0 8px 24px rgba(73, 56, 45, 0.18), inset 0 2px 4px rgba(255, 255, 255, 0.4);
+  transition: transform 0.25s ease;
+}
+
+.fsl-book-brown {
+  background: linear-gradient(145deg, #7A4F2A 0%, #543216 100%);
+  border: 2px solid #C89B3C;
+}
+
+.fsl-book-blue {
+  background: linear-gradient(145deg, #2D6E7E 0%, #1B4550 100%);
+  border: 2px solid #64B5C6;
+}
+
+.fsl-book-label-tag {
+  background: #FFFDF8;
+  border: 1.5px solid #C89B3C;
+  color: #49382D;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 800;
+  padding: 4px 14px;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.fsl-book-name {
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #554437;
+}
+
+/* Step 3 Memory Maps */
+.fsl-map-diagram-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+}
+
+.fsl-map-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+}
+
+.fsl-var-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 60px;
+  padding: 7px 16px;
+  border-radius: 9999px;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 800;
+  box-shadow: 0 2px 8px rgba(73, 56, 45, 0.08);
+}
+
+.fsl-tag-lavender {
+  background: #F0E8F9;
+  border: 1.5px solid #8B7BB5;
+  color: #4A2E65;
+}
+
+.fsl-tag-green {
+  background: var(--lavender-pale);
+  border: 1.5px solid var(--purple-deep);
+  color: var(--purple-deep);
+}
+
+.fsl-tag-gold {
+  background: var(--pearl-soft);
+  border: 1.5px solid var(--gold-gentle);
+  color: var(--text-plum-deep);
+}
+
+.fsl-map-arrow {
+  color: var(--purple-secondary);
+  font-family: monospace;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.fsl-map-arrow.arrow-green {
+  color: var(--purple-deep);
+}
+
+.fsl-obj-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 16px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(64, 48, 77, 0.06);
+}
+
+.fsl-obj-lavender {
+  background: var(--lavender-surface);
+  border: 1.5px solid var(--border-lavender);
+}
+
+.fsl-obj-green {
+  background: var(--lavender-pale);
+  border: 1.5px solid var(--purple-secondary);
+}
+
+.fsl-obj-gold {
+  background: var(--pearl-soft);
+  border: 1.5px solid var(--gold-gentle);
+}
+
+.fsl-obj-category {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.fsl-obj-lavender .fsl-obj-category { color: var(--purple-deep); }
+.fsl-obj-green .fsl-obj-category { color: var(--purple-deep); }
+.fsl-obj-gold .fsl-obj-category { color: var(--gold-gentle); }
+
+.fsl-obj-val {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  font-weight: 800;
+  color: #33241A;
+}
+
+/* Converging tags diagram for Aliasing & Mutation */
+.fsl-converge-diagram {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.fsl-converge-tags {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.fsl-converge-svg {
+  width: 50px;
+  height: 70px;
+  flex-shrink: 0;
+}
+
+.fsl-converge-path {
+  fill: none;
+  stroke: #8B7BB5;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.fsl-converge-head {
+  fill: #8B7BB5;
+}
+
+/* Responsive Rules */
+@media (max-width: 900px) {
+  .fsl-stage-container {
+    width: calc(100vw - 24px);
+    top: 50%;
+  }
+
+  .fsl-presentation-card {
+    padding: 18px 16px;
+  }
+
+  .fsl-step3-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .fsl-characters-stage {
+    display: none;
+  }
+}
