@@ -1,6 +1,8 @@
 # Akbar & Birbal’s Royal Word Hunt
 
-> **Suggested repository / folder name:** `akbar-birbal-royal-word-hunt`
+Author: ARUNADITYA RAGURAMAN
+
+> **Suggested repository / folder name:** `regex-akbar-birbal-royal-word-hunt`
 
 **Akbar & Birbal’s Royal Word Hunt** is a zero-dependency, browser-based interactive learning app that introduces Python regular expressions (`re.findall()` and `re.search()`) through two short stories set in Akbar’s royal court.
 
