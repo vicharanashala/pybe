@@ -1,0 +1,100 @@
+/* ═══════════════════════════════════════════════════════════════════════════════
+   THE MEMORY MUSEUM · GLOBAL THEME: LAVENDER & PEARL
+   Design Tokens & Unified Global Palette
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── 1. Lavender & Pearl Foundation Tokens ── */
+  --pearl-white: #FFFBFF;              /* Pearl white: Clean surfaces & inputs */
+  --pearl-bg-soft: #FDF9FF;            /* Soft pearl background */
+  --lavender-surface: #F8F3FC;         /* Light lavender surface */
+  --lavender-pale: #EDE2F7;            /* Pale lavender */
+  --lavender-primary: #C6A5E8;         /* Primary lavender accent */
+  --purple-secondary: #A47ACB;         /* Secondary purple */
+  --purple-deep: #8052AD;              /* Deep purple: Primary buttons & selected states */
+  --purple-hover: #70449D;             /* Button hover purple */
+  --gold-gentle: #E5BD70;              /* Gentle gold: Subtle decorative details */
+  --text-plum-deep: #40304D;           /* Deep plum: High-contrast headings & body */
+  --text-muted: #75677F;               /* Muted text: Secondary info & hints */
+  --border-lavender: #E6D8F2;          /* Lavender borders: Panels, cards & dividers */
+
+  /* ── 1b. Question & Choice Readability Tokens ── */
+  --text-choice: #493653;              /* Dark purple / deep plum for all answer options */
+  --choice-card-bg: #FFFFFF;           /* White answer card background */
+  --choice-card-pale: #F8F2FC;         /* Very pale lavender card */
+  --choice-card-selected: #EDE0F8;     /* Soft lavender selected background */
+  --choice-border-selected: #8052AD;   /* Stronger purple border for selected answer */
+  --feedback-mint-bg: #EAF7EE;         /* Pale mint background for correct feedback */
+  --feedback-mint-border: #B8E6CB;     /* Mint border */
+  --feedback-green-text: #1B5E20;      /* Dark green text for correct feedback */
+  --feedback-blush-bg: #FFF5F4;        /* Soft blush background for incorrect feedback */
+  --feedback-blush-border: #F5C6CB;    /* Soft blush border */
+  --feedback-rust-text: #7D2E24;       /* Dark rust text for incorrect feedback */
+
+  /* ── 2. Semantic Theme Aliases for Cross-Scene Compatibility ── */
+  --museum-bg-ivory: var(--pearl-bg-soft);
+  --museum-bg-cream: var(--lavender-surface);
+  --museum-card-bg: var(--pearl-white);
+  --museum-card-white: var(--pearl-white);
+  --museum-card-border: var(--border-lavender);
+  --museum-card-border-subtle: rgba(230, 216, 242, 0.6);
+
+  --museum-bg-deep: var(--pearl-bg-soft);
+  --museum-bg-dark: var(--lavender-surface);
+  --museum-bg-panel: rgba(255, 251, 255, 0.96);
+  --museum-bg-panel-border: var(--border-lavender);
+
+  /* Primary Interactive Elements */
+  --accent-primary: var(--purple-deep);
+  --accent-primary-hover: var(--purple-hover);
+  --accent-primary-soft: var(--lavender-pale);
+  --accent-primary-glow: rgba(128, 82, 173, 0.28);
+
+  /* Secondary Accents */
+  --accent-lavender: var(--lavender-primary);
+  --accent-lavender-soft: var(--lavender-pale);
+  --accent-lavender-bg: var(--lavender-surface);
+  --accent-purple: var(--purple-deep);
+  --accent-purple-light: var(--purple-secondary);
+
+  /* Legacy Sage Green mapped to Gentle Lavender-Purple or Soft Botanical */
+  --accent-sage: var(--purple-deep);
+  --accent-sage-soft: var(--purple-secondary);
+  --accent-sage-bg: var(--lavender-surface);
+
+  /* Gentle Gold Decor (Used sparingly for refined museum touches) */
+  --accent-gold: var(--gold-gentle);
+  --accent-gold-deep: #D4A359;
+  --accent-gold-soft: #FBF4E4;
+  --gold-glow: rgba(229, 189, 112, 0.45);
+
+  /* Typography Tokens */
+  --text-main: var(--text-plum-deep);
+  --text-secondary: var(--text-muted);
+  --text-subtle: #988AA1;
+  --text-parchment-white: var(--text-plum-deep);
+  --text-parchment-soft: #554465;
+  --text-parchment-muted: var(--text-muted);
+  --text-parchment-subtle: #988AA1;
+
+  /* Fonts */
+  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'DM Mono', 'Fira Code', 'Courier New', monospace;
+
+  /* Border Radii */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 26px;
+  --radius-pill: 9999px;
+
+  /* Soft Shadows */
+  --shadow-subtle: 0 4px 16px rgba(64, 48, 77, 0.06);
+  --shadow-card: 0 16px 44px rgba(64, 48, 77, 0.08), 0 2px 8px rgba(0, 0, 0, 0.03);
+  --shadow-dramatic: 0 24px 60px rgba(64, 48, 77, 0.15);
+  --shadow-button: 0 4px 16px rgba(128, 82, 173, 0.35), 0 2px 6px rgba(0, 0, 0, 0.06);
+  --shadow-button-hover: 0 6px 22px rgba(112, 68, 157, 0.45), 0 2px 8px rgba(0, 0, 0, 0.1);
+  --glow-lavender: 0 0 24px rgba(198, 165, 232, 0.4);
+}

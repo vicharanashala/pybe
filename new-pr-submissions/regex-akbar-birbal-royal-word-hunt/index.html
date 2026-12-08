@@ -1,0 +1,46 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Akbar &amp; Birbal’s Royal Word Hunt</title>
+  <link rel="stylesheet" href="./style.css?v=3" />
+</head>
+<body>
+  <main>
+    <header><button id="global-back" class="global-back hide" type="button">← Back to stories</button><span>AKBAR &amp; BIRBAL</span><span>A SMALL PYTHON LESSON</span></header>
+    <section id="home" class="card home">
+      <p class="tag">WELCOME TO THE ROYAL COURT</p>
+      <h1>What should Birbal look for?</h1>
+      <p>Choose a mission. Akbar will explain it with a story, then we’ll see how Python does it.</p>
+      <div class="missions">
+        <button class="mission" data-mission="all"><span class="icon">🐎</span><b>Find every match</b><small>Birbal checks every horse and collects all its seal numbers.</small><span class="go">Choose this mission →</span></button>
+        <button class="mission" data-mission="first"><span class="icon">🏃</span><b>Find the first match</b><small>Birbal watches the road and reports the first messenger to arrive.</small><span class="go">Choose this mission →</span></button>
+      </div>
+    </section>
+
+    <section id="story" class="card hide">
+      <p class="tag" id="story-tag">FIRST, THE STORY</p><h2 id="story-title"></h2><p id="story-text"></p>
+      <div class="scroll" id="story-scroll"></div><div class="rule" id="story-rule"></div>
+      <div class="your-turn"><p class="tag">YOUR TURN</p><h2 id="quiz-title"></h2><label id="quiz-instructions" for="quiz-answer">Enter your answer:</label><input id="quiz-answer" class="answer-input" type="text" autocomplete="off" /><p id="quiz-result" aria-live="polite"></p></div>
+      <div class="nav-buttons"><button id="story-back" class="secondary">Back to mission choices</button><button id="quiz-next">Check my answer</button></div>
+    </section>
+    <section id="concept" class="card hide"><p class="tag">THINK ABOUT THE CODE</p><h2 id="concept-title"></h2><p id="concept-question"></p><div id="concept-basic" class="concept-reveal hide"></div><div id="concept-text" class="concept-reveal hide"></div><div class="nav-buttons"><button id="concept-back" class="secondary">Back to story and answer</button><button id="concept-next">Reveal a Python approach</button></div></section>
+    <section id="lesson" class="hide">
+      <div class="lesson-title"><p class="tag">NOW WATCH THE STORY BECOME CODE</p><h2 id="lesson-title"></h2><p>Use the buttons to follow each step in Birbal’s story and the Python code.</p></div>
+      <div class="columns">
+        <article class="card scene"><p class="tag">THE ROYAL MESSAGE</p><div class="scroll" id="scroll"></div>
+          <div class="people"><div><span>👑</span><b>Akbar</b><small id="akbar-says"></small></div><div id="birbal"><span>🧔🏽</span><b>Birbal</b><small id="birbal-says">Ready.</small></div></div>
+          <p class="answer"><b>Birbal reports:</b><br /><small id="result-reason">Waiting for Birbal to check the report.</small><br /><code id="result">Not yet</code></p>
+        </article>
+        <article class="card code"><p class="tag">THE PYTHON</p><pre id="code"></pre><div id="explain" class="explain"></div></article>
+      </div>
+      <div class="controls card"><div><p class="tag" id="counter"></p><p id="lesson-says"></p></div><div class="nav-buttons"><button id="lesson-back" class="secondary">Previous step</button><button id="next">Next step</button></div></div>
+      <section id="practice" class="card hide"><p class="tag">YOUR CODING CHALLENGE</p><h2 id="practice-title"></h2><p id="practice-question"></p><div id="sample-io" class="sample-io hide"></div><div class="challenge"><div class="editor-top"><span class="file-tab">solution.py</span><span class="editor-language">PYTHON</span><button class="plain" id="starter">Restore starter code</button></div><label class="sr-only" for="editor">Write your Python function</label><textarea id="editor" spellcheck="false" aria-label="Python code editor" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea><div class="editor-actions"><span>Auto-indent on Enter · Tab inserts spaces</span><button id="try">Check solution</button></div></div><div id="run-output" class="output hide" aria-live="polite"></div><p id="try-result" class="feedback" aria-live="polite"></p><details><summary>Need a hint?</summary><p id="hint-text"></p></details></section>
+      <footer>A story first. One small piece of code at a time.</footer>
+    </section>
+  </main>
+  <script src="./script.js?v=9"></script>
+</body>
+</html>
+

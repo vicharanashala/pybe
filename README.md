@@ -1,14 +1,15 @@
-> Local-only policy (17 November 2026): external LLM transports, provider SDKs, cloud-generation developer utilities, and AI image requests have been removed. Feedback uses local rules or authored lesson text. Cloud-only generation tools are explicitly unavailable; stored studies and their original visual designs remain. Normal localhost APIs, package downloads, fonts, and Python runtime downloads are separate from this policy. `npm test` includes a guard against reintroducing model calls.
+> Local-only policy (17 November 2026): external LLM transports, provider SDKs, cloud-generation developer utilities, and AI image requests have been removed. Feedback uses local rules or authored lesson text. Cloud-only generation tools are explicitly unavailable; stored studies remain. The current refactor standardizes visual designs while retaining the authored learning content. Normal localhost APIs, package downloads, fonts, and Python runtime downloads are separate from this policy. `npm test` includes a guard against reintroducing model calls.
 
-# PyBe — original Python case studies
+# PyBe — Python through stories
 
-The main library uses warm white and orange and organizes the original student submissions by concept. Case studies keep their submitted colors, layout, interactions, and learning sequence.
+PyBe is an interactive platform that teaches Python through stories and case studies. Learners might investigate an airplane mystery, manage a royal kitchen, or explore a magical world. Each story invites them to make decisions, experiment, and solve problems before revealing the Python concepts and syntax behind their actions. The collection covers variables, loops, data structures, functions, object-oriented programming, exceptions, and more. Learners can choose different stories for the same concept, with activities, simulations, and coding exercises that suit each narrative. PyBe makes programming approachable and memorable by helping learners understand the purpose of code through exploration, feedback, and practice.
 
 ## Run locally
 
-Requires Node.js 18+ and npm. From the directory where you downloaded or cloned this repository, run:
+Requires Node.js 20+ and npm. From the directory where you downloaded or cloned this repository, run:
 
 ```powershell
+npm install
 npm run dev
 ```
 
@@ -21,7 +22,7 @@ npm run dev
 
 ## Homepage
 
-- All 41 submitted concept groups appear on the homepage, organized into seven chapters.
+- All 42 submitted concept groups appear on the homepage, organized into seven chapters.
 - Eleven proposed pending topics are marked “Pending · proposed” and “Case study to be designed.”
 - The pending list is a suggested backlog, not an approved syllabus. An idea may already be mentioned within a broader submission without having a dedicated case study.
 - Search concepts, skills, and story titles. Filter by Submitted, Pending, or All.
@@ -30,17 +31,7 @@ npm run dev
 
 ## Original case studies
 
-The learner flow opens only original submissions. There are no shared readers, extracted quizzes, rewritten stories, or replacement lesson designs.
-
-Standalone HTML opens inside the library, with a full-tab option. Original React/Vite applications start through the local launcher. Their own Vite config, components, CSS, assets, routes, and backend code are used. Opening another app stops the previously managed app to avoid collisions between originals that use the same API port.
-
-On first launch, the launcher installs the original app's dependencies into its own node_modules folder. This needs internet access and can take a few minutes. Tracked package files and lockfiles are not rewritten. Local package dependencies are installed as copies rather than Windows symlinks; legacy peer dependency resolution is retried only when needed.
-
-Apps using newer Vite versions run with a private Node 22 installation under work/ when the system Node is older. The system Node installation is not changed.
-
-Some originals still require database setup (for example MongoDB or Prisma/SQLite) or Python packages. No LLM provider keys are required; features that depended entirely on cloud generation are unavailable. Their setup failures are displayed with the original source and README path. Python/Streamlit submissions require Python and Streamlit to be installed. Written/script-only submissions open as original source. The launcher does not replace a failed original with a common lesson.
-
-Library bookmarks and “explored” marks are local to this browser. Each original app retains its own progress behavior. Originals run on distinct local ports to separate their browser storage.
+Build a story-based case study that helps learners understand a Python concept through a clear narrative. Use [Birbal and the Royal Reward](case-studies/conditionals-birbals-royal-reward/README.md) or [The Royal Scribe's Secret](case-studies/strings-royal-scribes-secret/README.md) as examples.
 
 ## New PR submissions
 
@@ -55,15 +46,14 @@ new-pr-submissions/
   concept-story-name/
 ```
 
-Use a story suffix to distinguish multiple studies of the same concept. Keep each original application's files together, especially when several lessons share a frontend and backend. Platform tools are named by function; `empty-submission/` contains only a blank README and is not a playable study. The old `summership-26-prs/` and `rekhabattu-pr/` folders are no longer used. `new-pr-submissions/` is the intake directory for new case studies. New submissions are not automatically added to the homepage catalog.
+Use a story suffix to distinguish multiple studies of the same concept. Keep each original application's files together, especially when several lessons share a frontend and backend. Platform tools are named by function; `empty-submission/` contains only a blank README and is not a playable study. The old `summership-26-prs/` and `rekhabattu-pr/` folders are no longer used. `new-pr-submissions/` is the intake directory for new case studies.
 
 To add a study:
 
 1. Add the original files under a concept-and-story folder in `new-pr-submissions/`.
 2. Include a README describing the concepts, entry point, dependencies, and how to run the study. Preserve author credits in the submission files.
-3. Do not add external LLM or AI image calls.
-
-Homepage integration is a separate review step: the current catalog builder and launcher use `case-studies/`. Adding a folder to `new-pr-submissions/` alone does not make it appear in the app. When integrating a submission, update the catalog and runtime paths as needed, run `npm run catalog` and `npm test`, and verify the original study interactively.
+3. Use shared Python execution, progress and UI infrastructure while preserving the submitted story sequence. Do not add local scores, stars, badges, external LLM calls or AI image requests.
+4. Keep new submissions in `new-pr-submissions/` for review. Promote reviewed studies into `case-studies/`, register the native entry in `shared/lesson-registry.json`, and add a walkthrough for its authored interactions.
 
 ## Coverage and maintenance
 
@@ -71,7 +61,7 @@ Homepage integration is a separate review step: the current catalog builder and 
 
 - **First steps:** Variables & assignment; data types; keywords & identifiers; printing & built-in functions; arithmetic operators.
 - **Decisions & loops:** Comparisons & Boolean logic; if, elif & else; for loops & range; while loops; break, continue & return; nested loops; truthiness & short-circuiting.
-- **Strings & data structures:** Strings & text processing; indexing & slicing; lists; tuples & immutability; sets; dictionaries & hashing.
+- **Strings & data structures:** Strings & text processing; indexing & slicing; lists; stacks & LIFO; tuples & immutability; sets; dictionaries & hashing.
 - **Functions & scope:** Defining & calling functions; scope & name resolution; closures & nested functions; recursion & backtracking.
 - **Object-oriented Python:** Classes & objects; encapsulation & data hiding; inheritance; polymorphism & duck typing; abstraction.
 - **Files & exceptions:** File handling & persistence; exception handling; understanding Python errors; input validation.
@@ -102,19 +92,28 @@ npm run catalog
 npm test
 ```
 
-Catalog rebuilds require Python 3. Reviewed mappings live in `tools/build_catalog.py`, `tools/original_catalog.py`, and `tools/submission-folders.json`. Rebuilding updates both `library/catalog.json` and `CONCEPT_COVERAGE.md`. The catalog contains original entry points and runtime metadata only; it does not extract lesson content.
+Python executes in the browser through one worker. The first execution downloads the Pyodide runtime from jsDelivr; this is separate from model APIs, which are not used. The supported learning entry point is the main PyBe route; retained private backends and inactive prototypes are submission records.
 
-The tests verify original-only catalog entries, submitted/pending status, multiple while-loop choices, source and runtime paths, local HTTP responses, asset rebasing, launch API restrictions, and the absence of model calls. These checks do not guarantee every original lesson works end to end; verify new or changed studies interactively.
+Dabbo’s Orchard retains its original Python source and renders all eight authored screens from an extracted payload. After intentionally editing that source, run `python tools/build_dabbo.py` to regenerate it. Submitted Sign the Squad animations and their shared player runtime are hosted locally.
+
+Catalog rebuilds require Python 3. Reviewed mappings live in `tools/build_catalog.py`, `tools/original_catalog.py`, and `tools/submission-folders.json`. Rebuilding updates both `library/catalog.json` and `CONCEPT_COVERAGE.md`. The catalog contains entry points and runtime metadata. `shared/lesson-registry.json` explicitly selects the collections that use the integrated player; migrated studies read their authored lesson data through the main PyBe server.
+
+The tests verify retention of every pre-migration study, submitted/pending status, source paths, lesson APIs, reflection branches, worker cancellation and recovery, shared progress, authored reference programs, and the absence of model calls. Python 3 is required for the Python-runner checks.
+
+Run `npm run test:browser` for real browser Python execution and representative lesson-flow checks. It uses installed Chrome on Windows by default; set `PYBE_BROWSER_PATH` to another Chromium executable when needed. The walkthroughs cover authored paths, retries and representative failure cases; they do not prove every possible learner program is correct.
 
 ## Project layout
 
 - new-pr-submissions/: intake directory for new case studies
+- client/src/learning/: shared React lesson stages and player
+- library/learning/: shared lesson rules, progress, styling, and worker-backed Python runtime
+- shared/: explicit integrated-study registry and pre-migration preservation baseline
 - library/: main interface and generated catalog
 - server.mjs: local library server
-- original-runtime.mjs: original app dependency setup and lifecycle
-- tools/run-original.mjs: launches an original Vite application using its own config
+- original-runtime.mjs: retained legacy launcher support; no current catalog entry uses it
+- tools/run-original.mjs: retained standalone source helper; unnecessary for the PyBe learning interface
 - tools/build_catalog.py and tools/original_catalog.py: reviewed concept and source mappings
-- case-studies/: all 71 submission folders, named by concepts, stories, or tool function; includes `classes-why-classes-exist/`
+- case-studies/: retained submissions for all 71 catalog entries, named by concepts, stories, or tool function; includes `classes-why-classes-exist/`
 - tools/submission-folders.json: internal contributor-to-folder mappings
 - work/: ignored local runtime, npm caches, and verification scratch files
 

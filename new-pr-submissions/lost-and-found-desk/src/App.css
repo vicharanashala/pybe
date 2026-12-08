@@ -1,0 +1,1035 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.app {
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* NAVIGATION BAR */
+
+.navbar {
+  width: 100%;
+  min-height: 115px;
+  background: #101f49;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 35px;
+  gap: 20px;
+  position: relative;
+  z-index: 5;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* BRAND */
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: white;
+  flex-shrink: 0;
+}
+
+.brand-icon {
+  font-size: 55px;
+}
+
+.brand-text {
+  border-left: 2px solid #52638d;
+  padding-left: 15px;
+}
+
+.brand-text h2 {
+  font-size: 27px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.brand-text p {
+  font-size: 20px;
+  color: #c4cce5;
+  margin-top: 3px;
+}
+
+/* CHAPTER BUTTONS */
+
+.chapter-nav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.chapter-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 17px 22px;
+  min-height: 68px;
+  border-radius: 40px;
+  border: 2px solid #53669d;
+  background: transparent;
+  color: white;
+  font-size: 20px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.chapter-btn span {
+  font-size: 25px;
+}
+
+.chapter-btn:hover {
+  background: #354a82;
+  transform: translateY(-3px);
+}
+
+.chapter-btn.active {
+  background: linear-gradient(120deg, #6250ed, #7958f5);
+  border-color: #7958f5;
+  box-shadow: 0 4px 15px rgba(100, 75, 245, 0.3);
+}
+
+/* HERO SECTION */
+
+.hero {
+  min-height: calc(100vh - 115px);
+  width: 100%;
+  position: relative;
+
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.02),
+      rgba(255, 255, 255, 0.12)
+    ),
+    url("/public/image.png");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 50px 6%;
+}
+
+/* HERO CONTENT */
+
+.hero-content {
+  width: 54%;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  color: #142c64;
+  margin-bottom: 35px;
+}
+
+.hero-content h1 {
+  font-size: clamp(38px, 5.2vw, 76px);
+  font-weight: 800;
+  line-height: 1.15;
+  color: #142c64;
+  margin-bottom: 12px;
+}
+
+.yellow-line {
+  width: 58%;
+  height: 8px;
+  background: #f8b83e;
+  border-radius: 50%;
+  margin: 10px auto 20px;
+  transform: rotate(-2deg);
+}
+
+.hero-content h2 {
+  font-size: clamp(27px, 3.5vw, 52px);
+  font-weight: 700;
+  color: #18366e;
+}
+
+.tagline {
+  font-size: clamp(22px, 2.7vw, 37px);
+  margin-top: 32px;
+  color: #203968;
+  font-weight: 500;
+}
+
+.description {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin: 40px auto 0;
+  max-width: 600px;
+  padding: 22px 28px;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.58);
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 5px 20px rgba(80, 60, 40, 0.08);
+}
+
+.search-icon {
+  font-size: 35px;
+}
+
+.description p {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: pre-line;
+  text-align: left;
+  color: #142c64;
+}
+
+/* BOTTOM WAVE */
+
+.bottom-wave {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 85px;
+  background: #c6c8ff;
+  clip-path: polygon(
+    0 15%,
+    12% 65%,
+    28% 100%,
+    45% 65%,
+    60% 85%,
+    78% 60%,
+    100% 0,
+    100% 100%,
+    0 100%
+  );
+  opacity: 0.9;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1100px) {
+  .navbar {
+    flex-direction: column;
+    padding: 15px;
+  }
+
+  .chapter-nav {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .chapter-btn {
+    font-size: 15px;
+    padding: 12px 16px;
+    min-height: 50px;
+  }
+
+  .hero {
+    min-height: 750px;
+    background-position: 35% center;
+  }
+
+  .hero-content {
+    width: 60%;
+  }
+}
+
+@media (max-width: 650px) {
+  .brand-text h2 {
+    font-size: 19px;
+  }
+
+  .brand-text p {
+    font-size: 15px;
+  }
+
+  .brand-icon {
+    font-size: 40px;
+  }
+
+  .chapter-nav {
+    gap: 8px;
+  }
+
+  .chapter-btn {
+    font-size: 13px;
+    padding: 10px 12px;
+  }
+
+  .hero {
+    min-height: 750px;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 50px 15px;
+    background-position: 30% center;
+  }
+
+  .hero-content {
+    width: 100%;
+    margin-top: 20px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.68);
+    border-radius: 20px;
+  }
+
+  .description {
+    padding: 15px;
+    margin-top: 25px;
+  }
+
+  .description p {
+    font-size: 15px;
+  }
+}
+
+/* =================================
+   CHAPTER 2 - MISSING TEDDY
+================================= */
+
+.chapter2-page {
+  width: 100%;
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 36px 40px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: url("/image.png")  left / cover no-repeat;
+  display: flex;
+  align-items: flex-start; /* Aligns content from the top instead of middle */
+  justify-content: center;
+}
+
+.chapter2-content {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  align-items: flex-start; /* Keeps both columns aligned at the top */
+  gap: 45px;
+}
+
+/* Left side: teddy photo (white box removed) */
+.teddy-picture {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 8px;
+}
+
+.teddy-photo {
+  width: 100%;
+  max-width: 340px;
+  min-height: 200px;
+  background: transparent;
+  padding: 0;
+  box-sizing: border-box;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.teddy-photo img {
+  width: 100%;
+  height: 235px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.teddy-photo span {
+  font-size: 84px;
+}
+
+/* Right side: story and clues (increased font sizes) */
+.chapter2-details {
+  width: 100%;
+  max-width: 720px;
+  text-align: left;
+}
+
+.chapter-ribbon {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.chapter2-details h1 {
+  font-size: 36px;
+  line-height: 1.2;
+  margin: 8px 0 14px;
+}
+
+.story-underline {
+  margin: 10px 0;
+}
+
+.story-description {
+  font-size: 20px;
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
+.clue-section {
+  margin-top: 16px;
+}
+
+.clue-section h2 {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.clue-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 18px;
+}
+
+.clue-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.clue-item p {
+  margin: 0;
+}
+
+/* Smaller screens */
+@media (max-width: 750px) {
+  .chapter2-page {
+    height: auto;
+    min-height: 100vh;
+    overflow-y: auto;
+    padding: 24px 18px;
+  }
+
+  .chapter2-content {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .teddy-photo {
+    max-width: 240px;
+    min-height: 160px;
+  }
+
+  .teddy-photo img {
+    height: 165px;
+  }
+
+  .chapter2-details {
+    text-align: left;
+  }
+
+  .chapter2-details h1 {
+    font-size: 28px;
+  }
+
+  .story-description,
+  .clue-item {
+    font-size: 15px;
+  }
+
+  .clue-list {
+    grid-template-columns: 1fr;
+    text-align: left;
+  }
+}
+
+
+/* =================================
+   CHAPTER 3 - FOUR MYSTERY BOXES
+================================= */
+
+.chapter3-page {
+  width: 100%;
+  min-height: calc(100vh - 125px);
+  background: url("/image.png")  left / cover no-repeat;
+  box-sizing: border-box;
+  padding: 30px 4% 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* CHAPTER HEADING */
+
+.chapter3-heading {
+  width: 100%;
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.chapter3-heading span {
+  display: block;
+  font-size: 16px;
+  font-weight: bold;
+  color: #895b2d;
+  margin-bottom: 10px;
+}
+
+.chapter3-heading h1 {
+  font-size: clamp(28px, 3vw, 38px);
+  color: #71451f;
+  margin: 8px 0 12px;
+}
+
+.chapter3-heading p {
+  font-size: 17px;
+  line-height: 1.5;
+  color: #33291f;
+  margin: 0;
+}
+
+/* QUESTION BOX GRID */
+
+.question-grid {
+  width: 100%;
+  max-width: 1500px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin: 0 auto;
+  align-items: stretch;
+}
+
+/* INDIVIDUAL QUESTION BOX */
+
+.question-box {
+  width: 100%;
+  min-height: 260px;
+  box-sizing: border-box;
+  padding: 24px;
+  background: rgba(255, 255, 255, 0.97);
+  border: 2px solid #c49a5a;
+  border-radius: 16px;
+  box-shadow: 0 5px 16px rgba(45, 30, 10, 0.16);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.question-box:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 9px 22px rgba(45, 30, 10, 0.2);
+}
+
+.question-box h3 {
+  font-size: 21px;
+  line-height: 1.4;
+  color: #74451d;
+  margin: 0 0 15px;
+}
+
+.question-box p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #33291f;
+  margin: 0 0 18px;
+}
+
+/* ANSWER OPTIONS */
+
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: auto;
+}
+
+.answer-option {
+  width: 100%;
+  min-height: 43px;
+  box-sizing: border-box;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  background: #fffaf1;
+  border: 1px solid #d6c4a5;
+  border-radius: 8px;
+  color: #33291f;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.answer-option:hover {
+  background: #ffedcf;
+  border-color: #a97837;
+}
+
+/* CORRECT AND WRONG ANSWERS */
+
+.answer-option.correct-answer {
+  background: #e3f6e9;
+  border: 1.5px solid #279653;
+  color: #145c32;
+}
+
+.answer-option.wrong-answer {
+  background: #ffe8e8;
+  border: 1.5px solid #d9534f;
+  color: #a52d2d;
+}
+
+.correct-mark {
+  color: #198b45;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.wrong-mark {
+  color: #d33b35;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+/* QUIZ RESULT */
+
+.quiz-result {
+  width: 100%;
+  text-align: center;
+  margin-top: 22px;
+}
+
+.quiz-result h2 {
+  font-size: 24px;
+  color: #74451d;
+}
+
+.quiz-result p {
+  font-size: 16px;
+  color: #493725;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .chapter3-page {
+    padding: 25px 3%;
+  }
+
+  .question-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+  }
+
+  .question-box {
+    min-height: 250px;
+    padding: 18px;
+  }
+
+  .question-box h3 {
+    font-size: 18px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .chapter3-page {
+    padding: 20px 15px 30px;
+  }
+
+  .chapter3-heading h1 {
+    font-size: 26px;
+  }
+
+  .chapter3-heading p {
+    font-size: 15px;
+  }
+
+  .question-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .question-box {
+    min-height: auto;
+    padding: 18px;
+  }
+
+  .question-box h3 {
+    font-size: 18px;
+  }
+
+  .question-box p {
+    font-size: 15px;
+  }
+}
+
+
+
+
+
+
+/* =================================
+   CHAPTER 4 - PYTHON REGEX THEORY
+================================= */
+
+.chapter4-page {
+  width: 100%;
+  min-height: calc(100vh - 125px);
+  box-sizing: border-box;
+  background: url("/image.png")  left / cover no-repeat;
+  padding: 30px 4% 45px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.chapter4-heading {
+  width: 100%;
+  text-align: center;
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 800;
+  color: #17264f;
+  margin: 0 0 10px;
+}
+
+.chapter4-subtitle {
+  width: 100%;
+  text-align: center;
+  font-size: 17px;
+  color: #352d27;
+  margin: 0 0 28px;
+}
+
+.chapter4-grid {
+  width: 100%;
+  max-width: 1500px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin: 0 auto;
+}
+
+.chapter4-card {
+  background: rgba(255, 255, 255, 0.96);
+  border: 2px solid #c49a5a;
+  border-radius: 15px;
+  padding: 22px;
+  min-height: 250px;
+  box-sizing: border-box;
+  box-shadow: 0 5px 15px rgba(45, 30, 10, 0.15);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.chapter4-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 9px 22px rgba(45, 30, 10, 0.2);
+}
+
+.chapter4-card h2 {
+  font-size: 21px;
+  color: #74451d;
+  margin: 0 0 14px;
+}
+
+.chapter4-card p {
+  font-size: 15px;
+  line-height: 1.65;
+  color: #33291f;
+  margin: 10px 0;
+}
+
+.chapter4-card pre {
+  background: #fff1dc;
+  color: #392b1c;
+  border-radius: 8px;
+  padding: 13px;
+  margin: 12px 0;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow-x: auto;
+}
+
+.chapter4-card ul {
+  padding-left: 24px;
+  margin: 12px 0 0;
+}
+
+.chapter4-card li {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #33291f;
+}
+
+
+/* =================================
+   CHAPTER 5 - TECHNICAL REGEX QUIZ
+================================= */
+
+.chapter5-page {
+  width: 100%;
+  min-height: calc(100vh - 125px);
+  background: url("/image.png")  left / cover no-repeat;
+  box-sizing: border-box;
+  padding: 28px 4% 45px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.chapter5-heading {
+  width: 100%;
+  text-align: center;
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 800;
+  color: #17264f;
+  margin: 0 0 10px;
+}
+
+.chapter5-subtitle {
+  width: 100%;
+  text-align: center;
+  font-size: 17px;
+  color: #352d27;
+  margin: 0 0 22px;
+}
+
+/* SCORE BAR */
+
+.score-container {
+  width: 100%;
+  max-width: 1450px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 2px solid #c49a5a;
+  border-radius: 12px;
+  padding: 14px 18px;
+  box-sizing: border-box;
+  margin-bottom: 22px;
+  box-shadow: 0 4px 12px rgba(45, 30, 10, 0.12);
+}
+
+.score-details {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 700;
+  color: #53351c;
+  margin-bottom: 9px;
+}
+
+.score-track {
+  width: 100%;
+  height: 13px;
+  background: #eadcc6;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.score-fill {
+  height: 100%;
+  background: #269653;
+  border-radius: 20px;
+  transition: width 0.3s ease;
+}
+
+/* QUIZ QUESTION GRID */
+
+.chapter5-question-grid {
+  width: 100%;
+  max-width: 1450px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin: 0 auto;
+}
+
+.chapter5-question-box {
+  background: rgba(255, 255, 255, 0.97);
+  border: 2px solid #c49a5a;
+  border-radius: 15px;
+  padding: 20px;
+  min-height: 245px;
+  box-sizing: border-box;
+  box-shadow: 0 5px 15px rgba(45, 30, 10, 0.15);
+}
+
+.chapter5-question-box h3 {
+  font-size: 17px;
+  line-height: 1.5;
+  color: #74451d;
+  margin: 0 0 15px;
+}
+
+.chapter5-options {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.chapter5-option {
+  width: 100%;
+  min-height: 40px;
+  padding: 9px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+  background: #fffaf1;
+  border: 1px solid #d6c4a5;
+  border-radius: 8px;
+  color: #33291f;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.chapter5-option:not(:disabled):hover {
+  background: #ffedcf;
+  border-color: #a97837;
+}
+
+.chapter5-option:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+/* CORRECT AND WRONG ANSWERS */
+
+.chapter5-option.correct-answer {
+  background: #e3f6e9;
+  border: 1.5px solid #279653;
+  color: #145c32;
+}
+
+.chapter5-option.wrong-answer {
+  background: #ffe8e8;
+  border: 1.5px solid #d9534f;
+  color: #a52d2d;
+}
+
+.chapter5-option .correct-mark {
+  color: #198b45;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.chapter5-option .wrong-mark {
+  color: #d33b35;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+/* QUIZ RESULT */
+
+.chapter5-result {
+  width: 100%;
+  max-width: 500px;
+  margin: 28px auto 0;
+  padding: 22px;
+  box-sizing: border-box;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.97);
+  border: 2px solid #c49a5a;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(45, 30, 10, 0.15);
+}
+
+.chapter5-result h2 {
+  color: #74451d;
+  font-size: 25px;
+  margin: 0 0 10px;
+}
+
+.chapter5-result p {
+  color: #493725;
+  font-size: 16px;
+  margin-bottom: 18px;
+}
+
+.retry-button {
+  background: #81501f;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 25px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.retry-button:hover {
+  background: #593513;
+}
+
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 1000px) {
+  .chapter4-grid,
+  .chapter5-question-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .chapter4-card,
+  .chapter5-question-box {
+    min-height: 230px;
+  }
+}
+
+@media (max-width: 600px) {
+  .chapter4-page,
+  .chapter5-page {
+    padding: 22px 15px 35px;
+  }
+
+  .chapter4-grid,
+  .chapter5-question-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .chapter4-heading,
+  .chapter5-heading {
+    font-size: 27px;
+  }
+
+  .chapter4-subtitle,
+  .chapter5-subtitle {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .chapter4-card,
+  .chapter5-question-box {
+    min-height: auto;
+    padding: 18px;
+  }
+
+  .chapter4-card h2 {
+    font-size: 19px;
+  }
+
+  .chapter5-question-box h3 {
+    font-size: 16px;
+  }
+
+  .score-container {
+    padding: 12px;
+  }
+}

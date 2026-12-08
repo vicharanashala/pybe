@@ -1,0 +1,708 @@
+/* ═══════════════════════════════════════════════════════════════════════════════
+   THE MEMORY MUSEUM · SCENE 2: MEET YOUR EXPLORER
+   Lavender & Pearl Design System Implementation
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+.explorer-selection-viewport {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: var(--pearl-bg-soft);
+  z-index: 100;
+  user-select: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 72px 20px 24px;
+}
+
+/* ── Background Layer with Rich Library Hall Artwork ── */
+.explorer-bg-wrapper {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.explorer-bg-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform-origin: 50% 50%;
+  animation: ambientBreathing 18s ease-in-out infinite alternate;
+}
+
+/* Soft Pearl & Light Lavender Sunlight Grade (No dark vignette) */
+.explorer-lighting-grade {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 30%, rgba(255, 251, 255, 0.28) 0%, rgba(237, 226, 247, 0.14) 48%, transparent 100%);
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+
+/* ── Top Navigation Bar (Lavender & Pearl Theme) ── */
+.explorer-topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 68px;
+  padding: 0 clamp(20px, 3.5vw, 44px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 40;
+  background: rgba(255, 251, 255, 0.92);
+  backdrop-filter: blur(14px);
+  border-bottom: 1.5px solid var(--border-lavender);
+  box-shadow: 0 2px 14px rgba(64, 48, 77, 0.05);
+}
+
+.explorer-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.explorer-nav-back-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 15px;
+  border-radius: var(--radius-pill);
+  background: var(--pearl-white);
+  border: 1.5px solid var(--border-lavender);
+  color: var(--text-plum-deep);
+  font: 600 13px var(--font-sans);
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(64, 48, 77, 0.05);
+  transition: all 0.2s ease;
+}
+
+.explorer-nav-back-btn:hover {
+  background: #FFFFFF;
+  border-color: var(--purple-deep);
+  color: var(--purple-deep);
+  transform: translateX(-2px);
+  box-shadow: 0 3px 10px rgba(128, 82, 173, 0.15);
+}
+
+.explorer-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.temple-icon-wrapper {
+  color: var(--purple-deep);
+  display: flex;
+  align-items: center;
+  filter: drop-shadow(0 2px 6px rgba(128, 82, 173, 0.25));
+}
+
+.temple-icon-svg {
+  width: 38px;
+  height: 30px;
+}
+
+.explorer-brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.explorer-museum-title {
+  font: 700 16px var(--font-serif);
+  letter-spacing: 0.12em;
+  color: var(--text-plum-deep);
+  margin: 0;
+  line-height: 1.15;
+}
+
+.explorer-museum-subtitle {
+  font: 600 10px var(--font-sans);
+  letter-spacing: 0.16em;
+  color: var(--purple-deep);
+  margin-top: 1px;
+}
+
+.explorer-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.explorer-circular-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--pearl-white);
+  border: 1.5px solid var(--border-lavender);
+  color: var(--text-plum-deep);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 8px rgba(64, 48, 77, 0.06);
+  transition: all 0.22s ease;
+}
+
+.explorer-circular-btn:hover {
+  background: #FFFFFF;
+  border-color: var(--purple-deep);
+  color: var(--purple-deep);
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(128, 82, 173, 0.22);
+}
+
+.explorer-circular-btn.sound-active {
+  background: var(--lavender-surface);
+  border-color: var(--purple-deep);
+  color: var(--purple-deep);
+}
+
+/* ── Central Large Pearl Selection Panel ── */
+.parchment-panel {
+  position: relative;
+  z-index: 20;
+  width: clamp(660px, 70vw, 920px);
+  max-width: 920px;
+  margin: auto;
+  background: rgba(255, 251, 255, 0.97);
+  backdrop-filter: blur(14px);
+  border-radius: var(--radius-xl);
+  border: 1.5px solid var(--border-lavender);
+  padding: clamp(22px, 2.8vh, 32px) clamp(26px, 3.5vw, 42px);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.5s ease;
+}
+
+.panel-transitioning {
+  opacity: 0.25;
+  transform: scale(0.97) translateY(-8px);
+}
+
+/* Subtle Inner Lavender Double Border Frame */
+.parchment-frame-border {
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(230, 216, 242, 0.5);
+  border-radius: 21px;
+  pointer-events: none;
+}
+
+/* 4 Sculpted Gentle Gold Corner Accents */
+.ornate-frame-corners {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.frame-corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--gold-gentle);
+}
+
+.frame-corner.c-tl {
+  top: 9px;
+  left: 9px;
+  border-right: none;
+  border-bottom: none;
+  border-top-left-radius: 6px;
+}
+
+.frame-corner.c-tr {
+  top: 9px;
+  right: 9px;
+  border-left: none;
+  border-bottom: none;
+  border-top-right-radius: 6px;
+}
+
+.frame-corner.c-bl {
+  bottom: 9px;
+  left: 9px;
+  border-right: none;
+  border-top: none;
+  border-bottom-left-radius: 6px;
+}
+
+.frame-corner.c-br {
+  bottom: 9px;
+  right: 9px;
+  border-left: none;
+  border-top: none;
+  border-bottom-right-radius: 6px;
+}
+
+.parchment-inner-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ── Heading Group ── */
+.explorer-header-group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 6px;
+}
+
+.laurel-wreath-decor {
+  width: 24px;
+  height: 56px;
+  color: var(--gold-gentle);
+  flex-shrink: 0;
+  filter: drop-shadow(0 1px 3px rgba(229, 189, 112, 0.25));
+}
+
+.explorer-title {
+  font: 700 clamp(26px, 2.3vw, 34px)/1.15 var(--font-serif);
+  color: var(--text-plum-deep);
+  margin: 0;
+  letter-spacing: -0.01em;
+  text-align: center;
+}
+
+/* ── Soft Lavender Subtitle Ribbon Pill ── */
+.subtitle-ribbon-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: clamp(14px, 2vh, 20px);
+}
+
+.subtitle-ribbon {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, var(--lavender-surface) 0%, var(--lavender-pale) 100%);
+  border: 1px solid var(--border-lavender);
+  border-radius: var(--radius-pill);
+  padding: 5px 22px;
+  box-shadow: 0 2px 6px rgba(128, 82, 173, 0.08);
+}
+
+.subtitle-ribbon-text {
+  font: 600 clamp(12.5px, 1vw, 13.5px) var(--font-sans);
+  letter-spacing: 0.02em;
+  color: var(--purple-deep);
+}
+
+.ribbon-star {
+  color: var(--purple-secondary);
+  font-size: 11px;
+}
+
+/* ── Character Selection Cards (Single Horizontal Row) ── */
+.char-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(10px, 1.4vw, 16px);
+  width: 100%;
+  margin-bottom: clamp(16px, 2.2vh, 22px);
+}
+
+.char-card-item {
+  position: relative;
+  height: clamp(170px, 22vh, 215px);
+  background: var(--pearl-white);
+  border: 1.5px solid var(--border-lavender);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 8px;
+  box-shadow: 0 2px 6px rgba(64, 48, 77, 0.04);
+  transition: all 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+  outline: none;
+}
+
+.char-card-item:hover {
+  transform: translateY(-3px);
+  border-color: var(--lavender-primary);
+  box-shadow: 0 6px 18px rgba(128, 82, 173, 0.12);
+}
+
+.char-card-item:focus-visible {
+  border-color: var(--purple-deep);
+  box-shadow: 0 0 0 3px rgba(128, 82, 173, 0.25);
+}
+
+/* Selected Character Card */
+.char-card-item.selected {
+  border: 2.5px solid var(--purple-deep);
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAF5FF 100%);
+  transform: translateY(-4px) scale(1.02);
+  box-shadow:
+    0 0 0 3px rgba(128, 82, 173, 0.28),
+    0 10px 28px rgba(128, 82, 173, 0.25);
+}
+
+/* Top-Right Selection Indicator */
+.card-indicator-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  transition: all 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.card-indicator-badge.unselected {
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--border-lavender);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.card-indicator-badge.selected {
+  width: 26px;
+  height: 26px;
+  background: var(--purple-deep);
+  border: 2px solid #FFFFFF;
+  box-shadow:
+    0 0 0 2px var(--purple-deep),
+    0 3px 8px rgba(128, 82, 173, 0.45);
+  transform: scale(1.08);
+}
+
+.checkmark-icon {
+  width: 15px;
+  height: 15px;
+  color: #FFFFFF;
+  stroke-width: 3.5;
+}
+
+/* Character Artwork */
+.char-card-img {
+  width: 100%;
+  height: 94%;
+  object-fit: contain;
+  object-position: center bottom;
+  pointer-events: none;
+  transition: transform 0.24s ease;
+}
+
+.char-card-item:hover .char-card-img {
+  transform: scale(1.03);
+}
+
+/* ── Name Input Section ── */
+.name-input-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto clamp(16px, 2.2vh, 22px);
+}
+
+.name-title-flourish-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  width: 100%;
+}
+
+.name-section-title {
+  font: 700 clamp(17px, 1.4vw, 20px) var(--font-serif);
+  color: var(--text-plum-deep);
+  margin: 0;
+  text-align: center;
+  cursor: pointer;
+}
+
+.name-flourish-line {
+  width: 36px;
+  height: 1px;
+  background: rgba(229, 189, 112, 0.55);
+}
+
+.name-flourish-star {
+  color: var(--gold-gentle);
+  font-size: 11px;
+}
+
+.name-input-pill-wrapper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  background: var(--pearl-white);
+  border: 1.5px solid var(--border-lavender);
+  border-radius: var(--radius-pill);
+  padding: 2px 20px 2px 46px;
+  box-shadow: inset 0 1px 3px rgba(64, 48, 77, 0.03);
+  transition: all 0.2s ease;
+}
+
+.name-input-pill-wrapper:hover {
+  border-color: var(--lavender-primary);
+  background: #FFFFFF;
+}
+
+.name-input-pill-wrapper:focus-within {
+  border-color: var(--purple-deep);
+  background: #FFFFFF;
+  box-shadow: 0 0 0 3.5px rgba(128, 82, 173, 0.2);
+}
+
+.user-silhouette-icon {
+  position: absolute;
+  left: 18px;
+  width: 17px;
+  height: 17px;
+  color: var(--purple-secondary);
+  pointer-events: none;
+}
+
+.explorer-text-input {
+  width: 100%;
+  padding: 10px 0;
+  font: 500 15px var(--font-sans);
+  color: var(--text-plum-deep);
+  background: transparent;
+  border: none;
+  outline: none;
+}
+
+.explorer-text-input::placeholder {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+/* ── Bottom Controls ── */
+.explorer-bottom-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  position: relative;
+}
+
+.continue-center-group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.scroll-flourish {
+  width: 32px;
+  height: 18px;
+  color: var(--gold-gentle);
+  flex-shrink: 0;
+}
+
+.scroll-flourish.sf-right {
+  transform: scaleX(-1);
+}
+
+/* Deep Lavender Continue CTA (#8052AD) with #70449D Hover */
+.explorer-continue-cta {
+  position: relative;
+  padding: 12px 40px;
+  border-radius: var(--radius-pill);
+  background: var(--purple-deep);
+  border: 1.5px solid rgba(112, 68, 157, 0.4);
+  box-shadow: var(--shadow-button);
+  color: var(--pearl-white);
+  font: 700 clamp(16px, 1.25vw, 17.5px) var(--font-sans);
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: all 0.22s ease;
+  white-space: nowrap;
+}
+
+.explorer-continue-cta:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: var(--purple-hover);
+  border-color: var(--purple-hover);
+  box-shadow: var(--shadow-button-hover);
+}
+
+.explorer-continue-cta:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: 0 2px 10px rgba(128, 82, 173, 0.3);
+}
+
+.explorer-continue-cta:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  filter: grayscale(0.2);
+  box-shadow: none;
+  background: #9E89B2;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   RESPONSIVE LAYOUT RULES
+   Ensuring full panel fits comfortably on standard laptop screens & responsive
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Ultra-wide & Large Desktop (>= 1600px) */
+@media (min-width: 1600px) {
+  .parchment-panel {
+    width: 940px;
+    padding: 34px 46px 30px;
+  }
+
+  .char-card-item {
+    height: 220px;
+  }
+}
+
+/* Standard Laptop & Desktop (1200px - 1599px) */
+@media (min-width: 1200px) and (max-width: 1599px) {
+  .parchment-panel {
+    width: clamp(720px, 68vw, 880px);
+    padding: 26px 38px 24px;
+  }
+
+  .char-card-item {
+    height: 200px;
+  }
+}
+
+/* Medium Displays (1000px - 1199px) */
+@media (min-width: 1000px) and (max-width: 1199px) {
+  .parchment-panel {
+    width: clamp(680px, 72vw, 820px);
+    padding: 24px 30px 22px;
+  }
+
+  .char-card-item {
+    height: 185px;
+  }
+}
+
+/* Tablet Landscape (769px - 999px) */
+@media (min-width: 769px) and (max-width: 999px) {
+  .explorer-topbar {
+    padding: 0 24px;
+    height: 64px;
+  }
+
+  .parchment-panel {
+    width: min(720px, 92vw);
+    padding: 22px 24px 20px;
+  }
+
+  .explorer-title {
+    font-size: 26px;
+  }
+
+  .char-card-item {
+    height: 175px;
+  }
+}
+
+/* Tablet Portrait & Mobile (<= 768px) */
+@media (max-width: 768px) {
+  .explorer-selection-viewport {
+    padding: 80px 16px 24px;
+    justify-content: flex-start;
+  }
+
+  .explorer-topbar {
+    padding: 0 16px;
+    height: 60px;
+  }
+
+  .explorer-topbar-left {
+    gap: 12px;
+  }
+
+  .explorer-nav-back-btn span {
+    display: none;
+  }
+
+  .explorer-nav-back-btn {
+    padding: 8px;
+    border-radius: 50%;
+  }
+
+  .parchment-panel {
+    width: min(520px, 94vw);
+    padding: 22px 18px 20px;
+    border-radius: 20px;
+    margin: 10px auto;
+  }
+
+  .char-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .char-card-item {
+    height: 160px;
+  }
+
+  .explorer-title {
+    font-size: 24px;
+  }
+
+  .subtitle-ribbon-text {
+    font-size: 12px;
+  }
+
+  .scroll-flourish {
+    display: none;
+  }
+
+  .explorer-continue-cta {
+    width: 100%;
+    padding: 13px 24px;
+    font-size: 16px;
+  }
+}
+
+/* Small Mobile (<= 480px) */
+@media (max-width: 480px) {
+  .explorer-museum-title {
+    font-size: 14px;
+  }
+
+  .explorer-museum-subtitle {
+    font-size: 8px;
+  }
+
+  .explorer-title {
+    font-size: 22px;
+  }
+
+  .laurel-wreath-decor {
+    width: 18px;
+    height: 44px;
+  }
+
+  .char-card-item {
+    height: 145px;
+  }
+}
