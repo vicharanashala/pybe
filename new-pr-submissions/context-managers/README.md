@@ -1,7 +1,5 @@
 # The Night That Repeats: Custom Context Managers
 
-**Contributor:** Shanmukha Sri Saikumar Medisetty ([@editor-shannu](https://github.com/editor-shannu))
-**Internship:** VINS Summership 2026, IIT Ropar · Project: PyBe
 **Concept:** Custom context managers: `with`, `__enter__`, `__exit__`, suppressing errors, `contextlib.contextmanager`, and nested managers. This is a *Pending · proposed* topic in the PyBe README.
 
 ---
@@ -88,10 +86,3 @@ context-managers/
 ├── context.md
 └── index.html             entry point
 ```
-
-## Rules followed
-
-- New submission under `new-pr-submissions/<concept-story-name>/`.
-- All names and places are invented. English only.
-- No backend, no LLM calls, no AI images. All art is hand-written SVG.
-- No scores, stars or badges. Progress shows which nights are broken, stored in `localStorage` only.
