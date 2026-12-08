@@ -37,7 +37,7 @@ At Dawn, the same recorder (`tools/tracer.py`) runs inside the browser with Pyod
 Needs Node 18+.
 
 ```powershell
-cd new-pr-submissions/context-managers-night-that-repeats
+cd new-pr-submissions/context-managers
 npm install
 npm run dev
 ```
@@ -67,7 +67,7 @@ After editing the story or code in `tools/nights.py`, run `npm run traces` to re
 ## Project structure
 
 ```text
-context-managers-night-that-repeats/
+context-managers/
 ├── tools/
 │   ├── nights.py          story, scrolls, blanks, hints, Ledger pages (single source)
 │   ├── tracer.py          records what real Python does, line by line
