@@ -73,7 +73,7 @@ The homepage currently lists these eleven proposed topics for dedicated case stu
 
 | Concept | Proposed focus |
 |---|---|
-| Comprehensions | A dedicated story for list, set, and dictionary comprehensions. |
+| Comprehensions XX (Dont select. completed by many) | A dedicated story for list, set, and dictionary comprehensions. |
 | Regular expressions | Find and validate text patterns with Python’s re module. |
 | JSON & CSV serialization | Move structured information between files and Python objects. |
 | Testing Python code | Write assertions, test edge cases, and learn unit testing. |
