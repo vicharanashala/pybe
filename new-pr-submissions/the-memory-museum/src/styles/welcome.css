@@ -1,0 +1,649 @@
+/* ═══════════════════════════════════════════════════════════════════════════════
+   THE MEMORY MUSEUM · SCENE 1: MIRA WELCOMES THE EXPLORER
+   Lavender & Pearl Design System Implementation
+   Bright, sunlit, cinematic grand museum entrance with Mira on the left,
+   open doors to the rotunda in the center, and elegant welcome card on the right.
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+.welcome-screen-viewport {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--pearl-bg-soft);
+  z-index: 100;
+  user-select: none;
+}
+
+/* ── Background Layer with Ambient Movement ── */
+.welcome-bg-wrapper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.welcome-bg-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Frame Mira prominently on the left and open doors in center */
+  object-position: left 15% center;
+  transform-origin: 35% 50%;
+  animation: ambientBreathing 18s ease-in-out infinite alternate;
+  transition: transform 1.2s cubic-bezier(0.25, 0.85, 0.25, 1), filter 1.2s ease;
+}
+
+/* Bright Natural Sunlight & Soft Pearl Lighting Grade */
+.welcome-lighting-grade {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 60% 40%, rgba(255, 251, 255, 0.22) 0%, rgba(237, 226, 247, 0.12) 48%, rgba(255, 251, 255, 0.04) 100%);
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+
+/* Subtle glow enhancement when user clicks Begin My Adventure */
+.entrance-glow-boost {
+  filter: brightness(1.15) contrast(1.04);
+  transform: scale(1.04) translate(0.3%, -0.3%);
+}
+
+.portal-glow-enhanced {
+  transform: translate(-50%, -50%) scale(1.6) !important;
+  opacity: 0.9 !important;
+}
+
+/* Ambient Golden Light Shimmer over Mira */
+.mira-ambient-aura {
+  position: absolute;
+  left: 18%;
+  bottom: 8%;
+  width: 360px;
+  height: 520px;
+  transform: translate(-50%, 0);
+  background: radial-gradient(ellipse at 50% 55%, rgba(255, 245, 225, 0.2) 0%, rgba(229, 189, 112, 0.08) 55%, transparent 80%);
+  pointer-events: none;
+  animation: miraAuraBreathing 6s ease-in-out infinite alternate;
+  mix-blend-mode: screen;
+}
+
+@keyframes miraAuraBreathing {
+  0% {
+    opacity: 0.6;
+    transform: translate(-50%, 0) scale(0.97);
+  }
+  100% {
+    opacity: 0.95;
+    transform: translate(-50%, -6px) scale(1.03);
+  }
+}
+
+/* ── Top Navigation Bar (Lavender & Pearl Theme) ── */
+.welcome-topbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 68px;
+  padding: 0 clamp(20px, 3.5vw, 44px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 30;
+  background: rgba(255, 251, 255, 0.92);
+  backdrop-filter: blur(14px);
+  border-bottom: 1.5px solid var(--border-lavender);
+  box-shadow: 0 2px 14px rgba(64, 48, 77, 0.05);
+}
+
+.welcome-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.temple-icon-wrapper {
+  color: var(--purple-deep);
+  display: flex;
+  align-items: center;
+  filter: drop-shadow(0 2px 6px rgba(128, 82, 173, 0.25));
+}
+
+.temple-icon-svg {
+  width: 38px;
+  height: 30px;
+}
+
+.welcome-brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.welcome-museum-title {
+  font: 700 16px var(--font-serif);
+  letter-spacing: 0.12em;
+  color: var(--text-plum-deep);
+  margin: 0;
+  text-shadow: none;
+}
+
+.welcome-museum-subtitle {
+  font: 600 10px var(--font-sans);
+  letter-spacing: 0.16em;
+  color: var(--purple-deep);
+  margin-top: 1px;
+}
+
+.welcome-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.welcome-circular-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--pearl-white);
+  border: 1.5px solid var(--border-lavender);
+  color: var(--text-plum-deep);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 8px rgba(64, 48, 77, 0.06);
+  transition: all 0.22s ease;
+}
+
+.welcome-circular-btn:hover {
+  background: #FFFFFF;
+  border-color: var(--purple-deep);
+  color: var(--purple-deep);
+  transform: scale(1.06);
+  box-shadow: 0 4px 14px rgba(128, 82, 173, 0.22);
+}
+
+.welcome-circular-btn.sound-active {
+  border-color: var(--purple-deep);
+  color: var(--purple-deep);
+  background: var(--lavender-surface);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   THE WELCOME PANEL (RIGHT SIDE: ~30–35% SCREEN WIDTH)
+   Pearl-white surface, delicate lavender border, gentle gold accents,
+   deep plum typography, and rich purple CTA button.
+   ═══════════════════════════════════════════════════════════════════════════ */
+.welcome-ornate-panel {
+  position: absolute;
+  right: clamp(24px, 3.8vw, 64px);
+  top: 51.5%;
+  transform: translateY(-50%);
+  width: clamp(420px, 34vw, 510px);
+  max-height: min(88vh, calc(100vh - 110px));
+  background: rgba(255, 251, 255, 0.97);
+  backdrop-filter: blur(24px);
+  border-radius: var(--radius-xl);
+  padding: clamp(34px, 4vh, 46px) clamp(30px, 2.8vw, 42px) clamp(28px, 3.4vh, 38px);
+  box-shadow: var(--shadow-card);
+  z-index: 20;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-lavender) transparent;
+  animation: welcomePanelSlideIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.welcome-ornate-panel::-webkit-scrollbar {
+  width: 5px;
+}
+
+.welcome-ornate-panel::-webkit-scrollbar-thumb {
+  background: var(--border-lavender);
+  border-radius: 4px;
+}
+
+@keyframes welcomePanelSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-50%) translateX(24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+  }
+}
+
+.panel-transitioning {
+  opacity: 0.2;
+  transform: translateY(-50%) scale(0.97);
+}
+
+/* Double Delicate Frame with Gentle Gold Corners */
+.ornate-frame-border {
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid var(--border-lavender);
+  border-radius: var(--radius-xl);
+  pointer-events: none;
+}
+
+.ornate-frame-border::after {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px dashed rgba(230, 216, 242, 0.6);
+  border-radius: 20px;
+}
+
+.frame-corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--gold-gentle);
+  border-style: solid;
+  pointer-events: none;
+}
+
+.frame-corner.c-tl { top: 9px; left: 9px; border-width: 2px 0 0 2px; border-top-left-radius: 6px; }
+.frame-corner.c-tr { top: 9px; right: 9px; border-width: 2px 2px 0 0; border-top-right-radius: 6px; }
+.frame-corner.c-bl { bottom: 9px; left: 9px; border-width: 0 0 2px 2px; border-bottom-left-radius: 6px; }
+.frame-corner.c-br { bottom: 9px; right: 9px; border-width: 0 2px 2px 0; border-bottom-right-radius: 6px; }
+
+.panel-inner-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+}
+
+/* Decorative Eyebrow Row */
+.decorative-eyebrow-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  margin-bottom: clamp(12px, 1.6vh, 16px);
+}
+
+.eyebrow-line {
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(to right, transparent, rgba(229, 189, 112, 0.5), transparent);
+}
+
+.eyebrow-text {
+  font: 800 clamp(10.5px, 0.95vw, 12px) var(--font-sans);
+  letter-spacing: 0.18em;
+  color: var(--purple-deep);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.sparkle-gem {
+  color: var(--gold-gentle);
+  font-size: 11px;
+}
+
+/* Welcome Title Group with Laurel Wreaths */
+.welcome-title-group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 1.2vw, 16px);
+  margin: 0 0 4px;
+  width: 100%;
+}
+
+.laurel-wreath {
+  width: clamp(24px, 2.2vw, 30px);
+  height: clamp(62px, 6.8vh, 78px);
+  flex-shrink: 0;
+  color: var(--gold-gentle);
+  filter: drop-shadow(0 2px 4px rgba(229, 189, 112, 0.25));
+}
+
+.welcome-title-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.welcome-lead {
+  font: 400 clamp(21px, 1.9vw, 25px) var(--font-serif);
+  font-style: italic;
+  color: var(--text-muted);
+  line-height: 1.25;
+}
+
+.welcome-main-title {
+  font: 700 clamp(30px, 2.6vw, 38px) var(--font-serif);
+  color: var(--text-plum-deep);
+  margin: 4px 0 0;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-shadow: none;
+}
+
+/* Star Flourish */
+.title-star-flourish {
+  margin: clamp(6px, 1vh, 10px) 0 clamp(16px, 2vh, 20px);
+}
+
+.flourish-star {
+  font-size: clamp(13px, 1.15vw, 16px);
+  color: var(--gold-gentle);
+  filter: drop-shadow(0 0 4px rgba(229, 189, 112, 0.4));
+}
+
+/* Mira's Speech - Comfortable High Readability */
+.welcome-mira-speech {
+  font: 450 clamp(17px, 1.25vw, 19px) / 1.75 var(--font-sans);
+  color: var(--text-plum-deep);
+  margin: 0 0 clamp(22px, 2.8vh, 28px);
+  max-width: 460px;
+  text-shadow: none;
+}
+
+/* Pale Lavender Invitation Ribbon */
+.invitation-ribbon-pill {
+  background: linear-gradient(135deg, var(--lavender-surface) 0%, var(--lavender-pale) 100%);
+  border: 1.5px solid var(--border-lavender);
+  border-radius: var(--radius-pill);
+  padding: clamp(10px, 1.2vh, 13px) clamp(24px, 2.4vw, 34px);
+  margin-bottom: clamp(22px, 2.8vh, 28px);
+  box-shadow: 0 2px 8px rgba(128, 82, 173, 0.08);
+}
+
+.ribbon-text {
+  font: 700 clamp(16px, 1.25vw, 18px) var(--font-serif);
+  font-style: italic;
+  color: var(--purple-deep);
+  letter-spacing: 0.02em;
+}
+
+/* Primary Adventure CTA Button (Deep Lavender: #8052AD) */
+.welcome-action-wrap {
+  width: 100%;
+  margin-bottom: clamp(16px, 2vh, 20px);
+}
+
+.welcome-adventure-cta {
+  position: relative;
+  width: 100%;
+  padding: clamp(16px, 2vh, 20px) clamp(30px, 3vw, 44px);
+  border-radius: var(--radius-pill);
+  background: var(--purple-deep);
+  border: 1.5px solid rgba(112, 68, 157, 0.4);
+  box-shadow: var(--shadow-button);
+  color: var(--pearl-white);
+  font: 700 clamp(17px, 1.3vw, 19px) var(--font-sans);
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.welcome-adventure-cta:hover {
+  transform: translateY(-2px);
+  background: var(--purple-hover);
+  border-color: var(--purple-hover);
+  box-shadow: var(--shadow-button-hover);
+}
+
+.welcome-adventure-cta:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 10px rgba(128, 82, 173, 0.3);
+}
+
+.cta-radiant-glow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.65s ease;
+}
+
+.welcome-adventure-cta:hover .cta-radiant-glow {
+  transform: translateX(100%);
+}
+
+.cta-label {
+  position: relative;
+  z-index: 2;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* Bottom Tagline */
+.welcome-tagline-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.tagline-text {
+  font: 400 clamp(12.5px, 1vw, 13.5px) var(--font-sans);
+  font-style: italic;
+  color: var(--text-muted);
+  text-shadow: none;
+}
+
+.tagline-dash {
+  color: var(--gold-gentle);
+  font-size: 13px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   RESPONSIVE LAYOUT RULES
+   Ensuring Mira (left ~40%), Entrance (center), and Panel (right ~32%) balance
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Ultra-wide & Large Desktop (>= 1600px) */
+@media (min-width: 1600px) {
+  .welcome-bg-image {
+    object-position: left 12% center;
+  }
+
+  .welcome-ornate-panel {
+    width: 480px;
+    right: clamp(40px, 4.5vw, 80px);
+  }
+}
+
+/* Standard Laptop & Desktop (1200px - 1599px) */
+@media (min-width: 1200px) and (max-width: 1599px) {
+  .welcome-bg-image {
+    object-position: left 14% center;
+  }
+
+  .welcome-ornate-panel {
+    width: clamp(410px, 33vw, 460px);
+    right: clamp(24px, 3.5vw, 50px);
+  }
+}
+
+/* Medium Displays (1000px - 1199px) */
+@media (min-width: 1000px) and (max-width: 1199px) {
+  .welcome-bg-image {
+    object-position: left 16% center;
+  }
+
+  .welcome-ornate-panel {
+    width: clamp(380px, 36vw, 420px);
+    right: 20px;
+    padding: 28px 22px 22px;
+  }
+
+  .welcome-main-title {
+    font-size: 26px;
+  }
+
+  .welcome-mira-speech {
+    font-size: 14.5px;
+    margin-bottom: 18px;
+  }
+}
+
+/* Tablet Landscape (769px - 999px) */
+@media (min-width: 769px) and (max-width: 999px) {
+  .welcome-bg-image {
+    object-position: left 20% center;
+  }
+
+  .welcome-topbar {
+    padding: 0 24px;
+    height: 64px;
+  }
+
+  .welcome-ornate-panel {
+    right: 18px;
+    top: 52%;
+    width: min(390px, 44vw);
+    padding: 24px 20px 20px;
+  }
+
+  .welcome-main-title {
+    font-size: 24px;
+  }
+
+  .welcome-mira-speech {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+
+  .welcome-adventure-cta {
+    padding: 13px 22px;
+    font-size: 16px;
+  }
+}
+
+/* Tablet Portrait & Mobile (<= 768px) */
+@media (max-width: 768px) {
+  .welcome-screen-viewport {
+    overflow-y: auto;
+  }
+
+  .welcome-bg-image {
+    object-position: 20% 25%;
+  }
+
+  .welcome-topbar {
+    padding: 0 18px;
+    height: 60px;
+  }
+
+  .welcome-ornate-panel {
+    position: relative;
+    right: auto;
+    top: auto;
+    transform: none;
+    margin: 95px auto 30px;
+    width: min(480px, 92vw);
+    padding: 28px 22px 24px;
+  }
+
+  .panel-transitioning {
+    opacity: 0.2;
+    transform: scale(0.97);
+  }
+
+  .welcome-main-title {
+    font-size: 26px;
+  }
+
+  .welcome-lead {
+    font-size: 20px;
+  }
+}
+
+/* Mobile Devices (<= 600px) */
+@media (max-width: 600px) {
+  .welcome-bg-image {
+    object-position: 22% 20%;
+  }
+
+  .welcome-topbar {
+    padding: 0 14px;
+    height: 56px;
+  }
+
+  .welcome-museum-title {
+    font-size: 14px;
+    letter-spacing: 0.08em;
+  }
+
+  .welcome-museum-subtitle {
+    font-size: 8px;
+  }
+
+  .welcome-circular-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .welcome-ornate-panel {
+    margin: 85px auto 20px;
+    width: min(420px, 94vw);
+    padding: 22px 16px 20px;
+    border-radius: 20px;
+  }
+
+  .welcome-title-group {
+    gap: 8px;
+  }
+
+  .laurel-wreath {
+    width: 22px;
+    height: 58px;
+  }
+
+  .welcome-lead {
+    font-size: 18px;
+  }
+
+  .welcome-main-title {
+    font-size: 23px;
+  }
+
+  .welcome-mira-speech {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 14px;
+  }
+
+  .invitation-ribbon-pill {
+    padding: 7px 18px;
+    margin-bottom: 16px;
+  }
+
+  .ribbon-text {
+    font-size: 13.5px;
+  }
+
+  .welcome-adventure-cta {
+    padding: 13px 20px;
+    font-size: 16px;
+    min-height: 48px;
+  }
+
+  .tagline-text {
+    font-size: 12px;
+  }
+}

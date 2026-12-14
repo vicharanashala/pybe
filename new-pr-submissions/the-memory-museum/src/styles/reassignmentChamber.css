@@ -1,0 +1,1613 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   SCENE: THE REASSIGNMENT CHAMBER (reassignmentChamber.css)
+   Theme: Lavender & Pearl Museum Palette
+   - 60% / 37% Balanced Exhibit Layout
+   - Zero Vertical or Horizontal Scrollbar Overflow in Dialogue Panel
+   - Dedicated Non-Overlapping Feedback & Action Slots
+   - High Contrast & Readability
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Viewport Container ── */
+.chamber-scene-viewport {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #251833;
+  animation: chamberFadeIn 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes chamberFadeIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.scene-transitioning-out {
+  opacity: 0.15;
+  transform: scale(1.02);
+  transition: opacity 0.4s ease, transform 0.45s ease;
+}
+
+/* ── Museum Background & Atmosphere ── */
+.chamber-bg-wrapper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.chamber-bg-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+  filter: brightness(0.96) saturate(1.04);
+}
+
+.chamber-lighting-grade {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 45%, rgba(248, 240, 255, 0.05) 0%, rgba(35, 20, 50, 0.35) 100%);
+  pointer-events: none;
+}
+
+/* ── Floating Ambient Golden & Lavender Particles ── */
+.chamber-particles-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  overflow: hidden;
+}
+
+.chamber-particle {
+  position: absolute;
+  background: radial-gradient(circle, #fff7dc 0%, #e5bd70 55%, rgba(198, 165, 232, 0) 100%);
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(229, 189, 112, 0.7);
+  animation: chamberParticleFloat linear infinite;
+}
+
+@keyframes chamberParticleFloat {
+  0% {
+    transform: translateY(0) scale(0.85);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.8;
+  }
+  80% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(-90px) translateX(12px) scale(1.15);
+    opacity: 0;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   MAIN TWO-COLUMN STAGE LAYOUT (60% DEMONSTRATION / 37% DIALOGUE PANEL)
+   ══════════════════════════════════════════════════════════════════════════ */
+.chamber-stage-layout {
+  position: absolute;
+  inset: 0;
+  top: 64px; /* Museum header clearance */
+  bottom: 68px; /* Bottom nav clearance */
+  padding: 10px 36px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  box-sizing: border-box;
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* ── Left 60%: Notebook Demonstration & Pedestals ── */
+.chamber-demonstration-zone {
+  flex: 0 0 58%;
+  height: 100%;
+  position: relative;
+  pointer-events: auto;
+}
+
+.pedestal-marker {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.marker-left-red {
+  left: 28%;
+  top: 48%;
+  transform: translate(-50%, -50%);
+}
+
+.marker-right-blue {
+  left: 82%;
+  top: 48%;
+  transform: translate(-50%, -50%);
+}
+
+.specimen-capsule {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 14px;
+  background: rgba(255, 251, 255, 0.94);
+  backdrop-filter: blur(8px);
+  border-radius: 14px;
+  border: 1.5px solid #E6D8F2;
+  box-shadow: 0 8px 24px rgba(64, 48, 77, 0.16), 0 0 16px rgba(198, 165, 232, 0.25);
+  animation: capsuleFloat 4s ease-in-out infinite alternate;
+}
+
+.capsule-red {
+  border-color: rgba(184, 92, 102, 0.45);
+}
+
+.capsule-blue {
+  border-color: rgba(92, 126, 184, 0.45);
+}
+
+@keyframes capsuleFloat {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-5px);
+  }
+}
+
+.specimen-pill {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #685375;
+  margin-bottom: 4px;
+}
+
+.pedestal-tags-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Parchment Name Tag Styling */
+.museum-parchment-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 28px;
+  padding: 0 12px;
+  background: #FDF7EA;
+  color: #40304D;
+  font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 6px;
+  border: 1.5px solid #D8C2EE;
+  box-shadow: 0 4px 12px rgba(64, 48, 77, 0.18), inset 0 0 6px rgba(229, 189, 112, 0.2);
+  position: relative;
+}
+
+.museum-parchment-tag::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #A47ACB;
+}
+
+.tag-fixed-b {
+  background: #FBF4E4;
+  border-color: #CDB496;
+}
+
+.tag-origin-a {
+  background: #FFFDF7;
+  border-color: #8052AD;
+}
+
+.tag-arrived-a {
+  background: #FFFDF7;
+  border-color: #8052AD;
+  box-shadow: 0 4px 14px rgba(128, 82, 173, 0.35);
+}
+
+/* Moving Name Tag along the glowing trail */
+.moving-tag-in-flight {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  animation: parabolicFlight 1.6s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+  z-index: 12;
+  pointer-events: none;
+}
+
+@keyframes parabolicFlight {
+  0% {
+    left: 28%;
+    top: 48%;
+    transform: translate(-50%, -50%) scale(1);
+    filter: drop-shadow(0 0 6px rgba(198, 165, 232, 0.5));
+  }
+  50% {
+    left: 55%;
+    top: 38%;
+    transform: translate(-50%, -50%) scale(1.15) rotate(6deg);
+    filter: drop-shadow(0 0 20px rgba(198, 165, 232, 0.9));
+  }
+  100% {
+    left: 82%;
+    top: 48%;
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+    filter: drop-shadow(0 0 8px rgba(128, 82, 173, 0.6));
+  }
+}
+
+.tag-hero-a {
+  background: #FFFDF7;
+  border: 2px solid #8052AD;
+  color: #40304D;
+  font-size: 18px;
+  min-width: 46px;
+  height: 34px;
+  box-shadow: 0 6px 18px rgba(128, 82, 173, 0.35);
+}
+
+.tag-sparkle-trail {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #E5BD70;
+  box-shadow: 0 0 12px #E5BD70, 0 0 24px #C6A5E8;
+  animation: pulseSparkle 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes pulseSparkle {
+  0% {
+    opacity: 0.4;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+}
+
+/* ── Characters Staging Area (Bottom-Left Framing) ── */
+.chamber-characters-stage {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: -15px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.chamber-mira-wrap {
+  position: relative;
+  width: 135px;
+  height: 240px;
+}
+
+.chamber-mira-art {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom;
+  filter: drop-shadow(0 8px 24px rgba(37, 24, 51, 0.35));
+}
+
+.chamber-explorer-wrap {
+  position: relative;
+  width: 125px;
+  height: 225px;
+  margin-left: -24px;
+}
+
+.chamber-explorer-art {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom;
+  filter: drop-shadow(0 8px 24px rgba(37, 24, 51, 0.35));
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   RIGHT 37%: DIALOGUE & PREDICTION PANEL (NO OVERFLOW)
+   ══════════════════════════════════════════════════════════════════════════ */
+.chamber-dialogue-panel {
+  flex: 0 0 38%;
+  max-width: 480px;
+  max-height: calc(100vh - 150px);
+  background: rgba(255, 251, 255, 0.96);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-radius: 20px;
+  border: 1.5px solid #E6D8F2;
+  box-shadow: 0 20px 48px rgba(64, 48, 77, 0.16), 0 4px 16px rgba(198, 165, 232, 0.2);
+  padding: 14px 18px 12px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+.chamber-panel-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-right: 4px;
+  padding-bottom: 8px;
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(164, 122, 203, 0.35) transparent;
+}
+
+.chamber-panel-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chamber-panel-scroll::-webkit-scrollbar-thumb {
+  background: rgba(164, 122, 203, 0.35);
+  border-radius: 4px;
+}
+
+/* Dedicated Navigation Area Below Interaction Content */
+.chamber-panel-nav-area {
+  flex-shrink: 0;
+  padding-top: 14px;
+  margin-top: 4px;
+  border-top: 1.5px solid #EFE4F7;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  box-sizing: border-box;
+  background: rgba(255, 251, 255, 0.98);
+  animation: feedbackFadeUp 0.3s ease-out forwards;
+}
+
+.chamber-panel-discover-btn {
+  position: static !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #8052AD 0%, #683B94 100%) !important;
+  color: #FFFFFF !important;
+  border: 1.5px solid rgba(198, 165, 232, 0.4);
+  border-radius: 999px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(128, 82, 173, 0.35);
+  transition: all 0.22s ease;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.chamber-panel-discover-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #915EBE 0%, #7544A4 100%) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(128, 82, 173, 0.45);
+}
+
+.chamber-panel-discover-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.panel-speaker-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #EFE4F7;
+  padding-bottom: 6px;
+}
+
+.speaker-avatar-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.panel-speaker-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #C6A5E8;
+  box-shadow: 0 4px 12px rgba(128, 82, 173, 0.2);
+}
+
+.panel-speaker-title {
+  font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #40304D;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.panel-speaker-role {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #8052AD;
+  text-transform: uppercase;
+  display: block;
+  margin-top: 1px;
+}
+
+.panel-chapter-tag {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #EDE2F7;
+  color: #8052AD;
+}
+
+/* Dialogue Bubble */
+.panel-dialogue-bubble {
+  background: #F8F3FC;
+  border-left: 4px solid #8052AD;
+  border-radius: 0 10px 10px 0;
+  padding: 7px 12px;
+}
+
+.dialogue-text {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13px;
+  line-height: 1.42;
+  color: #40304D;
+  margin: 0;
+}
+
+.dialogue-text strong {
+  color: #8052AD;
+  font-weight: 700;
+}
+
+/* Action Strip */
+.panel-action-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 10px;
+  background: #F4EBF9;
+  border-radius: 10px;
+  border: 1px solid #E3D2F3;
+}
+
+.strip-caption {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #685375;
+}
+
+.action-toggle-pill {
+  background: #FFFFFF;
+  border: 1px solid #C6A5E8;
+  color: #8052AD;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.action-toggle-pill:hover:not(:disabled) {
+  background: #EDE2F7;
+  border-color: #8052AD;
+}
+
+/* Prediction Box */
+.panel-prediction-box {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding-bottom: 2px;
+}
+
+.prediction-kicker {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8052AD;
+}
+
+.prediction-heading {
+  font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #40304D;
+  line-height: 1.32;
+  margin: 0;
+}
+
+.prediction-options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.prediction-option-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 6px 10px;
+  background: #FFFFFF;
+  border: 1.5px solid #E6D8F2;
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s ease;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.prediction-option-row:hover:not(:disabled) {
+  border-color: #A47ACB;
+  background: #FAF5FF;
+  transform: translateY(-1px);
+}
+
+.option-state-selected {
+  background: #EDE0F8 !important;
+  border-color: #8052AD !important;
+  box-shadow: 0 4px 12px rgba(128, 82, 173, 0.18);
+}
+
+.option-state-correct {
+  background: #EBF8F2 !important;
+  border-color: #278358 !important;
+}
+
+.option-state-incorrect {
+  background: #FDF1F0 !important;
+  border-color: #E29B9B !important;
+}
+
+.option-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  border-radius: 50%;
+  background: #F0E6F8;
+  color: #40304D;
+  font-weight: 700;
+  font-size: 11.5px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.option-state-selected .option-badge {
+  background: #8052AD;
+  color: #FFFFFF;
+}
+
+.option-state-correct .option-badge {
+  background: #278358;
+  color: #FFFFFF;
+}
+
+.option-state-incorrect .option-badge {
+  background: #C44545;
+  color: #FFFFFF;
+}
+
+.option-label-text {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #40304D;
+  line-height: 1.35;
+}
+
+.option-label-text strong {
+  color: #8052AD;
+}
+
+/* ── Dedicated In-Flow Feedback Slot (Never Overlapping) ── */
+.panel-feedback-slot {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  animation: feedbackFadeUp 0.3s ease-out forwards;
+}
+
+@keyframes feedbackFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.feedback-container {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+}
+
+.feedback-box-success {
+  background: #EBF8F2;
+  border: 1.5px solid #A7E4C7;
+  color: #1C6141;
+}
+
+.feedback-box-hint {
+  background: #FFF8EC;
+  border: 1.5px solid #F3D7A4;
+  color: #8C590E;
+}
+
+.feedback-sparkle-icon {
+  font-size: 15px;
+  line-height: 1;
+  margin-top: 1px;
+}
+
+.feedback-headline {
+  display: block;
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 2px;
+}
+
+.feedback-copy {
+  font-size: 12.5px;
+  line-height: 1.38;
+  margin: 0;
+}
+
+.panel-feedback-action {
+  width: 100%;
+}
+
+.panel-cta-btn {
+  position: static !important;
+  width: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  padding: 8px 14px !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  border-radius: 10px !important;
+  box-sizing: border-box !important;
+}
+
+.panel-cta-primary {
+  background: linear-gradient(135deg, #8052AD 0%, #683B94 100%) !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  box-shadow: 0 6px 18px rgba(128, 82, 173, 0.32) !important;
+}
+
+.panel-cta-primary:hover {
+  background: linear-gradient(135deg, #915EBE 0%, #7544A4 100%) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(128, 82, 173, 0.42) !important;
+}
+
+.panel-cta-secondary {
+  background: #EDE2F7 !important;
+  color: #683B94 !important;
+  border: 1.5px solid #C6A5E8 !important;
+}
+
+.panel-cta-secondary:hover {
+  background: #E2D0F3 !important;
+  transform: translateY(-1px);
+}
+
+/* ── Generic Museum Nav Buttons (Bottom Bar) ── */
+.museum-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: 9999px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  border: none;
+  z-index: 25;
+}
+
+.nav-btn-prev {
+  position: absolute;
+  bottom: 24px;
+  left: 28px;
+  background: rgba(255, 251, 255, 0.95);
+  color: #40304D !important;
+  border: 1.5px solid #E6D8F2;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 16px rgba(64, 48, 77, 0.12);
+}
+
+.nav-btn-prev:hover {
+  background: #EDE0F8;
+  border-color: #A47ACB;
+  transform: translateY(-2px);
+}
+
+.nav-btn-next {
+  position: absolute;
+  bottom: 24px;
+  right: 28px;
+  background: linear-gradient(135deg, #8052AD 0%, #683B94 100%) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 8px 24px rgba(128, 82, 173, 0.35);
+}
+
+.nav-btn-next:hover:not(:disabled) {
+  background: linear-gradient(135deg, #915EBE 0%, #7544A4 100%) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(128, 82, 173, 0.45);
+}
+
+.nav-btn-arrow {
+  font-size: 16px;
+  line-height: 1;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   STAGE 2 — FULL-SCREEN CONCEPT REVEAL (reassignment-concept-viewport)
+   ══════════════════════════════════════════════════════════════════════════ */
+.reassignment-concept-viewport {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(180deg, #FAF6FD 0%, #F4EBF9 50%, #ECE0F5 100%);
+  color: #40304D;
+}
+
+.concept-reveal-scroller {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 44px 28px 70px;
+  box-sizing: border-box;
+}
+
+.concept-reveal-canvas {
+  max-width: 980px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* Badge Row */
+.concept-badge-row {
+  display: flex;
+  justify-content: center;
+}
+
+.concept-museum-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  background: #EDE2F7;
+  border: 1px solid #D8C2EE;
+  border-radius: 999px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #8052AD;
+  text-transform: uppercase;
+}
+
+.pill-star {
+  color: #D4A34A;
+  font-size: 13px;
+}
+
+/* Main Heading */
+.concept-hero-title {
+  font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+  font-size: 38px;
+  font-weight: 700;
+  text-align: center;
+  color: #362444;
+  margin: 0;
+  line-height: 1.15;
+}
+
+.concept-hero-subtitle {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+  color: #8052AD;
+  margin: -10px 0 0;
+}
+
+/* Everyday Explanation Card */
+.concept-everyday-card {
+  background: #FFFFFF;
+  border: 1.5px solid #E6D8F2;
+  border-radius: 16px;
+  padding: 20px 26px;
+  box-shadow: 0 10px 28px rgba(64, 48, 77, 0.08);
+}
+
+.everyday-text {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16.5px;
+  line-height: 1.65;
+  color: #40304D;
+  margin: 0;
+}
+
+/* Prominent Discovery Callout */
+.concept-discovery-callout {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: linear-gradient(135deg, #F3E8FC 0%, #EDE0F8 100%);
+  border: 1.5px solid #D4B6EE;
+  border-radius: 16px;
+  padding: 18px 24px;
+  box-shadow: 0 8px 24px rgba(128, 82, 173, 0.14);
+}
+
+.callout-sparkle-icon {
+  font-size: 26px;
+  line-height: 1;
+}
+
+.callout-discovery-text {
+  font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #552880;
+  margin: 0;
+  line-height: 1.45;
+}
+
+/* Python Term Card */
+.concept-term-card {
+  background: #FFFFFF;
+  border: 1.5px solid #E6D8F2;
+  border-radius: 16px;
+  padding: 24px 28px;
+  box-shadow: 0 10px 30px rgba(64, 48, 77, 0.08);
+}
+
+.term-pill-header {
+  margin-bottom: 8px;
+}
+
+.term-pill-tag {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  padding: 4px 12px;
+  background: #FAF0D8;
+  border: 1px solid #EBD5A0;
+  border-radius: 999px;
+  color: #8C590E;
+}
+
+.term-keyword-title {
+  font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #7B3FAF;
+  margin: 8px 0 10px;
+}
+
+.term-main-definition {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 17.5px;
+  font-weight: 600;
+  color: #382449;
+  line-height: 1.55;
+  margin: 0 0 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #F0E4F8;
+}
+
+.term-bullet-list {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.term-bullet-list li {
+  font-size: 15px;
+  line-height: 1.55;
+  color: #4A355A;
+}
+
+.term-bullet-list code {
+  background: #F3E8FC;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-family: 'Fira Code', 'Courier New', monospace;
+  font-weight: 600;
+  color: #682E94;
+  font-size: 14px;
+}
+
+/* ── Clear Before-and-After Memory Map Card ── */
+.concept-memory-map-card {
+  background: #FFFFFF;
+  border: 1.5px solid #E6D8F2;
+  border-radius: 16px;
+  padding: 20px 24px;
+  box-shadow: 0 10px 28px rgba(64, 48, 77, 0.08);
+}
+
+.memory-map-title {
+  font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #382449;
+  margin: 0 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.memory-diagram-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 16px;
+  background: #FAF6FC;
+  border-radius: 14px;
+  padding: 18px;
+  border: 1px solid #ECE0F3;
+}
+
+@media (max-width: 768px) {
+  .memory-diagram-row {
+    flex-direction: column;
+  }
+}
+
+.memory-state-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.state-badge {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #EDE2F7;
+  color: #683B94;
+}
+
+.state-badge-active {
+  background: #8052AD;
+  color: #FFFFFF;
+}
+
+.state-subnote {
+  font-size: 12px;
+  color: #685375;
+  font-weight: 600;
+  text-align: center;
+}
+
+.memory-graph-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #FFFFFF;
+  border: 1.5px solid #E3D2F3;
+  border-radius: 12px;
+  padding: 10px 14px;
+  box-shadow: 0 4px 12px rgba(64, 48, 77, 0.06);
+}
+
+.split-graph {
+  flex-direction: column;
+  gap: 8px;
+}
+
+.graph-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.names-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tag-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 22px;
+  padding: 0 8px;
+  background: #FDF7EA;
+  border: 1px solid #D4A34A;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 12.5px;
+  color: #40304D;
+}
+
+.tag-chip-blue {
+  background: #EEF4FD;
+  border-color: #6A96D8;
+  color: #274D83;
+}
+
+.pointer-arrow {
+  color: #8052AD;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.memory-obj {
+  display: flex;
+  flex-direction: column;
+  padding: 5px 12px;
+  border-radius: 8px;
+  border: 1.5px solid #C6A5E8;
+}
+
+.red-obj {
+  background: #FFF5F5;
+  border-color: #E2B2B8;
+}
+
+.blue-obj {
+  background: #F2F7FF;
+  border-color: #AEC5EB;
+}
+
+.obj-label {
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #685375;
+}
+
+.obj-data {
+  font-family: 'Fira Code', 'Courier New', monospace;
+  font-weight: 700;
+  font-size: 13px;
+  color: #382449;
+}
+
+.memory-state-divider {
+  font-size: 22px;
+  color: #A47ACB;
+}
+
+/* Python Code Card */
+.concept-code-card {
+  background: #251833;
+  border-radius: 16px;
+  padding: 18px 22px;
+  box-shadow: 0 10px 30px rgba(37, 24, 51, 0.25);
+}
+
+.code-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(229, 189, 112, 0.3);
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+
+.code-header-badge {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #E5BD70;
+  text-transform: uppercase;
+}
+
+.code-header-sub {
+  font-size: 12px;
+  color: #C6A5E8;
+}
+
+.code-card-pre {
+  margin: 0;
+  font-family: 'Fira Code', 'Courier New', monospace;
+  font-size: 14px;
+  line-height: 1.58;
+  color: #FDF9FF;
+  overflow-x: auto;
+}
+
+.code-card-pre code {
+  color: #FDF9FF;
+}
+
+/* Key Takeaway Card */
+.concept-takeaway-card {
+  background: linear-gradient(135deg, #F8F2FC 0%, #F1E5F8 100%);
+  border: 1.5px solid #D8C2EE;
+  border-radius: 16px;
+  padding: 20px 26px;
+  box-shadow: 0 8px 24px rgba(128, 82, 173, 0.12);
+}
+
+.takeaway-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.takeaway-icon {
+  color: #D4A34A;
+  font-size: 16px;
+}
+
+.takeaway-badge {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #8052AD;
+  text-transform: uppercase;
+}
+
+.takeaway-body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16.5px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: #382449;
+  margin: 0;
+}
+
+/* ── Bottom Bar in Concept Reveal (Spaced, never overlapping) ── */
+.concept-reveal-bottom-bar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  margin-top: 10px;
+  padding-top: 14px;
+  width: 100%;
+}
+
+.concept-btn-return {
+  position: static !important;
+  background: #FFFFFF !important;
+  color: #40304D !important;
+  border: 1.5px solid #E6D8F2 !important;
+  box-shadow: 0 4px 14px rgba(64, 48, 77, 0.08) !important;
+}
+
+.concept-btn-return:hover {
+  background: #EDE0F8 !important;
+  border-color: #A47ACB !important;
+  transform: translateY(-2px);
+}
+
+.concept-btn-continue {
+  position: static !important;
+  background: linear-gradient(135deg, #8052AD 0%, #683B94 100%) !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  box-shadow: 0 6px 20px rgba(128, 82, 173, 0.35) !important;
+}
+
+.concept-btn-continue:hover {
+  background: linear-gradient(135deg, #915EBE 0%, #7544A4 100%) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(128, 82, 173, 0.45) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   STAGE 2 & STAGE 3 REFINED STYLES: CONCEPT DISCOVERY & KNOWLEDGE CHECK
+   ══════════════════════════════════════════════════════════════════════════ */
+.chamber-concept-viewport,
+.chamber-quiz-viewport {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(180deg, #FAF6FD 0%, #F4EBF9 50%, #ECE0F5 100%);
+  color: #40304D;
+}
+
+.chamber-scroll-frame {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 80px 28px 70px;
+  box-sizing: border-box;
+}
+
+.chamber-content-stack {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Card Foundation */
+.concept-card {
+  background: #FFFFFF;
+  border: 1.5px solid #E6D8F2;
+  border-radius: 16px;
+  padding: 22px 26px;
+  box-shadow: 0 10px 28px rgba(64, 48, 77, 0.08);
+  box-sizing: border-box;
+}
+
+.card-micro-label {
+  display: inline-block;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #8052AD;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+/* Stage 2: Code Block & Output Box */
+.concept-code-block {
+  background: #251833;
+  color: #FDF9FF;
+  border-radius: 12px;
+  padding: 16px 20px;
+  font-family: 'Fira Code', 'Courier New', monospace;
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 8px 0 12px;
+  overflow-x: auto;
+}
+
+.concept-code-block code {
+  color: #FDF9FF;
+}
+
+.code-output-box {
+  background: #FAF6FC;
+  border: 1px solid #E6D8F2;
+  border-left: 4px solid #8052AD;
+  border-radius: 8px;
+  padding: 10px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.output-label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #685375;
+}
+
+.output-text {
+  margin: 0;
+  font-family: 'Fira Code', 'Courier New', monospace;
+  font-size: 14px;
+  font-weight: 700;
+  color: #382449;
+}
+
+.output-text code {
+  color: #382449;
+}
+
+/* Stage 2: Takeaway Card */
+.takeaway-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.takeaway-star {
+  color: #D4A34A;
+  font-size: 16px;
+}
+
+.takeaway-kicker {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #8052AD;
+  text-transform: uppercase;
+}
+
+.takeaway-lead {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 17.5px;
+  font-weight: 700;
+  line-height: 1.55;
+  color: #382449;
+  margin: 0;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   STAGE 3: FINAL KNOWLEDGE CHECK STYLES
+   ══════════════════════════════════════════════════════════════════════════ */
+.quiz-stage-card {
+  max-width: 820px;
+  margin: 0 auto;
+  background: rgba(255, 251, 255, 0.98);
+  border: 1.5px solid #E6D8F2;
+  border-radius: 20px;
+  padding: 32px 36px;
+  box-shadow: 0 16px 44px rgba(64, 48, 77, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.quiz-hero-title {
+  font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+  font-size: 32px;
+  font-weight: 700;
+  text-align: center;
+  color: #362444;
+  margin: 0;
+}
+
+.quiz-intro-copy {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  text-align: center;
+  color: #685375;
+  margin: -8px 0 4px;
+}
+
+.quiz-intro-copy code {
+  background: #F0E4F8;
+  padding: 2px 7px;
+  border-radius: 6px;
+  color: #8052AD;
+  font-weight: 700;
+}
+
+.quiz-code-card {
+  background: #251833;
+  border-radius: 14px;
+  padding: 18px 22px;
+  box-shadow: 0 8px 24px rgba(37, 24, 51, 0.25);
+  box-sizing: border-box;
+}
+
+.code-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(230, 216, 242, 0.12);
+  flex-wrap: wrap;
+}
+
+.code-header-row .card-micro-label,
+.quiz-code-card .card-micro-label {
+  display: inline-block;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #E5BD70;
+  text-transform: uppercase;
+  margin-bottom: 0;
+  line-height: 1.2;
+}
+
+.code-header-row .code-lang-tag {
+  display: inline-flex;
+  align-items: center;
+  font-family: 'Fira Code', 'Courier New', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: #C9B6DD;
+  background: rgba(230, 216, 242, 0.09);
+  border: 1px solid rgba(230, 216, 242, 0.16);
+  padding: 2px 9px;
+  border-radius: 6px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.quiz-code-block {
+  margin: 0;
+  font-family: 'Fira Code', 'Courier New', monospace;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #FDF9FF;
+}
+
+.quiz-code-block code {
+  color: #FDF9FF;
+}
+
+.quiz-question-prompt {
+  font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+  font-size: 21px;
+  font-weight: 700;
+  color: #382449;
+  text-align: center;
+  margin: 4px 0 0;
+}
+
+.quiz-question-prompt code {
+  color: #8052AD;
+  background: #EDE2F7;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.quiz-options-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 680px) {
+  .quiz-options-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .quiz-code-card {
+    padding: 14px 18px;
+  }
+
+  .code-header-row {
+    gap: 10px;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+  }
+
+  .code-header-row .card-micro-label {
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+  }
+
+  .code-header-row .code-lang-tag {
+    font-size: 10px;
+    padding: 2px 7px;
+  }
+}
+
+.quiz-option-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+  background: #FFFFFF;
+  border: 1.5px solid #E6D8F2;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.22s ease;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.quiz-option-card:hover:not(:disabled) {
+  border-color: #A47ACB;
+  background: #FAF5FF;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(128, 82, 173, 0.15);
+}
+
+.quiz-option-correct {
+  background: #EBF8F2 !important;
+  border-color: #278358 !important;
+  box-shadow: 0 4px 14px rgba(39, 131, 88, 0.2) !important;
+}
+
+.quiz-option-correct .option-badge {
+  background: #278358 !important;
+  color: #FFFFFF !important;
+}
+
+.quiz-option-incorrect {
+  background: #FDF1F0 !important;
+  border-color: #E29B9B !important;
+}
+
+.quiz-option-incorrect .option-badge {
+  background: #C44545 !important;
+  color: #FFFFFF !important;
+}
+
+.option-code-text {
+  font-family: 'Fira Code', 'Courier New', monospace;
+  font-size: 16.5px;
+  font-weight: 700;
+  color: #382449;
+}
+
+.option-plain-text {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: #382449;
+  line-height: 1.4;
+}
+
+.quiz-feedback-box {
+  animation: feedbackFadeUp 0.3s ease-out forwards;
+}

@@ -1,16 +1,17 @@
 import http from 'node:http';
+import {getLesson} from './lesson-registry.mjs';
 import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { launchOriginal, publicJob, closeOriginals } from './original-runtime.mjs';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
-const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.mp3': 'audio/mpeg', '.wav': 'audio/wav', '.woff2': 'font/woff2', '.md': 'text/plain; charset=utf-8', '.txt': 'text/plain; charset=utf-8' };
+const mime = { '.wasm':'application/wasm', '.lottie':'application/zip', '.py': 'text/plain; charset=utf-8', '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.mp3': 'audio/mpeg', '.wav': 'audio/wav', '.woff2': 'font/woff2', '.md': 'text/plain; charset=utf-8', '.txt': 'text/plain; charset=utf-8' };
 export function resolveRequest(url) {
   const pathname = decodeURIComponent(new URL(url, 'http://localhost').pathname);
-  const prefix = pathname.startsWith('/submissions/') ? '/submissions/' : pathname.startsWith('/other-submissions/') ? '/other-submissions/' : null;
+  const prefix = pathname.startsWith('/submissions/') ? '/submissions/' : null;
   const relative = prefix ? pathname.slice(prefix.length) : pathname.slice(1) || 'index.html';
-  const base = prefix ? path.join(root, prefix === '/submissions/' ? 'summership-26-prs' : 'rekhabattu-pr') : path.join(root, 'library');
+  const base = prefix ? path.join(root, 'case-studies') : path.join(root, 'library');
   const target = path.resolve(base, relative);
   if (!target.startsWith(base + path.sep) && target !== base) return null;
   if (relative.split(/[\\/]/).some(p => p.startsWith('.') || p === 'node_modules')) return null;
@@ -20,6 +21,11 @@ export function resolveRequest(url) {
 export const server = http.createServer(async (req, res) => {
   try {
     const requestUrl=new URL(req.url,'http://localhost');
+    if(requestUrl.pathname.startsWith('/api/lessons/')&&req.method==='GET'){
+      const lesson=await getLesson(decodeURIComponent(requestUrl.pathname.slice('/api/lessons/'.length)));
+      res.writeHead(lesson?200:404,{'Content-Type':'application/json','Cache-Control':'no-store'});
+      return res.end(JSON.stringify(lesson||{message:'Lesson not found.'}));
+    }
     if(requestUrl.pathname==='/api/originals/launch'&&req.method==='POST'){
       const origin=req.headers.origin;
       if(!origin||new URL(origin).host!==req.headers.host){res.writeHead(403);return res.end('Open original apps from the PyBe library.');}
@@ -38,7 +44,7 @@ export const server = http.createServer(async (req, res) => {
       const entry = catalog.stories.find(s => s.id === id);
       if (!entry) { res.writeHead(404); return res.end('Submission not found'); }
       const target = path.resolve(root, entry.source);
-      if (!['summership-26-prs','rekhabattu-pr'].some(dir=>target.startsWith(path.join(root,dir)+path.sep))) { res.writeHead(403); return res.end(); }
+      if (!['case-studies'].some(dir=>target.startsWith(path.join(root,dir)+path.sep))) { res.writeHead(403); return res.end(); }
       res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8', 'X-Content-Type-Options': 'nosniff' });
       return res.end(await readFile(target));
     }
@@ -46,7 +52,7 @@ export const server = http.createServer(async (req, res) => {
     if (!target) { res.writeHead(403); return res.end('Not available'); }
     if ((await stat(target)).isDirectory()) target = path.join(target, 'index.html');
     let body = await readFile(target);
-    if ((req.url.startsWith('/submissions/') || req.url.startsWith('/other-submissions/')) && path.extname(target) === '.html') {
+    if (req.url.startsWith('/submissions/') && path.extname(target) === '.html') {
       const base = new URL('.', new URL(req.url, 'http://localhost')).pathname;
       body = body.toString().replace(/((?:src|href)\s*=\s*["'])\/(?!\/)/g, `$1${base}`).replace(/(url\(["']?)\/(?!\/)/g, `$1${base}`);
     }

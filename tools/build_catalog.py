@@ -1,10 +1,12 @@
 """Rebuild the local catalog from reviewed submissions; no network or dependencies."""
 import hashlib
+import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SUB = ROOT / 'summership-26-prs'
+SUB = ROOT / 'case-studies'
 OUT = ROOT / 'library'
+FOLDERS = json.loads((ROOT / 'tools/submission-folders.json').read_text(encoding='utf-8'))
 BUCKETS = [
     ('foundations', 'First steps', 'Give information a name. Make your first Python program.', '01', 'sprout'),
     ('flow', 'Decisions & loops', 'Choose a path, repeat an action, and know when to stop.', '02', 'route'),
@@ -31,6 +33,7 @@ DEFS = [
  ('strings','collections','Strings & text processing','Clean, split, join, and format everyday text.','strip; split; join; upper; replace; formatting; parsing'),
  ('indexing','collections','Indexing & slicing','Retrieve a single item or a slice of a sequence.','Zero-based indexing; negative indexes; slices; steps'),
  ('lists','collections','Lists','Keep an ordered collection that can change.','append; insert; remove; pop; sort; len; mutation'),
+ ('stacks','collections','Stacks & LIFO','Undo the most recent action with a last-in, first-out stack.','Push with append; pop; LIFO; undo'),
  ('tuples','collections','Tuples & immutability','Store ordered records whose references stay fixed.','Tuples; mixed types; unpacking; nested mutable values'),
  ('sets','collections','Sets','Keep unique items and compare groups.','Uniqueness; membership; union; intersection; difference'),
  ('dictionaries','collections','Dictionaries & hashing','Connect a unique key directly to a value.','Key-value pairs; get; items; hashing; collisions; lookup costs'),
@@ -63,12 +66,12 @@ stories = []
 def stable_id(prefix,*parts):
     return prefix+'-'+hashlib.sha256('\0'.join(parts).encode('utf-8')).hexdigest()[:16]
 def add(author, title, ids, entry=None, description=None, evidence=None):
-    directory = SUB / author
+    directory = SUB / FOLDERS[author]
     if entry:
         assert (directory / entry).is_file(), (author, entry)
     stories.append(dict(id=stable_id('story',author,title), title=title, author=author, concepts=ids.split(),
         mode='original' if entry else 'source',
-        entry=f'/submissions/{author}/{entry}' if entry else None,
+        entry=f'/submissions/{FOLDERS[author]}/{entry}' if entry else None,
         description=description or f'Explore {title} through a story-first Python case study.',
         source=str((directory / (evidence or entry or 'README.md')).relative_to(ROOT)).replace('\\','/')))
 
@@ -111,7 +114,7 @@ for author,title,ids,evidence in [
  ('Jasdeep Kaur','PyBe Gurukul: Lotus, Well & Bell','for while control','gurukul/README.md'),
  ('Jasvinder Kaur','The Recursion Discovery Journey','recursion','README.md'),
  ('joseph-antony-benedict','The Dictionary Discovery Adventure','dictionaries errors','README.md'),
- ('Kalyanam Hasith','Find and Squash the Bug','variables lists for strings indexing arithmetic comparison conditionals control dictionaries functions','product_file.md'),
+ ('Kalyanam Hasith','Find and Squash the Bug','variables lists for while strings indexing arithmetic comparison conditionals control dictionaries functions errors','product_file.md'),
  ('Mahi Agarwal',"Robo’s Magic Loop & Doraemon’s Memory Pockets",'for while variables','README.md'),
  ('Manav Bhatt','The Lost Kingdom of Python','lists tuples sets dictionaries','client/index.html'),
  ('Mohammad Hamdan',"Dabbo’s Orchard",'variables types arithmetic','app.py'),
@@ -132,9 +135,9 @@ for author,title,ids,evidence in [
  ('Somya  Kapoor','Tiffin Trail','functions scope closures','tiffin trail-case study/src/TiffinTrail.jsx'),
  ('Vanisha Tiwari',"Buddy’s Magic Pet Shop",'encapsulation classes','README.md'),
 ]:
-    assert (SUB/author/evidence).is_file(), (author,evidence)
+    assert (SUB/FOLDERS[author]/evidence).is_file(), (author,evidence)
     add(author,title,ids,evidence=evidence)
 
 
 from original_catalog import finalize
-finalize(ROOT,SUB,OUT,concepts,stories,BUCKETS,stable_id,add)
+finalize(ROOT,SUB,OUT,concepts,stories,BUCKETS,stable_id,add,FOLDERS)

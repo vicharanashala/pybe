@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Smart Factory — Fun Interactive Story of Python Generators & yield</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Top Simple Navigation Bar -->
+  <header class="top-nav">
+    <div class="nav-wrapper">
+      <div class="brand">
+        <span class="brand-emoji">🏭</span>
+        <div>
+          <span class="lab-tag">PyBe Experience Lab</span>
+          <h1 class="brand-heading">The Smart Factory</h1>
+        </div>
+      </div>
+
+      <div class="nav-right">
+        <button id="soundBtn" class="pill-btn sound-btn" title="Toggle Sound">
+          <span id="soundEmoji">🔊</span> Sound: <span id="soundStatus">ON</span>
+        </button>
+        <div class="student-pill">
+          Author: <strong>Vighnesh Bhilare</strong>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Progress Stepper -->
+  <nav class="stepper-bar">
+    <div class="stepper-track" id="stepperTrack">
+      <button class="step-item active" data-step="1">
+        <span class="num">1</span>
+        <span class="label">The Story</span>
+      </button>
+      <button class="step-item" data-step="2">
+        <span class="num">2</span>
+        <span class="label">The Problem</span>
+      </button>
+      <button class="step-item" data-step="3">
+        <span class="num">3</span>
+        <span class="label">The Big Idea</span>
+      </button>
+      <button class="step-item" data-step="4">
+        <span class="num">4</span>
+        <span class="label">Conveyor Game</span>
+      </button>
+      <button class="step-item" data-step="5">
+        <span class="num">5</span>
+        <span class="label">Simple Code</span>
+      </button>
+      <button class="step-item" data-step="6">
+        <span class="num">6</span>
+        <span class="label">Knowledge Quiz</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Container -->
+  <main class="page-container">
+
+    <!-- ==========================================
+         PAGE 1: THE STORY (Backstory & Scenario)
+         ========================================== -->
+    <section class="page-card active" id="page-1">
+      <div class="card-inner">
+        <div class="tag-row">
+          <span class="chip chip-blue">📍 Precision Motors Plant · Pune</span>
+          <span class="chip chip-yellow">Shift #1 Incident</span>
+        </div>
+
+        <h2 class="title">Meet Line #4: The Electric Car Bearing Line</h2>
+
+        <p class="lead">
+          Imagine you just joined a car parts factory as a <strong>Junior Quality Inspector</strong>. 
+          Your plant makes smooth metal <strong>wheel bearings</strong> for electric cars so wheels can spin without friction.
+        </p>
+
+        <!-- Visual Story Card -->
+        <div class="story-visual-box">
+          <div class="story-avatar-side">
+            <div class="avatar-circle">👷‍♂️</div>
+            <div class="avatar-title">
+              <strong>Supervisor Sharma</strong>
+              <span>Factory Floor Chief</span>
+            </div>
+          </div>
+          <div class="story-dialogue-side">
+            <p class="speech-bubble">
+              "Welcome to the team! Our factory produces <strong>500,000 bearings every day</strong>. 
+              Before we pack them into boxes for car makers, each bearing has to be tested for cracks. 
+              If a bearing is cracked, the car will shake!<br><br>
+              <strong>The emergency:</strong> Our inspection computer just froze and crashed with a loud red alarm! 
+              Can you help me find out what broke the computer?"
+            </p>
+          </div>
+        </div>
+
+        <!-- Fun Explainer -->
+        <div class="friendly-highlight">
+          <span class="highlight-icon">🎯</span>
+          <div>
+            <strong>What you will discover in this lab:</strong>
+            <p>You will see why storing 500,000 items at once crashes a computer, and how a clever tool called <strong>yield</strong> lets you inspect millions of parts easily using a virtual conveyor belt!</p>
+          </div>
+        </div>
+
+        <div class="bottom-actions">
+          <div></div>
+          <button class="btn btn-blue" onclick="navTo(2)">
+            Investigate Why It Crashed ➔
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         PAGE 2: THE PROBLEM (The Heavy Table Crash)
+         ========================================== -->
+    <section class="page-card" id="page-2">
+      <div class="card-inner">
+        <div class="tag-row">
+          <span class="chip chip-red">🚨 The Mistake</span>
+          <span class="chip chip-gray">Why Did The Computer Crash?</span>
+        </div>
+
+        <h2 class="title">The Problem: Why Using a "List" Crashes the Computer</h2>
+
+        <p class="lead">
+          The intern tried to solve the factory problem using what most beginners use: a <strong>List</strong>. 
+          Here is why that broke everything:
+        </p>
+
+        <!-- Short Explanation of What a List Does -->
+        <div class="list-danger-explainer">
+          <div class="explainer-header">
+            <span class="explainer-icon">📋</span>
+            <div>
+              <h3>How a "List" Overloads Computer Memory</h3>
+              <p>
+                In programming, a <strong>List</strong> is like a giant bucket in your computer's RAM (memory). 
+                When you store items in a list, the computer must keep <strong>all 500,000 items alive in memory at the exact same second</strong>.
+              </p>
+            </div>
+          </div>
+
+          <div class="list-three-steps">
+            <div class="step-mini-card">
+              <span class="step-tag">1. It Hoards Everything</span>
+              <p>Even though the inspector only needs Part #1 right now, the list forces the computer to hold Parts #1 through #500,000.</p>
+            </div>
+            <div class="step-mini-card">
+              <span class="step-tag">2. Memory Overflows</span>
+              <p>Your computer only has a fixed amount of RAM. 500,000 items fill up the memory until not a single byte is left.</p>
+            </div>
+            <div class="step-mini-card danger-card">
+              <span class="step-tag">3. 💥 The Crash!</span>
+              <p>The computer cannot breathe! The system panics and kills the program with an <strong>Out of Memory</strong> crash.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Table Experiment -->
+        <div class="interactive-experiment-card">
+          <div class="exp-controls">
+            <h3>Try Stacking Boxes on the Table:</h3>
+            <p class="helper-text">
+              The intern's list is just like telling workers: <em>"Do not check anything yet! First make all 500,000 bearings and pile every single box onto the inspection table!"</em>
+            </p>
+
+            <div class="slider-wrapper">
+              <div class="slider-header">
+                <span>Boxes on Table:</span>
+                <strong id="boxCounterLabel">20,000 boxes</strong>
+              </div>
+              <input type="range" id="boxPilerSlider" min="20000" max="500000" step="20000" value="20000" oninput="onSliderMove(this.value)">
+              <div class="slider-ticks">
+                <span>20K</span>
+                <span>150K</span>
+                <span>300K</span>
+                <span>500K</span>
+              </div>
+            </div>
+
+            <!-- Memory Bar -->
+            <div class="ram-meter">
+              <div class="ram-meter-top">
+                <span>Computer Memory (RAM) Filled:</span>
+                <strong id="ramStatusBadge">15% (Safe)</strong>
+              </div>
+              <div class="ram-bar-bg">
+                <div class="ram-bar-fill" id="ramBarFill" style="width: 15%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Physical Table Animation -->
+          <div class="exp-visual">
+            <div class="table-scene" id="tableScene">
+              <div class="boxes-pile" id="boxesPile"></div>
+              
+              <div class="wooden-table" id="woodenTable">
+                <div class="plank"></div>
+                <div class="leg leg-left"></div>
+                <div class="leg leg-right"></div>
+              </div>
+
+              <!-- Crash Popup -->
+              <div class="crash-sign" id="crashSign">
+                <div class="crash-msg">
+                  💥 TABLE CRASHED!<br>
+                  <small>Computer ran out of memory!</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- The Realization -->
+        <div class="friendly-highlight warning-bg">
+          <span class="highlight-icon">💡</span>
+          <div>
+            <strong>The Common Sense Question:</strong>
+            <p>
+              The inspector only has <strong>two hands</strong> and can only check <strong>one bearing at a time</strong>. 
+              So why in the world did we force all 500,000 boxes to sit on the table at once?
+            </p>
+          </div>
+        </div>
+
+        <div class="bottom-actions">
+          <button class="btn btn-gray" onclick="navTo(1)">⬅ Back</button>
+          <button class="btn btn-blue" onclick="navTo(3)">
+            See The Clever Fix ➔
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         PAGE 3: THE BIG IDEA (The Conveyor Fix)
+         ========================================== -->
+    <section class="page-card" id="page-3">
+      <div class="card-inner">
+        <div class="tag-row">
+          <span class="chip chip-green">✨ The Clever Solution</span>
+          <span class="chip chip-blue">Simple Real-Life Fix</span>
+        </div>
+
+        <h2 class="title">The Secret: Don't Pile Boxes — Use a Conveyor Belt!</h2>
+
+        <p class="lead">
+          Instead of buying a stadium-sized table to store 500,000 boxes, smart factories use an 
+          <strong>automated conveyor belt</strong>. Look at the difference:
+        </p>
+
+        <!-- Friendly Comparison Cards -->
+        <div class="compare-grid">
+          
+          <!-- Bad Way Card -->
+          <div class="card-box card-bad">
+            <div class="card-box-header">
+              <span class="big-icon">📦</span>
+              <div>
+                <h3>The Piling Way (List)</h3>
+                <span class="badge-status badge-red">Heavy & Risky</span>
+              </div>
+            </div>
+            <p class="card-desc">
+              Make all 500,000 parts upfront. Pile them on the table until the table breaks.
+            </p>
+            <div class="mini-art-box">
+              <div class="art-pile">📦📦📦📦📦📦<br>📦📦📦📦📦📦📦📦</div>
+              <span class="art-sub red-text">Table collapses! Memory fills up!</span>
+            </div>
+            <ul class="check-list">
+              <li>❌ Wastes huge memory</li>
+              <li>❌ Long waiting time before starting</li>
+              <li>❌ Crashes if dataset is too big</li>
+            </ul>
+          </div>
+
+          <!-- Good Way Card -->
+          <div class="card-box card-good">
+            <div class="card-box-header">
+              <span class="big-icon">⚙️</span>
+              <div>
+                <h3>The Conveyor Way (Yield)</h3>
+                <span class="badge-status badge-green">Light & Smooth</span>
+              </div>
+            </div>
+            <p class="card-desc">
+              Make <strong>one</strong> bearing. Slide it to the inspector. <strong>Pause and wait</strong>. When asked for more, slide the next!
+            </p>
+            <div class="mini-art-box">
+              <div class="art-conveyor">
+                <span>⚙️ #1</span> ➔ <span class="sensor-pill">🔍 Sensor</span> ➔ <span>📦 Next</span>
+              </div>
+              <span class="art-sub green-text">Only 1 bearing on the belt at a time!</span>
+            </div>
+            <ul class="check-list">
+              <li>✅ Uses almost zero memory</li>
+              <li>✅ Starts working instantly</li>
+              <li>✅ Can run forever without crashing</li>
+            </ul>
+          </div>
+
+        </div>
+
+        <!-- The Big Takeaway -->
+        <div class="friendly-highlight green-bg">
+          <span class="highlight-icon">🌟</span>
+          <div>
+            <strong>The 3-Step Secret of `yield`:</strong>
+            <p>1. Make one item ➔ 2. Hand it over and <strong>PAUSE</strong> ➔ 3. When called again with <strong>next()</strong>, continue smoothly!</p>
+          </div>
+        </div>
+
+        <div class="bottom-actions">
+          <button class="btn btn-gray" onclick="navTo(2)">⬅ Back</button>
+          <button class="btn btn-blue" onclick="navTo(4)">
+            Play With The Conveyor Belt ➔
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         PAGE 4: FACTORY PLAYGROUND (The Live Simulator)
+         ========================================== -->
+    <section class="page-card" id="page-4">
+      <div class="card-inner">
+        <div class="tag-row">
+          <span class="chip chip-purple">🎮 Interactive Playground</span>
+          <span class="chip chip-green">Zero Code — Pure Fun!</span>
+        </div>
+
+        <h2 class="title">Station #4: Live Factory Floor Simulator</h2>
+        <p class="lead">
+          Step up to the controls! Pull the lever to request bearings one-by-one. 
+          Watch the machine make a bearing, slide it down, inspect it with the laser, and <strong>pause</strong>!
+        </p>
+
+        <!-- THE SIMULATOR CONSOLE -->
+        <div class="game-console">
+          
+          <!-- Stats Header -->
+          <div class="stats-ribbon">
+            <div class="stat-pill">
+              <span class="s-label">Items in Memory:</span>
+              <strong class="s-val text-green" id="gameRamVal">1 Bearing (Zero Strain!)</strong>
+            </div>
+            <div class="stat-pill">
+              <span class="s-label">Inspected:</span>
+              <strong class="s-val" id="gameTotalVal">0</strong>
+            </div>
+            <div class="stat-pill">
+              <span class="s-label">Passed (Good):</span>
+              <strong class="s-val text-green" id="gamePassedVal">0</strong>
+            </div>
+            <div class="stat-pill">
+              <span class="s-label">Defects Caught:</span>
+              <strong class="s-val text-red" id="gameDefectsVal">0</strong>
+            </div>
+            <div class="stat-pill state-pill">
+              <span class="s-label">Machine Status:</span>
+              <strong class="s-val text-yellow" id="gameStatusVal">PAUSED & WAITING</strong>
+            </div>
+          </div>
+
+          <!-- THE ANIMATED CONVEYOR VIEWPORT -->
+          <div class="conveyor-arena">
+            
+            <!-- Hopper on Left -->
+            <div class="arena-left">
+              <div class="box-label">Raw Parts Hopper</div>
+              <div class="hopper-chute">
+                <div class="raw-balls">
+                  <div class="mini-ball"></div>
+                  <div class="mini-ball"></div>
+                  <div class="mini-ball"></div>
+                </div>
+              </div>
+              <span class="hopper-count-text" id="hopperQueueText">50 parts ready</span>
+            </div>
+
+            <!-- Conveyor Track in Center -->
+            <div class="arena-center">
+              
+              <!-- Laser Scanner Assembly -->
+              <div class="scanner-assembly">
+                <div class="scanner-head">
+                  <div class="scanner-eye"></div>
+                  <div class="scanner-laser-beam" id="scannerLaserBeam"></div>
+                </div>
+                <div class="scanner-tag">Laser Crack Detector</div>
+              </div>
+
+              <!-- Moving Belt -->
+              <div class="belt-housing">
+                <div class="belt-track" id="beltTrack"></div>
+                <div class="gear gear-left"></div>
+                <div class="gear gear-right"></div>
+
+                <!-- Active Bearing Moving Along Belt -->
+                <div class="bearing-carrier" id="bearingCarrier">
+                  <div class="shiny-bearing" id="shinyBearing">
+                    <div class="bearing-core">
+                      <span id="bearingNum">Ready</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Live Status Toast -->
+              <div class="telemetry-toast" id="telemetryToast">
+                <span id="telemetryMsg">👉 Pull the lever below to ask for the first bearing!</span>
+              </div>
+            </div>
+
+            <!-- Shipped Bin on Right -->
+            <div class="arena-right">
+              <div class="box-label">Approved & Shipped</div>
+              <div class="carton-bin" id="cartonBin">
+                <div class="shipped-badge" id="shippedBadge">0</div>
+                📦
+              </div>
+              <span class="shipped-sub">Ready for Cars</span>
+            </div>
+
+          </div>
+
+          <!-- DYNAMIC COACH POP-OUT EXPLAINER (PULL 1 & PULL 2) -->
+          <div class="coach-popup" id="coachPopup" style="display: none;">
+            <div class="coach-card">
+              <div class="coach-top">
+                <span class="coach-icon" id="coachIcon">🕹️</span>
+                <strong class="coach-title" id="coachTitle">Coach Explainer</strong>
+                <button class="coach-dismiss" onclick="dismissCoach()">✕</button>
+              </div>
+              <div class="coach-content" id="coachContent">
+                <!-- Injected dynamically on pull 1 and pull 2 -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Machine State Indicator (The "Zzz... PAUSED" indicator) -->
+          <div class="pause-indicator-bar" id="pauseBar">
+            <div class="pause-light" id="pauseLight">⏸️</div>
+            <div class="pause-text" id="pauseText">
+              <strong>Machine is Paused at `yield`:</strong> It finished bearing #0 and is sleeping. It uses zero computer power while waiting for you!
+            </div>
+          </div>
+
+          <!-- Control Buttons -->
+          <div class="console-actions">
+            <div class="lever-group">
+              <button class="btn btn-action-big" id="pullLeverButton" onclick="clickPullLever()">
+                <span class="lever-symbol">🕹️</span>
+                <span>Pull Lever: <strong>"Give Me Next!"</strong> (next())</span>
+              </button>
+
+              <button class="btn btn-secondary-mode" id="autoStreamButton" onclick="clickAutoStream()">
+                <span id="autoStreamIcon">▶️</span>
+                <span id="autoStreamLabel">Continuous Mode</span>
+              </button>
+
+              <button class="btn btn-text" onclick="resetConveyorGame()">
+                🔄 Reset
+              </button>
+            </div>
+
+            <div class="speed-group">
+              <span class="speed-title">Belt Speed:</span>
+              <button class="speed-toggle active" id="spdNormal" onclick="changeSpeed(1000, this)">Normal</button>
+              <button class="speed-toggle" id="spdFast" onclick="changeSpeed(450, this)">Fast ⚡</button>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="bottom-actions">
+          <button class="btn btn-gray" onclick="navTo(3)">⬅ Back</button>
+          <button class="btn btn-blue" onclick="navTo(5)">
+            See How Code Writes This ➔
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         PAGE 5: SIMPLE CODE (2nd to Last Page)
+         ========================================== -->
+    <section class="page-card" id="page-5">
+      <div class="card-inner">
+        <div class="tag-row">
+          <span class="chip chip-blue">Connecting To Code</span>
+          <span class="chip chip-purple">Super Short & Simple</span>
+        </div>
+
+        <h2 class="title">How Do We Write This in Python?</h2>
+
+        <p class="lead">
+          Now that you’ve played with the conveyor belt, look how easy this is in Python. 
+          It only uses <strong>two friendly words</strong>:
+        </p>
+
+        <!-- Two Concept Cards -->
+        <div class="code-cards-duo">
+          
+          <div class="mini-concept-card">
+            <div class="m-icon">⏸️</div>
+            <h4>1. The word <code>yield</code></h4>
+            <p>
+              In a normal function, <code>return</code> finishes the function forever. 
+              With <strong><code>yield</code></strong>, Python gives you <strong>one item</strong>, <strong>pauses right there</strong>, and goes to sleep!
+            </p>
+          </div>
+
+          <div class="mini-concept-card">
+            <div class="m-icon">🕹️</div>
+            <h4>2. The word <code>next()</code></h4>
+            <p>
+              Whenever you want the next item from your paused generator, you simply call <strong><code>next()</code></strong>. 
+              Python wakes up, gives the next item, and pauses again!
+            </p>
+          </div>
+
+        </div>
+
+        <!-- The 4-line Code Comparison -->
+        <div class="snippets-side-by-side">
+          
+          <div class="snippet-card bad-code">
+            <div class="snippet-title-bar">
+              <span>❌ The Bad Way: Piling into a List</span>
+              <span class="chip-sm chip-red">Heavy Memory!</span>
+            </div>
+            <pre><code><span class="k">def</span> make_all_bearings():
+    all_boxes = []
+    <span class="k">for</span> i <span class="k">in</span> range(500000):
+        all_boxes.append(i)  <span class="c"># Piles all 500,000 in RAM</span>
+    <span class="k">return</span> all_boxes         <span class="c"># Returns all at once 💥</span></code></pre>
+          </div>
+
+          <div class="snippet-card good-code">
+            <div class="snippet-title-bar">
+              <span>✅ The Smart Way: Python Generator</span>
+              <span class="chip-sm chip-green">Zero Memory!</span>
+            </div>
+            <pre><code><span class="k">def</span> bearing_conveyor():
+    <span class="k">for</span> i <span class="k">in</span> range(500000):
+        <span class="k">yield</span> i        <span class="c"># Gives ONE item & PAUSES ⏸️</span>
+
+<span class="c"># How you pull items one by one:</span>
+conveyor = bearing_conveyor()
+part1 = next(conveyor)   <span class="c"># Gives Part 1</span>
+part2 = next(conveyor)   <span class="c"># Gives Part 2</span></code></pre>
+          </div>
+
+        </div>
+
+        <!-- Real life use -->
+        <div class="friendly-highlight blue-bg">
+          <span class="highlight-icon">💡</span>
+          <div>
+            <strong>When do programmers use this in real life?</strong>
+            <p>Whenever reading massive CSV files, downloading huge datasets, or reading live sensor data. It keeps computers fast and prevents crashing!</p>
+          </div>
+        </div>
+
+        <div class="bottom-actions">
+          <button class="btn btn-gray" onclick="navTo(4)">⬅ Back</button>
+          <button class="btn btn-blue" onclick="navTo(6)">
+            Take The Knowledge Quiz ➔
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         PAGE 6: KNOWLEDGE QUIZ (Last Page)
+         ========================================== -->
+    <section class="page-card" id="page-6">
+      <div class="card-inner">
+        <div class="tag-row">
+          <span class="chip chip-gold">🏆 Final Milestone</span>
+          <span class="chip chip-blue">Quality Check</span>
+        </div>
+
+        <h2 class="title">Plant Inspector Knowledge Quiz</h2>
+        <p class="lead">
+          Answer these 3 quick questions to check your understanding of Python Generators and lazy evaluation!
+        </p>
+
+        <!-- 3 Balanced Questions (NO longest answer bias!) -->
+        <div class="quiz-stack">
+          
+          <!-- Q1 -->
+          <div class="q-card" id="qCard1">
+            <div class="q-header">
+              <span class="q-num">1</span>
+              <h4>When a Python function hits the <code>yield</code> keyword, what does it do?</h4>
+            </div>
+            <div class="q-options">
+              <button class="opt-btn" onclick="checkQ(1, 'A', false, this)">
+                A) It terminates the computer and deletes your code files.
+              </button>
+              <button class="opt-btn" onclick="checkQ(1, 'B', true, this)">
+                B) It hands over one item and pauses right there.
+              </button>
+              <button class="opt-btn" onclick="checkQ(1, 'C', false, this)">
+                C) It repeats the entire loop a hundred times instantly.
+              </button>
+            </div>
+            <div class="feedback-box" id="qFeed1"></div>
+          </div>
+
+          <!-- Q2 -->
+          <div class="q-card" id="qCard2">
+            <div class="q-header">
+              <span class="q-num">2</span>
+              <h4>Why is the conveyor belt (`yield`) better for computer memory than the table (`list`)?</h4>
+            </div>
+            <div class="q-options">
+              <button class="opt-btn" onclick="checkQ(2, 'A', true, this)">
+                A) Only one item sits in memory at any time.
+              </button>
+              <button class="opt-btn" onclick="checkQ(2, 'B', false, this)">
+                B) Because metal bearings do not use electricity.
+              </button>
+              <button class="opt-btn" onclick="checkQ(2, 'C', false, this)">
+                C) It stores all 500,000 items inside the monitor screen.
+              </button>
+            </div>
+            <div class="feedback-box" id="qFeed2"></div>
+          </div>
+
+          <!-- Q3 -->
+          <div class="q-card" id="qCard3">
+            <div class="q-header">
+              <span class="q-num">3</span>
+              <h4>What command acts like pulling the lever to ask for the next item?</h4>
+            </div>
+            <div class="q-options">
+              <button class="opt-btn" onclick="checkQ(3, 'A', false, this)">
+                A) <code>push()</code>
+              </button>
+              <button class="opt-btn" onclick="checkQ(3, 'B', false, this)">
+                B) <code>again()</code>
+              </button>
+              <button class="opt-btn" onclick="checkQ(3, 'C', true, this)">
+                C) <code>next()</code>
+              </button>
+            </div>
+            <div class="feedback-box" id="qFeed3"></div>
+          </div>
+
+        </div>
+
+        <!-- Mission Completion Card (Revealed upon passing all 3 questions) -->
+        <div class="completion-card" id="completionCard" style="display: none;">
+          <div class="completion-card-inner">
+            <div class="completion-badge">🎉</div>
+            <h3 class="completion-title">Shift Completed! Concept Mastered!</h3>
+            <p class="completion-desc">
+              Awesome job! You answered all 3 questions correctly. You now understand why piling items into a <strong>List</strong> causes memory crashes, and how <strong><code>yield</code></strong> and <strong><code>next()</code></strong> stream items on-demand with virtually zero memory footprint!
+            </p>
+            <div class="completion-summary-pill">
+              <span class="pill-badge pill-yield">⚙️ <strong>yield</strong>: Hands over 1 item and pauses</span>
+              <span class="pill-badge pill-next">🕹️ <strong>next()</strong>: Wakes the generator for the next item</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bottom-actions">
+          <button class="btn btn-gray" onclick="navTo(5)">⬅ Back</button>
+          <div></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- App Footer -->
+  <footer class="bottom-footer">
+    <p>
+      <strong>PyBe (Python by Experience)</strong> · Open-Source Educational Laboratory for Vicharanashala (IIT Ropar) · Developed by Vighnesh Bhilare
+    </p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

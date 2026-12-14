@@ -1,0 +1,630 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   Scene: The Strange Notebook (Notebook Discovery Scene)
+   Lavender & Pearl museum gallery aesthetic with antique display table,
+   leather notebook with two blank parchment tags, and interactive inspection.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.discovery-scene-viewport {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--pearl-soft, #FDF9FF);
+  z-index: 1;
+  user-select: none;
+  animation: discoverySceneEnter 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes discoverySceneEnter {
+  0% {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ── Background Layer with Display Table (Positioned Below Header) ── */
+.discovery-bg-wrapper {
+  position: absolute;
+  top: 64px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: calc(100% - 64px);
+  overflow: hidden;
+  transform-origin: 45% 60%;
+  transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.discovery-bg-wrapper.bg-zoomed {
+  transform: scale(1.18) translate(-1%, -3%);
+}
+
+.discovery-bg-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+}
+
+/* Subtle Lavender-Pearl Lighting Grade */
+.discovery-lighting-grade {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 45% 45%, rgba(255, 251, 255, 0.12) 0%, rgba(237, 226, 247, 0.15) 100%);
+  pointer-events: none;
+}
+
+/* Soft Warm Sunlight Sheen centered over Table */
+.discovery-table-spotlight {
+  position: absolute;
+  top: 0;
+  left: 20%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(175deg, rgba(255, 251, 255, 0.2) 0%, rgba(237, 226, 247, 0.1) 60%, transparent 100%);
+  pointer-events: none;
+  mix-blend-mode: soft-light;
+}
+
+/* ── Ambient Floating Particles ── */
+.discovery-particles-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  overflow: hidden;
+}
+
+.discovery-particle {
+  position: absolute;
+  background: radial-gradient(circle, #fff9f0 0%, #E5BD70 65%, transparent 100%);
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(229, 189, 112, 0.7);
+  animation: floatDownwards linear infinite;
+}
+
+@keyframes floatDownwards {
+  0% {
+    transform: translateY(-20px) translateX(0) scale(0.8);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.8;
+  }
+  80% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(120px) translateX(15px) scale(1.1);
+    opacity: 0;
+  }
+}
+
+/* ── Interactive Notebook Hotspot Area ── */
+.notebook-hotspot-zone {
+  position: absolute;
+  left: 24%;
+  top: 40%;
+  width: 36%;
+  height: 44%;
+  z-index: 20;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 24px;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.35s ease;
+}
+
+.notebook-hotspot-zone:focus-visible {
+  outline: 2px solid var(--purple-deep);
+  outline-offset: 4px;
+}
+
+/* Pulsing Lavender-Gold Aura on Notebook */
+.notebook-glow-aura {
+  position: absolute;
+  inset: 4%;
+  border-radius: 30px;
+  background: radial-gradient(ellipse at 50% 50%, rgba(198, 165, 232, 0.38) 0%, rgba(229, 189, 112, 0.18) 50%, transparent 75%);
+  pointer-events: none;
+  animation: notebookPulse 3s ease-in-out infinite;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.notebook-hotspot-zone:hover .notebook-glow-aura,
+.hotspot-hovered .notebook-glow-aura {
+  opacity: 1;
+  transform: scale(1.06);
+  background: radial-gradient(ellipse at 50% 50%, rgba(164, 122, 203, 0.55) 0%, rgba(229, 189, 112, 0.28) 55%, transparent 80%);
+}
+
+@keyframes notebookPulse {
+  0%, 100% {
+    transform: scale(0.97);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.03);
+    opacity: 0.95;
+  }
+}
+
+/* Floating "Inspect Notebook" Pill Badge */
+.notebook-inspect-indicator {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  background: rgba(255, 251, 255, 0.96);
+  backdrop-filter: blur(12px);
+  border: 1.5px solid var(--border-lavender);
+  border-radius: var(--radius-pill);
+  color: var(--purple-deep);
+  font: 700 13px var(--font-sans);
+  letter-spacing: 0.04em;
+  box-shadow:
+    0 4px 16px rgba(128, 82, 173, 0.2),
+    0 0 14px rgba(229, 189, 112, 0.25);
+  pointer-events: none;
+  animation: badgeFloat 3.2s ease-in-out infinite alternate;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.notebook-hotspot-zone:hover .notebook-inspect-indicator,
+.hotspot-hovered .notebook-inspect-indicator {
+  transform: translateX(-50%) translateY(-4px) scale(1.06);
+  border-color: var(--purple-secondary);
+  color: var(--purple-hover);
+  box-shadow:
+    0 8px 24px rgba(128, 82, 173, 0.3),
+    0 0 20px rgba(229, 189, 112, 0.4);
+}
+
+@keyframes badgeFloat {
+  0% {
+    transform: translateX(-50%) translateY(0);
+  }
+  100% {
+    transform: translateX(-50%) translateY(-6px);
+  }
+}
+
+.indicator-icon {
+  font-size: 15px;
+  filter: drop-shadow(0 0 4px rgba(128, 82, 173, 0.3));
+}
+
+/* Sparkle Burst Animation */
+.notebook-sparkle-burst {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.hotspot-inspecting .notebook-sparkle-burst {
+  opacity: 1;
+}
+
+.sparkle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #ffffff;
+  border-radius: 50%;
+  box-shadow:
+    0 0 15px 4px rgba(198, 165, 232, 0.9),
+    0 0 30px 10px rgba(229, 189, 112, 0.6);
+  opacity: 0;
+}
+
+.hotspot-inspecting .sparkle.s1 {
+  top: 35%;
+  left: 28%;
+  animation: sparklePop 0.8s ease-out forwards;
+}
+
+.hotspot-inspecting .sparkle.s2 {
+  top: 25%;
+  right: 30%;
+  animation: sparklePop 0.8s ease-out 0.15s forwards;
+}
+
+.hotspot-inspecting .sparkle.s3 {
+  bottom: 35%;
+  left: 36%;
+  animation: sparklePop 0.8s ease-out 0.25s forwards;
+}
+
+.hotspot-inspecting .sparkle.s4 {
+  bottom: 25%;
+  right: 34%;
+  animation: sparklePop 0.8s ease-out 0.35s forwards;
+}
+
+@keyframes sparklePop {
+  0% {
+    transform: scale(0) rotate(0deg);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.6) rotate(90deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0) rotate(180deg);
+    opacity: 0;
+  }
+}
+
+/* ── Characters Staging Area (Positioned Left of the Table) ── */
+.discovery-characters-stage {
+  position: absolute;
+  bottom: clamp(15px, 2.5vh, 35px);
+  left: clamp(16px, 2.5vw, 40px);
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(8px, 1.2vw, 18px);
+  z-index: 15;
+  pointer-events: none;
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.characters-inspecting-fade {
+  opacity: 0.2;
+  transform: translateX(-30px) scale(0.95);
+}
+
+/* Mira Character Wrapper */
+.discovery-mira-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: charIdleGentle 5s ease-in-out infinite alternate;
+}
+
+.discovery-mira-art {
+  width: clamp(175px, 17vw, 240px);
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 20px rgba(64, 48, 77, 0.22));
+}
+
+/* Explorer Character Wrapper */
+.discovery-explorer-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: charIdleGentle 5.4s ease-in-out infinite alternate-reverse;
+  margin-bottom: clamp(4px, 1vh, 10px);
+}
+
+.discovery-explorer-art {
+  width: clamp(145px, 14vw, 200px);
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 20px rgba(64, 48, 77, 0.22));
+}
+
+@keyframes charIdleGentle {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-5px);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   MIRA'S DIALOGUE PANEL (RIGHT-HAND SIDE STORY STAGE)
+   Pearl-white surface, delicate lavender border, gentle gold accents,
+   high-contrast deep plum typography, and deep purple CTA button.
+   ═══════════════════════════════════════════════════════════════════════════ */
+.discovery-dialogue-panel {
+  position: absolute;
+  right: clamp(28px, 4vw, 70px);
+  left: auto;
+  top: calc(50% + 22px);
+  transform: translateY(-50%);
+  width: clamp(380px, 32vw, 480px);
+  max-height: min(80vh, calc(100vh - 140px));
+  overflow-y: auto;
+  background: rgba(255, 251, 255, 0.97);
+  backdrop-filter: blur(24px);
+  border-radius: var(--radius-xl);
+  padding: clamp(28px, 3.4vh, 38px) clamp(28px, 2.8vw, 40px);
+  box-shadow: var(--shadow-card);
+  z-index: 25;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-lavender) transparent;
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.discovery-dialogue-panel::-webkit-scrollbar {
+  width: 5px;
+}
+
+.discovery-dialogue-panel::-webkit-scrollbar-thumb {
+  background: var(--border-lavender);
+  border-radius: 4px;
+}
+
+.discovery-panel-fading {
+  opacity: 0.15;
+  transform: translateY(calc(-50% + 20px)) scale(0.96);
+}
+
+/* Double Delicate Frame with Gentle Gold Corners */
+.discovery-frame-border {
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid var(--border-lavender);
+  border-radius: var(--radius-xl);
+  pointer-events: none;
+}
+
+.discovery-frame-border::after {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px dashed rgba(230, 216, 242, 0.6);
+  border-radius: 20px;
+}
+
+.discovery-frame-corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--gold-gentle);
+  border-style: solid;
+}
+
+.discovery-frame-corner.c-tl { top: 10px; left: 10px; border-width: 1.5px 0 0 1.5px; }
+.discovery-frame-corner.c-tr { top: 10px; right: 10px; border-width: 1.5px 1.5px 0 0; }
+.discovery-frame-corner.c-bl { bottom: 10px; left: 10px; border-width: 0 0 1.5px 1.5px; }
+.discovery-frame-corner.c-br { bottom: 10px; right: 10px; border-width: 0 1.5px 1.5px 0; }
+
+.discovery-panel-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header Row: Speaker Profile & Museum Guide Badge */
+.discovery-speaker-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1.5px solid var(--border-lavender);
+}
+
+.discovery-speaker-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid var(--purple-secondary);
+  box-shadow: 0 2px 8px rgba(128, 82, 173, 0.2);
+  object-fit: cover;
+  background: var(--lavender-pale);
+}
+
+.discovery-speaker-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.discovery-speaker-name {
+  font: 700 24px var(--font-serif);
+  color: var(--text-plum-deep);
+  margin: 0;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+
+.discovery-speaker-role {
+  font: 700 11px var(--font-sans);
+  letter-spacing: 0.16em;
+  color: var(--purple-deep);
+  background: var(--lavender-pale);
+  border: 1px solid var(--border-lavender);
+  padding: 2px 10px;
+  border-radius: 9999px;
+  text-transform: uppercase;
+  width: fit-content;
+}
+
+/* Mira's Speech Text - Comfortable High Readability */
+.discovery-dialogue-text {
+  font: 450 clamp(17.5px, 1.3vw, 19.5px) / 1.75 var(--font-sans);
+  color: var(--text-plum-deep);
+  margin: 0 0 clamp(22px, 2.8vh, 30px);
+  text-shadow: none;
+}
+
+/* Invitation CTA Button: "Take a closer look →" */
+.discovery-action-wrap {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.discovery-closer-look-cta {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(15px, 2vh, 19px) clamp(28px, 2.5vw, 36px);
+  border-radius: var(--radius-pill);
+  background: var(--purple-deep);
+  border: 1.5px solid rgba(112, 68, 157, 0.4);
+  box-shadow: var(--shadow-button);
+  color: var(--pearl-white);
+  font: 700 clamp(16.5px, 1.25vw, 18.5px) var(--font-sans);
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.discovery-closer-look-cta:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: var(--purple-hover);
+  border-color: var(--purple-hover);
+  box-shadow: var(--shadow-button-hover);
+}
+
+.discovery-closer-look-cta:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: 0 2px 10px rgba(128, 82, 173, 0.3);
+}
+
+.discovery-closer-look-cta:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cta-radiant-glow {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+  animation: radiantShimmer 4.5s infinite;
+}
+
+@keyframes radiantShimmer {
+  0% { left: -100%; }
+  35%, 100% { left: 140%; }
+}
+
+.cta-label {
+  position: relative;
+  z-index: 2;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   RESPONSIVE ADAPTATIONS
+   ═══════════════════════════════════════════════════════════════════════════ */
+@media (max-width: 1100px) {
+  .discovery-characters-stage {
+    left: 15px;
+    bottom: 20px;
+  }
+
+  .discovery-mira-art {
+    width: 200px;
+  }
+
+  .discovery-explorer-art {
+    width: 160px;
+  }
+
+  .discovery-dialogue-panel {
+    width: clamp(330px, 36vw, 400px);
+    right: 18px;
+    top: calc(50% + 20px);
+    transform: translateY(-50%);
+    max-height: min(72vh, calc(100vh - 140px));
+    padding: 22px 22px 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .discovery-bg-wrapper {
+    top: 60px;
+    height: calc(100% - 60px);
+  }
+
+  .discovery-characters-stage {
+    position: absolute;
+    top: 75px;
+    left: 15px;
+    bottom: auto;
+    gap: 8px;
+    transform-origin: top left;
+    transform: scale(0.72);
+  }
+
+  .notebook-hotspot-zone {
+    left: 15%;
+    top: 36%;
+    width: 70%;
+    height: 32%;
+  }
+
+  .notebook-inspect-indicator {
+    top: -6px;
+    font-size: 11.5px;
+    padding: 6px 14px;
+  }
+
+  .discovery-dialogue-panel {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    top: auto;
+    bottom: 74px;
+    transform: none;
+    width: auto;
+    max-height: calc(100vh - 160px);
+    padding: 18px 18px 16px;
+    border-radius: var(--radius-lg);
+  }
+
+  .discovery-speaker-row {
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+  }
+
+  .discovery-speaker-avatar {
+    width: 40px;
+    height: 40px;
+  }
+
+  .discovery-dialogue-text {
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+
+  .discovery-closer-look-cta {
+    padding: 13px 20px;
+    font-size: 16px;
+    min-height: 48px;
+  }
+}
+
+@media (max-width: 600px) {
+  .discovery-bg-wrapper {
+    top: 60px;
+    height: calc(100% - 60px);
+  }
+
+  .discovery-bg-image {
+    object-position: center 30%;
+  }
+}

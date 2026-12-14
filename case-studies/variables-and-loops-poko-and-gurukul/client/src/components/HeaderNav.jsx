@@ -1,0 +1,3 @@
+import React from 'react';
+import './HeaderNav.css';
+export default function HeaderNav({currentStep,steps,stepTitle,onPrev,onNext,onSelectStep,canPrev}){return <header className="forest-journey-header"><button className="wooden-signpost-btn" onClick={onPrev} disabled={!canPrev}>🪧 🠔 Back</button><div className="header-nav-center"><p className="current-location-name">{stepTitle}</p><div className="journey-trail-track">{steps.map((step,index)=><button key={step.id} aria-label={'Part '+(index+1)+': '+step.title} aria-current={currentStep===index?'step':undefined} onClick={()=>onSelectStep(index)}>{index+1}</button>)}</div></div><button className="wooden-signpost-btn" onClick={onNext}>Next ➔</button></header>;}

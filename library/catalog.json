@@ -71,9 +71,10 @@
         "story-6dc52d0b1ddaecb9",
         "story-d6ff7a5a81fd9717",
         "story-1be2b5357531f575",
+        "story-82621fb31e80d371",
         "story-545172f653234a84"
       ],
-      "playableCount": 8
+      "playableCount": 9
     },
     {
       "id": "types",
@@ -240,6 +241,7 @@
         "story-ed372d85b4644984",
         "story-249b9aa16e56653a",
         "story-43d3d164c73db34c",
+        "story-e7b0d8a9fe8d0365",
         "story-6dc52d0b1ddaecb9",
         "story-5ab6bebe7c3605f9",
         "story-7a30209fcf39425b",
@@ -249,7 +251,7 @@
         "story-82621fb31e80d371",
         "story-545172f653234a84"
       ],
-      "playableCount": 12
+      "playableCount": 13
     },
     {
       "id": "control",
@@ -269,9 +271,10 @@
         "story-43d3d164c73db34c",
         "story-e7b0d8a9fe8d0365",
         "story-a639df8d84d12201",
-        "story-4049523562c935ab"
+        "story-4049523562c935ab",
+        "story-82621fb31e80d371"
       ],
-      "playableCount": 6
+      "playableCount": 7
     },
     {
       "id": "nested",
@@ -326,7 +329,7 @@
         "story-a6599cda779ad306",
         "story-545172f653234a84"
       ],
-      "playableCount": 5
+      "playableCount": 6
     },
     {
       "id": "indexing",
@@ -373,9 +376,27 @@
         "story-afad22b314e1637c",
         "story-a6599cda779ad306",
         "story-1be2b5357531f575",
+        "story-82621fb31e80d371",
         "story-545172f653234a84"
       ],
-      "playableCount": 9
+      "playableCount": 10
+    },
+    {
+      "id": "stacks",
+      "bucket": "collections",
+      "title": "Stacks & LIFO",
+      "description": "Undo the most recent action with a last-in, first-out stack.",
+      "skills": [
+        "Push with append",
+        "pop",
+        "LIFO",
+        "undo"
+      ],
+      "status": "covered",
+      "storyIds": [
+        "story-82621fb31e80d371"
+      ],
+      "playableCount": 1
     },
     {
       "id": "tuples",
@@ -443,9 +464,10 @@
         "story-e7b0d8a9fe8d0365",
         "story-afad22b314e1637c",
         "story-a6599cda779ad306",
+        "story-82621fb31e80d371",
         "story-545172f653234a84"
       ],
-      "playableCount": 9
+      "playableCount": 10
     },
     {
       "id": "functions",
@@ -699,11 +721,12 @@
         "story-1441ae79505da6dc",
         "story-5b606fcb064ace2d",
         "story-61b5840e0fd73941",
+        "story-e7b0d8a9fe8d0365",
         "story-5b04d1c5808fe44e",
         "story-c57e8679bce3a32e",
         "story-a6599cda779ad306"
       ],
-      "playableCount": 7
+      "playableCount": 8
     },
     {
       "id": "validation",
@@ -1027,11 +1050,12 @@
       "concepts": [
         "keywords"
       ],
-      "mode": "original",
-      "entry": "/submissions/Akshay Vishwakarma/index.html",
+      "mode": "integrated",
+      "entry": "/submissions/keywords-traffic-system/index.html",
       "description": "Traffic signals have fixed meanings. New roads need names that follow rules.",
-      "source": "summership-26-prs/Akshay Vishwakarma/index.html",
-      "presentation": "original"
+      "source": "case-studies/keywords-traffic-system/index.html",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-0fdb9bc4ae50094b"
     },
     {
       "id": "story-50b1ab4f25db0b54",
@@ -1040,11 +1064,12 @@
       "concepts": [
         "keywords"
       ],
-      "mode": "original",
-      "entry": "/submissions/Mehak Gupta/index.html",
+      "mode": "integrated",
+      "entry": "/submissions/keywords-lost-library/index.html",
       "description": "Explore The Lost Library of Python through a story-first Python case study.",
-      "source": "summership-26-prs/Mehak Gupta/index.html",
-      "presentation": "original"
+      "source": "case-studies/keywords-lost-library/index.html",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-50b1ab4f25db0b54"
     },
     {
       "id": "story-617c10ea8be694de",
@@ -1053,11 +1078,12 @@
       "concepts": [
         "output"
       ],
-      "mode": "original",
-      "entry": "/submissions/Saniya kousar/messenger_in_the_sky/index.html",
+      "mode": "integrated",
+      "entry": "/submissions/printing-royal-messengers/messenger_in_the_sky/index.html",
       "description": "Explore The Royal Messengers of Oakhaven through a story-first Python case study.",
-      "source": "summership-26-prs/Saniya kousar/messenger_in_the_sky/index.html",
-      "presentation": "original"
+      "source": "case-studies/printing-royal-messengers/messenger_in_the_sky/index.html",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-617c10ea8be694de"
     },
     {
       "id": "story-9a805a86ccec1a84",
@@ -1067,11 +1093,12 @@
         "strings",
         "indexing"
       ],
-      "mode": "original",
-      "entry": "/submissions/Ayush_Anand/index.html",
+      "mode": "integrated",
+      "entry": "/submissions/strings-royal-scribes-secret/index.html",
       "description": "Explore The Royal Scribe’s Secret through a story-first Python case study.",
-      "source": "summership-26-prs/Ayush_Anand/index.html",
-      "presentation": "original"
+      "source": "case-studies/strings-royal-scribes-secret/index.html",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-9a805a86ccec1a84"
     },
     {
       "id": "story-02cecabc434c5db4",
@@ -1080,11 +1107,12 @@
       "concepts": [
         "lists"
       ],
-      "mode": "original",
-      "entry": "/submissions/A.S.R.S.S Snigdha/index.html",
+      "mode": "integrated",
+      "entry": "/submissions/lists-royal-supply-scroll/index.html",
       "description": "Explore The Royal Supply Scroll through a story-first Python case study.",
-      "source": "summership-26-prs/A.S.R.S.S Snigdha/index.html",
-      "presentation": "original"
+      "source": "case-studies/lists-royal-supply-scroll/index.html",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-02cecabc434c5db4"
     },
     {
       "id": "story-8167bf7ebbde1018",
@@ -1093,11 +1121,12 @@
       "concepts": [
         "tuples"
       ],
-      "mode": "original",
-      "entry": "/submissions/Bhoomi Gupta/sealed_recod/sealed_record.html",
+      "mode": "integrated",
+      "entry": "/submissions/tuples-sealed-record/sealed_recod/sealed_record.html",
       "description": "Explore The Sealed Record through a story-first Python case study.",
-      "source": "summership-26-prs/Bhoomi Gupta/sealed_recod/sealed_record.html",
-      "presentation": "original"
+      "source": "case-studies/tuples-sealed-record/sealed_recod/sealed_record.html",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-8167bf7ebbde1018"
     },
     {
       "id": "story-ad89eb826e121d2d",
@@ -1108,11 +1137,12 @@
         "while",
         "control"
       ],
-      "mode": "original",
-      "entry": "/submissions/Mannat Balyan/index.html",
+      "mode": "integrated",
+      "entry": "/submissions/loop-control-wind-crystal-chase/index.html",
       "description": "Explore The Wind Crystal Chase through a story-first Python case study.",
-      "source": "summership-26-prs/Mannat Balyan/index.html",
-      "presentation": "original"
+      "source": "case-studies/loop-control-wind-crystal-chase/index.html",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-ad89eb826e121d2d"
     },
     {
       "id": "story-57fb53f5658f810a",
@@ -1121,11 +1151,12 @@
       "concepts": [
         "conditionals"
       ],
-      "mode": "original",
-      "entry": "/submissions/Jandhyala Uma Sri Lekha/index.html",
+      "mode": "integrated",
+      "entry": "/submissions/conditionals-birbals-royal-reward/index.html",
       "description": "Explore Birbal and the Royal Reward through a story-first Python case study.",
-      "source": "summership-26-prs/Jandhyala Uma Sri Lekha/index.html",
-      "presentation": "original"
+      "source": "case-studies/conditionals-birbals-royal-reward/index.html",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-57fb53f5658f810a"
     },
     {
       "id": "story-3f56efaff302a5d1",
@@ -1134,11 +1165,12 @@
       "concepts": [
         "dictionaries"
       ],
-      "mode": "original",
-      "entry": "/submissions/Krishanu Das/index.html",
+      "mode": "integrated",
+      "entry": "/submissions/dictionaries-royal-tax-registry/index.html",
       "description": "Explore Akbar & Birbal’s Royal Tax Registry through a story-first Python case study.",
-      "source": "summership-26-prs/Krishanu Das/index.html",
-      "presentation": "original"
+      "source": "case-studies/dictionaries-royal-tax-registry/index.html",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-3f56efaff302a5d1"
     },
     {
       "id": "story-5410a21f8666e0af",
@@ -1147,11 +1179,12 @@
       "concepts": [
         "encapsulation"
       ],
-      "mode": "original",
-      "entry": "/submissions/Manan Jain/index.html",
+      "mode": "integrated",
+      "entry": "/submissions/encapsulation-khul-ja-sim-sim/index.html",
       "description": "Explore Khul Ja Sim Sim through a story-first Python case study.",
-      "source": "summership-26-prs/Manan Jain/index.html",
-      "presentation": "original"
+      "source": "case-studies/encapsulation-khul-ja-sim-sim/index.html",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-5410a21f8666e0af"
     },
     {
       "id": "story-9f7b5b4a8ade000c",
@@ -1161,11 +1194,12 @@
         "exceptions",
         "errors"
       ],
-      "mode": "original",
-      "entry": "/submissions/Mohammed Sameer Inamdar/postman-exceptions/index.html",
+      "mode": "integrated",
+      "entry": "/submissions/exceptions-postmans-route/postman-exceptions/index.html",
       "description": "Explore The Postman’s Route through a story-first Python case study.",
-      "source": "summership-26-prs/Mohammed Sameer Inamdar/postman-exceptions/index.html",
-      "presentation": "original"
+      "source": "case-studies/exceptions-postmans-route/postman-exceptions/index.html",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-9f7b5b4a8ade000c"
     },
     {
       "id": "story-1441ae79505da6dc",
@@ -1175,11 +1209,12 @@
         "exceptions",
         "errors"
       ],
-      "mode": "original",
-      "entry": "/submissions/Kritika/index.html",
+      "mode": "integrated",
+      "entry": "/submissions/exceptions-himalayan-ride/index.html",
       "description": "Explore The High Pass: Swati’s Himalayan Ride through a story-first Python case study.",
-      "source": "summership-26-prs/Kritika/index.html",
-      "presentation": "original"
+      "source": "case-studies/exceptions-himalayan-ride/index.html",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-1441ae79505da6dc"
     },
     {
       "id": "story-fe18dfae0dfa817f",
@@ -1188,11 +1223,12 @@
       "concepts": [
         "decorators"
       ],
-      "mode": "original",
-      "entry": "/submissions/Pradeep Mishra/index.html",
+      "mode": "integrated",
+      "entry": "/submissions/decorators-gates-of-rajgad/index.html",
       "description": "Explore The Gates of Rajgad through a story-first Python case study.",
-      "source": "summership-26-prs/Pradeep Mishra/index.html",
-      "presentation": "original"
+      "source": "case-studies/decorators-gates-of-rajgad/index.html",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-fe18dfae0dfa817f"
     },
     {
       "id": "story-f77458836eb67f34",
@@ -1201,11 +1237,12 @@
       "concepts": [
         "translation"
       ],
-      "mode": "original",
-      "entry": "/submissions/Sahil/index.html",
+      "mode": "integrated",
+      "entry": "/submissions/compilers-and-interpreters-humans-and-aliens/index.html",
       "description": "Explore Humans, Aliens & Translation through a story-first Python case study.",
-      "source": "summership-26-prs/Sahil/index.html",
-      "presentation": "original"
+      "source": "case-studies/compilers-and-interpreters-humans-and-aliens/index.html",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-f77458836eb67f34"
     },
     {
       "id": "story-f0859aba1663ed62",
@@ -1214,11 +1251,12 @@
       "concepts": [
         "files"
       ],
-      "mode": "original",
-      "entry": "/submissions/Swastika Mitra/index.html",
+      "mode": "integrated",
+      "entry": "/submissions/file-handling-kitchen-lab/index.html",
       "description": "Explore Rahul’s Kitchen Lab through a story-first Python case study.",
-      "source": "summership-26-prs/Swastika Mitra/index.html",
-      "presentation": "original"
+      "source": "case-studies/file-handling-kitchen-lab/index.html",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-f0859aba1663ed62"
     },
     {
       "id": "story-6bab419ac15f13d3",
@@ -1227,11 +1265,12 @@
       "concepts": [
         "sets"
       ],
-      "mode": "original",
-      "entry": "/submissions/Vanshika17-05/sets_case_study/index.html",
+      "mode": "integrated",
+      "entry": "/submissions/sets-case-study/sets_case_study/index.html",
       "description": "Explore The Sets Case Study through a story-first Python case study.",
-      "source": "summership-26-prs/Vanshika17-05/sets_case_study/index.html",
-      "presentation": "original"
+      "source": "case-studies/sets-case-study/sets_case_study/index.html",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-6bab419ac15f13d3"
     },
     {
       "id": "story-c7c40793d26c5b2a",
@@ -1246,11 +1285,12 @@
         "conditionals",
         "functions"
       ],
-      "mode": "original",
-      "entry": "/submissions/Writwik Das/Flight 218_v6.html",
+      "mode": "integrated",
+      "entry": "/submissions/python-fundamentals-flight-218/Flight 218_v6.html",
       "description": "Explore Flight 218 through a story-first Python case study.",
-      "source": "summership-26-prs/Writwik Das/Flight 218_v6.html",
-      "presentation": "original"
+      "source": "case-studies/python-fundamentals-flight-218/Flight 218_v6.html",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-c7c40793d26c5b2a"
     },
     {
       "id": "story-0bdeee990fa852ea",
@@ -1260,11 +1300,12 @@
         "lists",
         "indexing"
       ],
-      "mode": "original",
-      "entry": "/submissions/Yash Parmar/client/index.html",
+      "mode": "integrated",
+      "entry": "/submissions/lists-and-indexing-maple-heights/client/index.html",
       "description": "Explore Maple Heights through a story-first Python case study.",
-      "source": "summership-26-prs/Yash Parmar/client/index.html",
-      "presentation": "original"
+      "source": "case-studies/lists-and-indexing-maple-heights/client/index.html",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-0bdeee990fa852ea"
     },
     {
       "id": "story-823fd0e08364881e",
@@ -1274,11 +1315,12 @@
         "control",
         "output"
       ],
-      "mode": "original",
-      "entry": "/submissions/Ananya-Agarwall2/Flow Tales.html",
+      "mode": "integrated",
+      "entry": "/submissions/loop-control-and-printing-flow-tales/Flow Tales.html",
       "description": "Explore Flow Tales through a story-first Python case study.",
-      "source": "summership-26-prs/Ananya-Agarwall2/Flow Tales.html",
-      "presentation": "original"
+      "source": "case-studies/loop-control-and-printing-flow-tales/Flow Tales.html",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-823fd0e08364881e"
     },
     {
       "id": "story-1bb2d0ced20d2774",
@@ -1287,12 +1329,13 @@
       "concepts": [
         "strings"
       ],
-      "mode": "source",
+      "mode": "integrated",
       "entry": null,
       "description": "Explore The Messy Attendance List through a story-first Python case study.",
-      "source": "summership-26-prs/hosnnasruti/string-manipulation-case-study/case-study.md",
-      "presentation": "original",
-      "setupNote": "This submission is a Python script / written case study. Open the original source and its README to run it as submitted."
+      "source": "case-studies/string-processing-attendance-cleaner/string-manipulation-case-study/case-study.md",
+      "presentation": "pybe",
+      "setupNote": "This submission is a Python script / written case study. Open the original source and its README to run it as submitted.",
+      "lessonEndpoint": "/api/lessons/story-1bb2d0ced20d2774"
     },
     {
       "id": "story-d730e4fa3019fc6d",
@@ -1301,13 +1344,12 @@
       "concepts": [
         "exceptions"
       ],
-      "mode": "application",
+      "mode": "integrated",
       "entry": null,
       "description": "Explore The Monkey and the Crocodile through a story-first Python case study.",
-      "source": "summership-26-prs/Abhi Patel/client/src/lesson/lessonData.js",
-      "presentation": "original",
-      "appId": "app-7b2d81d4c9472267",
-      "launchPath": "/"
+      "source": "case-studies/exceptions-monkey-and-crocodile/client/src/lesson/lessonData.js",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-d730e4fa3019fc6d"
     },
     {
       "id": "story-4ad76a8313b0be1f",
@@ -1316,13 +1358,12 @@
       "concepts": [
         "plots"
       ],
-      "mode": "application",
+      "mode": "integrated",
       "entry": null,
       "description": "Explore NovaTech Investor Room through a story-first Python case study.",
-      "source": "summership-26-prs/Abhi_Mishra/README.md",
-      "presentation": "original",
-      "appId": "app-ee744a35a2b7d87a",
-      "launchPath": "/"
+      "source": "case-studies/data-visualization-novatech-investor-room/README.md",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-4ad76a8313b0be1f"
     },
     {
       "id": "story-a76197f8448cddb6",
@@ -1332,13 +1373,12 @@
         "sets",
         "dictionaries"
       ],
-      "mode": "application",
+      "mode": "integrated",
       "entry": null,
       "description": "Explore Doraemon’s Stamp Collection & Gadget Codes through a story-first Python case study.",
-      "source": "summership-26-prs/Akshra Gupta/README.md",
-      "presentation": "original",
-      "appId": "app-264ab6e167253bae",
-      "launchPath": "/"
+      "source": "case-studies/sets-and-dictionaries-doraemon/README.md",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-a76197f8448cddb6"
     },
     {
       "id": "story-ed372d85b4644984",
@@ -1348,13 +1388,12 @@
         "for",
         "while"
       ],
-      "mode": "application",
+      "mode": "integrated",
       "entry": null,
       "description": "Explore Iteration Learning Journey through a story-first Python case study.",
-      "source": "summership-26-prs/Ankit Kumar Prajapati/pybe-iteration-feature/client/README.md",
-      "presentation": "original",
-      "appId": "app-026ada18d0e16b02",
-      "launchPath": "/"
+      "source": "case-studies/loops-iteration-learning-journey/pybe-iteration-feature/client/README.md",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-ed372d85b4644984"
     },
     {
       "id": "story-4eb8cd5405a39cc1",
@@ -1366,13 +1405,12 @@
         "closures",
         "recursion"
       ],
-      "mode": "application",
+      "mode": "integrated",
       "entry": null,
       "description": "Explore Hawkins Division: Functions Field Manual through a story-first Python case study.",
-      "source": "summership-26-prs/Anshika Saraswat/README.md",
-      "presentation": "original",
-      "appId": "app-dacaecdfbbae1a7c",
-      "launchPath": "/"
+      "source": "case-studies/functions-and-scope-hawkins-division/README.md",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-4eb8cd5405a39cc1"
     },
     {
       "id": "story-6c4e74eb56c56740",
@@ -1382,13 +1420,12 @@
         "conditionals",
         "comparison"
       ],
-      "mode": "application",
+      "mode": "integrated",
       "entry": null,
       "description": "Explore The Magic of Logic through a story-first Python case study.",
-      "source": "summership-26-prs/Arka Kanji/client/src/data.ts",
-      "presentation": "original",
-      "appId": "app-e08f25845df25d2d",
-      "launchPath": "/"
+      "source": "case-studies/conditionals-magic-of-logic/client/src/data.ts",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-6c4e74eb56c56740"
     },
     {
       "id": "story-c563eb4bb23307df",
@@ -1399,13 +1436,12 @@
         "dictionaries",
         "lists"
       ],
-      "mode": "application",
+      "mode": "integrated",
       "entry": null,
       "description": "Explore Everyday Python: UPI, Addresses & Checklists through a story-first Python case study.",
-      "source": "summership-26-prs/Aryan Vaghasiya/README.md",
-      "presentation": "original",
-      "appId": "app-636743daeb9f46e5",
-      "launchPath": "/"
+      "source": "case-studies/data-structures-everyday-python/README.md",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-c563eb4bb23307df"
     },
     {
       "id": "story-9ff9078eaeb976d4",
@@ -1414,13 +1450,12 @@
       "concepts": [
         "recursion"
       ],
-      "mode": "application",
+      "mode": "integrated",
       "entry": null,
       "description": "Explore Recursive Explorer: Ant Colony Adventure through a story-first Python case study.",
-      "source": "summership-26-prs/Aryan Vishala/readme.md",
-      "presentation": "original",
-      "appId": "app-64a37291b5b737e1",
-      "launchPath": "/"
+      "source": "case-studies/recursion-ant-colony-adventure/readme.md",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-9ff9078eaeb976d4"
     },
     {
       "id": "story-5b606fcb064ace2d",
@@ -1430,13 +1465,12 @@
         "exceptions",
         "errors"
       ],
-      "mode": "application",
+      "mode": "integrated",
       "entry": null,
       "description": "Explore Oracle Journey through a story-first Python case study.",
-      "source": "summership-26-prs/Astha/percy-oracle/README.md",
-      "presentation": "original",
-      "appId": "app-c0b4c6b19e8a214e",
-      "launchPath": "/"
+      "source": "case-studies/exceptions-oracle-journey/percy-oracle/README.md",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-5b606fcb064ace2d"
     },
     {
       "id": "story-7cede33ab799b7e3",
@@ -1446,13 +1480,12 @@
         "variables",
         "conditionals"
       ],
-      "mode": "application",
+      "mode": "integrated",
       "entry": null,
       "description": "Explore PyFarm: Maya’s First Harvest through a story-first Python case study.",
-      "source": "summership-26-prs/Deepa Basnet/README.md",
-      "presentation": "original",
-      "appId": "app-16d5ffd94bfb5258",
-      "launchPath": "/"
+      "source": "case-studies/variables-and-conditionals-pyfarm/README.md",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-7cede33ab799b7e3"
     },
     {
       "id": "story-0532cd450cb25c86",
@@ -1465,13 +1498,12 @@
         "sets",
         "recursion"
       ],
-      "mode": "application",
+      "mode": "integrated",
       "entry": null,
       "description": "Explore Rosewood Manor through a story-first Python case study.",
-      "source": "summership-26-prs/Dishi Gupta/server/src/data/db.json",
-      "presentation": "original",
-      "appId": "app-0ace871b4b5bd641",
-      "launchPath": "/"
+      "source": "case-studies/text-processing-and-recursion-rosewood-manor/server/src/data/db.json",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-0532cd450cb25c86"
     },
     {
       "id": "story-249b9aa16e56653a",
@@ -1481,13 +1513,12 @@
         "for",
         "while"
       ],
-      "mode": "application",
+      "mode": "integrated",
       "entry": null,
       "description": "Explore The Raidurg Adventure through a story-first Python case study.",
-      "source": "summership-26-prs/Ghanate Lakshmi/src/data/storyData.js",
-      "presentation": "original",
-      "appId": "app-799484d6fb69ccfc",
-      "launchPath": "/"
+      "source": "case-studies/loops-raidurg-adventure/src/data/storyData.js",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-249b9aa16e56653a"
     },
     {
       "id": "story-8f35c48bc68d1343",
@@ -1496,13 +1527,12 @@
       "concepts": [
         "conditionals"
       ],
-      "mode": "application",
+      "mode": "integrated",
       "entry": null,
       "description": "Explore The Hunt for Calico Jack through a story-first Python case study.",
-      "source": "summership-26-prs/Husanpreet Singh/client/src/data/story.js",
-      "presentation": "original",
-      "appId": "app-4eea101c5f2887ab",
-      "launchPath": "/"
+      "source": "case-studies/conditionals-hunt-for-calico-jack/client/src/data/story.js",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-8f35c48bc68d1343"
     },
     {
       "id": "story-2ad060f951f61c12",
@@ -1512,13 +1542,12 @@
         "variables",
         "types"
       ],
-      "mode": "application",
+      "mode": "integrated",
       "entry": null,
       "description": "Explore Poko’s Magical Memory through a story-first Python case study.",
-      "source": "summership-26-prs/Jasdeep Kaur/README.md",
-      "presentation": "original",
-      "appId": "app-0b2d19412dba651d",
-      "launchPath": "/"
+      "source": "case-studies/variables-and-loops-poko-and-gurukul/README.md",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-2ad060f951f61c12"
     },
     {
       "id": "story-43d3d164c73db34c",
@@ -1529,11 +1558,12 @@
         "while",
         "control"
       ],
-      "mode": "original",
-      "entry": "/submissions/Jasdeep Kaur/gurukul/index.html",
+      "mode": "integrated",
+      "entry": "/submissions/variables-and-loops-poko-and-gurukul/gurukul/index.html",
       "description": "Explore PyBe Gurukul: Lotus, Well & Bell through a story-first Python case study.",
-      "source": "summership-26-prs/Jasdeep Kaur/gurukul/README.md",
-      "presentation": "original"
+      "source": "case-studies/variables-and-loops-poko-and-gurukul/gurukul/README.md",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-43d3d164c73db34c"
     },
     {
       "id": "story-dea913906bfd2b90",
@@ -1542,13 +1572,12 @@
       "concepts": [
         "recursion"
       ],
-      "mode": "application",
+      "mode": "integrated",
       "entry": null,
       "description": "Explore The Recursion Discovery Journey through a story-first Python case study.",
-      "source": "summership-26-prs/Jasvinder Kaur/README.md",
-      "presentation": "original",
-      "appId": "app-2c61bd22235ac317",
-      "launchPath": "/"
+      "source": "case-studies/recursion-discovery-journey/README.md",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-dea913906bfd2b90"
     },
     {
       "id": "story-61b5840e0fd73941",
@@ -1558,13 +1587,12 @@
         "dictionaries",
         "errors"
       ],
-      "mode": "application",
+      "mode": "integrated",
       "entry": null,
       "description": "Explore The Dictionary Discovery Adventure through a story-first Python case study.",
-      "source": "summership-26-prs/joseph-antony-benedict/README.md",
-      "presentation": "original",
-      "appId": "app-ccee7ebc0ed7368b",
-      "launchPath": "/"
+      "source": "case-studies/dictionaries-discovery-adventure/README.md",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-61b5840e0fd73941"
     },
     {
       "id": "story-e7b0d8a9fe8d0365",
@@ -1574,6 +1602,7 @@
         "variables",
         "lists",
         "for",
+        "while",
         "strings",
         "indexing",
         "arithmetic",
@@ -1581,15 +1610,15 @@
         "conditionals",
         "control",
         "dictionaries",
-        "functions"
+        "functions",
+        "errors"
       ],
-      "mode": "application",
+      "mode": "integrated",
       "entry": null,
       "description": "Explore Find and Squash the Bug through a story-first Python case study.",
-      "source": "summership-26-prs/Kalyanam Hasith/product_file.md",
-      "presentation": "original",
-      "appId": "app-beca54a9d06d4ddc",
-      "launchPath": "/"
+      "source": "case-studies/debugging-find-and-squash-the-bug/product_file.md",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-e7b0d8a9fe8d0365"
     },
     {
       "id": "story-6dc52d0b1ddaecb9",
@@ -1600,13 +1629,12 @@
         "while",
         "variables"
       ],
-      "mode": "application",
+      "mode": "integrated",
       "entry": null,
       "description": "Explore Robo’s Magic Loop & Doraemon’s Memory Pockets through a story-first Python case study.",
-      "source": "summership-26-prs/Mahi Agarwal/README.md",
-      "presentation": "original",
-      "appId": "app-e5e2fb016e61bee4",
-      "launchPath": "/"
+      "source": "case-studies/variables-and-loops-robo-and-doraemon/README.md",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-6dc52d0b1ddaecb9"
     },
     {
       "id": "story-afad22b314e1637c",
@@ -1618,13 +1646,12 @@
         "sets",
         "dictionaries"
       ],
-      "mode": "application",
+      "mode": "integrated",
       "entry": null,
       "description": "Explore The Lost Kingdom of Python through a story-first Python case study.",
-      "source": "summership-26-prs/Manav Bhatt/client/index.html",
-      "presentation": "original",
-      "appId": "app-0c9544ffe869ceed",
-      "launchPath": "/"
+      "source": "case-studies/data-structures-lost-kingdom/client/index.html",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-afad22b314e1637c"
     },
     {
       "id": "story-d6ff7a5a81fd9717",
@@ -1635,13 +1662,12 @@
         "types",
         "arithmetic"
       ],
-      "mode": "application",
+      "mode": "integrated",
       "entry": null,
       "description": "Explore Dabbo’s Orchard through a story-first Python case study.",
-      "source": "summership-26-prs/Mohammad Hamdan/app.py",
-      "presentation": "original",
-      "appId": "app-aa57010730859eb2",
-      "launchPath": "/"
+      "source": "case-studies/variables-and-arithmetic-dabbos-orchard/app.py",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-d6ff7a5a81fd9717"
     },
     {
       "id": "story-9c94cab558e9f7a4",
@@ -1650,13 +1676,12 @@
       "concepts": [
         "memory"
       ],
-      "mode": "application",
+      "mode": "integrated",
       "entry": null,
       "description": "Explore The Memory Modules through a story-first Python case study.",
-      "source": "summership-26-prs/NIKHIL KUMAR/context.md",
-      "presentation": "original",
-      "appId": "app-3dae8e5271df7a36",
-      "launchPath": "/"
+      "source": "case-studies/references-and-memory-modules/context.md",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-9c94cab558e9f7a4"
     },
     {
       "id": "story-676a8d1f1dc92e24",
@@ -1665,13 +1690,12 @@
       "concepts": [
         "polymorphism"
       ],
-      "mode": "application",
+      "mode": "integrated",
       "entry": null,
       "description": "Explore Dashavatara: The Many Forms through a story-first Python case study.",
-      "source": "summership-26-prs/Nikhil-Kumawat/dashavatara-polymorphism/README.md",
-      "presentation": "original",
-      "appId": "app-00482e45e3d9af0b",
-      "launchPath": "/"
+      "source": "case-studies/polymorphism-and-truthiness-dashavatara-and-mela/dashavatara-polymorphism/README.md",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-676a8d1f1dc92e24"
     },
     {
       "id": "story-680740e43fc4d219",
@@ -1680,13 +1704,12 @@
       "concepts": [
         "truthiness"
       ],
-      "mode": "application",
+      "mode": "integrated",
       "entry": null,
       "description": "Explore The Mela Gatekeeper through a story-first Python case study.",
-      "source": "summership-26-prs/Nikhil-Kumawat/village-mela-truthiness/README.md",
-      "presentation": "original",
-      "appId": "app-992db4b4871b6350",
-      "launchPath": "/"
+      "source": "case-studies/polymorphism-and-truthiness-dashavatara-and-mela/village-mela-truthiness/README.md",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-680740e43fc4d219"
     },
     {
       "id": "story-b31d201f15970ec2",
@@ -1695,13 +1718,12 @@
       "concepts": [
         "threads"
       ],
-      "mode": "application",
+      "mode": "integrated",
       "entry": null,
       "description": "Explore One Restaurant, Many Orders through a story-first Python case study.",
-      "source": "summership-26-prs/Pramod Sharma/src/main.jsx",
-      "presentation": "original",
-      "appId": "app-71969231b101c1c5",
-      "launchPath": "/"
+      "source": "case-studies/multithreading-restaurant-orders/src/main.jsx",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-b31d201f15970ec2"
     },
     {
       "id": "story-c080d50fb7e5563f",
@@ -1710,13 +1732,12 @@
       "concepts": [
         "inheritance"
       ],
-      "mode": "application",
+      "mode": "integrated",
       "entry": null,
       "description": "Explore The Wildlife Observer’s Field Journal through a story-first Python case study.",
-      "source": "summership-26-prs/Pritam_Patra/README.md",
-      "presentation": "original",
-      "appId": "app-3ce6b25707ad182f",
-      "launchPath": "/"
+      "source": "case-studies/inheritance-wildlife-field-journal/README.md",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-c080d50fb7e5563f"
     },
     {
       "id": "story-489b4ac6ef1bdf99",
@@ -1725,13 +1746,12 @@
       "concepts": [
         "functions"
       ],
-      "mode": "application",
+      "mode": "integrated",
       "entry": null,
       "description": "Explore Adder through a story-first Python case study.",
-      "source": "summership-26-prs/RAVADA LAKSHITHA/Adder/client/src/lessons/content/adderContent.js",
-      "presentation": "original",
-      "appId": "app-9fc6dc1c2d891869",
-      "launchPath": "/"
+      "source": "case-studies/functions-adder/Adder/client/src/lessons/content/adderContent.js",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-489b4ac6ef1bdf99"
     },
     {
       "id": "story-5b04d1c5808fe44e",
@@ -1741,13 +1761,12 @@
         "exceptions",
         "errors"
       ],
-      "mode": "application",
+      "mode": "integrated",
       "entry": null,
       "description": "Explore The Dasara Festival Discovery Lab through a story-first Python case study.",
-      "source": "summership-26-prs/Reddy-02/README.md",
-      "presentation": "original",
-      "appId": "app-d1c4288344a3ef91",
-      "launchPath": "/"
+      "source": "case-studies/exceptions-dasara-festival/README.md",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-5b04d1c5808fe44e"
     },
     {
       "id": "story-f12f400b0845e259",
@@ -1756,13 +1775,12 @@
       "concepts": [
         "tuples"
       ],
-      "mode": "application",
+      "mode": "integrated",
       "entry": null,
       "description": "Explore The Tuple Analogy Playground through a story-first Python case study.",
-      "source": "summership-26-prs/Rohith N R/tuple-analogy/README.md",
-      "presentation": "original",
-      "appId": "app-7a7d5dda71da562b",
-      "launchPath": "/"
+      "source": "case-studies/tuples-analogy-playground/tuple-analogy/README.md",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-f12f400b0845e259"
     },
     {
       "id": "story-5477e5af513e2cc7",
@@ -1771,13 +1789,12 @@
       "concepts": [
         "scope"
       ],
-      "mode": "application",
+      "mode": "integrated",
       "entry": null,
       "description": "Explore The Campus Fest through a story-first Python case study.",
-      "source": "summership-26-prs/Sanjana_Posannapeta/README.md",
-      "presentation": "original",
-      "appId": "app-0a2a5cf92376989c",
-      "launchPath": "/"
+      "source": "case-studies/scope-campus-fest/README.md",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-5477e5af513e2cc7"
     },
     {
       "id": "story-c57e8679bce3a32e",
@@ -1787,13 +1804,12 @@
         "exceptions",
         "errors"
       ],
-      "mode": "application",
+      "mode": "integrated",
       "entry": null,
       "description": "Explore The Dharma Validator through a story-first Python case study.",
-      "source": "summership-26-prs/Sharanu/src/learning/lessons/registry.ts",
-      "presentation": "original",
-      "appId": "app-980429fafad3a95f",
-      "launchPath": "/"
+      "source": "case-studies/exceptions-dharma-validator/src/learning/lessons/registry.ts",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-c57e8679bce3a32e"
     },
     {
       "id": "story-f0b7bda78197765a",
@@ -1802,13 +1818,12 @@
       "concepts": [
         "classes"
       ],
-      "mode": "application",
+      "mode": "integrated",
       "entry": null,
       "description": "Explore Creation: The Art of the Eternal Mold through a story-first Python case study.",
-      "source": "summership-26-prs/sheetal/README.md",
-      "presentation": "original",
-      "appId": "app-2901babd360d8e19",
-      "launchPath": "/"
+      "source": "case-studies/classes-eternal-mold/README.md",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-f0b7bda78197765a"
     },
     {
       "id": "story-d212101de2e2efa4",
@@ -1817,13 +1832,12 @@
       "concepts": [
         "classes"
       ],
-      "mode": "application",
+      "mode": "integrated",
       "entry": null,
       "description": "Explore Sign the Squad through a story-first Python case study.",
-      "source": "summership-26-prs/Simran/README.md",
-      "presentation": "original",
-      "appId": "app-e6eb44e8cc8704c2",
-      "launchPath": "/"
+      "source": "case-studies/classes-and-inheritance-squad-and-bird-family/README.md",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-d212101de2e2efa4"
     },
     {
       "id": "story-b4e637427beca75c",
@@ -1832,13 +1846,12 @@
       "concepts": [
         "inheritance"
       ],
-      "mode": "application",
+      "mode": "integrated",
       "entry": null,
       "description": "Explore The Bird Family through a story-first Python case study.",
-      "source": "summership-26-prs/Simran/README.md",
-      "presentation": "original",
-      "appId": "app-e6eb44e8cc8704c2",
-      "launchPath": "/"
+      "source": "case-studies/classes-and-inheritance-squad-and-bird-family/README.md",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-b4e637427beca75c"
     },
     {
       "id": "story-79891727e2a36617",
@@ -1847,11 +1860,12 @@
       "concepts": [
         "scope"
       ],
-      "mode": "original",
-      "entry": "/submissions/Simranjit Kaur/palace-storybook/index.html",
+      "mode": "integrated",
+      "entry": "/submissions/scope-palace-of-whispers/palace-storybook/index.html",
       "description": "Explore The Palace of Whispers through a story-first Python case study.",
-      "source": "summership-26-prs/Simranjit Kaur/palace-storybook/README.md",
-      "presentation": "original"
+      "source": "case-studies/scope-palace-of-whispers/palace-storybook/README.md",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-79891727e2a36617"
     },
     {
       "id": "story-e11815652818ebf2",
@@ -1862,13 +1876,12 @@
         "scope",
         "closures"
       ],
-      "mode": "application",
+      "mode": "integrated",
       "entry": null,
       "description": "Explore Tiffin Trail through a story-first Python case study.",
-      "source": "summership-26-prs/Somya  Kapoor/tiffin trail-case study/src/TiffinTrail.jsx",
-      "presentation": "original",
-      "appId": "app-3f9177de23d0889e",
-      "launchPath": "/"
+      "source": "case-studies/functions-and-closures-tiffin-trail/tiffin trail-case study/src/TiffinTrail.jsx",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-e11815652818ebf2"
     },
     {
       "id": "story-6303a4097d69eca7",
@@ -1878,13 +1891,12 @@
         "encapsulation",
         "classes"
       ],
-      "mode": "application",
+      "mode": "integrated",
       "entry": null,
       "description": "Explore Buddy’s Magic Pet Shop through a story-first Python case study.",
-      "source": "summership-26-prs/Vanisha Tiwari/README.md",
-      "presentation": "original",
-      "appId": "app-e5e2e59c1566d113",
-      "launchPath": "/"
+      "source": "case-studies/classes-and-encapsulation-magic-pet-shop/README.md",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-6303a4097d69eca7"
     },
     {
       "id": "story-ab72e09488ad93d8",
@@ -1893,13 +1905,12 @@
       "concepts": [
         "functions"
       ],
-      "mode": "application",
+      "mode": "integrated",
       "entry": null,
       "description": "Explore Mia’s Smart Parking Gate through a story-first Python case study.",
-      "source": "summership-26-prs/Samruddhi Chate/README.md",
-      "presentation": "original",
-      "appId": "app-2a88db6a9d151180",
-      "launchPath": "/"
+      "source": "case-studies/functions-smart-parking-gate/README.md",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-ab72e09488ad93d8"
     },
     {
       "id": "story-5ab6bebe7c3605f9",
@@ -1909,13 +1920,12 @@
         "for",
         "while"
       ],
-      "mode": "application",
+      "mode": "integrated",
       "entry": null,
       "description": "Explore The Cricket Chase through a story-first Python case study.",
-      "source": "summership-26-prs/Neeraj Agrawal/pybe-iteration-feature/README.md",
-      "presentation": "original",
-      "appId": "app-9fae73a79254307e",
-      "launchPath": "/"
+      "source": "case-studies/loops-cricket-chase-and-loop-control/pybe-iteration-feature/README.md",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-5ab6bebe7c3605f9"
     },
     {
       "id": "story-a639df8d84d12201",
@@ -1924,13 +1934,12 @@
       "concepts": [
         "control"
       ],
-      "mode": "application",
+      "mode": "integrated",
       "entry": null,
       "description": "Explore Loop Control Discovery through a story-first Python case study.",
-      "source": "summership-26-prs/Neeraj Agrawal/pybe-loopcontrols-standalone/README.md",
-      "presentation": "original",
-      "appId": "app-a77735f988cc675e",
-      "launchPath": "/"
+      "source": "case-studies/loops-cricket-chase-and-loop-control/pybe-loopcontrols-standalone/README.md",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-a639df8d84d12201"
     },
     {
       "id": "story-b5ddcf051b9a827c",
@@ -1939,13 +1948,12 @@
       "concepts": [
         "generators"
       ],
-      "mode": "application",
+      "mode": "integrated",
       "entry": null,
       "description": "Explore Treasure Kingdom through a story-first Python case study.",
-      "source": "summership-26-prs/Hemanth_Kumar_Reddy/README.md",
-      "presentation": "original",
-      "appId": "app-5aa87c5df7f8c427",
-      "launchPath": "/"
+      "source": "case-studies/generators-treasure-kingdom/README.md",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-b5ddcf051b9a827c"
     },
     {
       "id": "story-7a30209fcf39425b",
@@ -1957,13 +1965,12 @@
         "for",
         "while"
       ],
-      "mode": "application",
+      "mode": "integrated",
       "entry": null,
       "description": "Explore Python Arcade: Pet, Pixels & Invaders through a story-first Python case study.",
-      "source": "summership-26-prs/Prasoon Lawania/README.md",
-      "presentation": "original",
-      "appId": "app-f3388615cb54fb41",
-      "launchPath": "/pixel"
+      "source": "case-studies/python-fundamentals-arcade-and-case-study-engine/README.md",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-7a30209fcf39425b"
     },
     {
       "id": "story-a6599cda779ad306",
@@ -1980,13 +1987,12 @@
         "dictionaries",
         "files"
       ],
-      "mode": "application",
+      "mode": "integrated",
       "entry": null,
       "description": "Explore Python Case Study Engine through a story-first Python case study.",
-      "source": "summership-26-prs/Prasoon Lawania/server/src/data/content.json",
-      "presentation": "original",
-      "appId": "app-f3388615cb54fb41",
-      "launchPath": "/learn"
+      "source": "case-studies/python-fundamentals-arcade-and-case-study-engine/server/src/data/content.json",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-a6599cda779ad306"
     },
     {
       "id": "story-4049523562c935ab",
@@ -1997,13 +2003,12 @@
         "while",
         "control"
       ],
-      "mode": "application",
+      "mode": "integrated",
       "entry": null,
       "description": "Explore Loops: Reason, Discover & Build through a story-first Python case study.",
-      "source": "summership-26-prs/Saksham Sharma/server/src/data/content.json",
-      "presentation": "original",
-      "appId": "app-1caf36318cc70531",
-      "launchPath": "/learn"
+      "source": "case-studies/loops-reason-discover-and-build/server/src/data/content.json",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-4049523562c935ab"
     },
     {
       "id": "story-7617eda5b6c5d39c",
@@ -2012,13 +2017,12 @@
       "concepts": [
         "sorting"
       ],
-      "mode": "application",
+      "mode": "integrated",
       "entry": null,
       "description": "Explore Sorting & Searching Basics through a story-first Python case study.",
-      "source": "summership-26-prs/Ansh/server/src/data/content.json",
-      "presentation": "original",
-      "appId": "app-d9caa575fc418fb1",
-      "launchPath": "/learn"
+      "source": "case-studies/sorting-and-searching-basics/server/src/data/content.json",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-7617eda5b6c5d39c"
     },
     {
       "id": "story-1be2b5357531f575",
@@ -2032,13 +2036,12 @@
         "lists",
         "functions"
       ],
-      "mode": "application",
+      "mode": "integrated",
       "entry": null,
       "description": "Explore Py-Betaal Tales through a story-first Python case study.",
-      "source": "summership-26-prs/Namrata Saha/README.md",
-      "presentation": "original",
-      "appId": "app-e717e6fa1a5ebae9",
-      "launchPath": "/"
+      "source": "case-studies/python-fundamentals-betaal-tales/README.md",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-1be2b5357531f575"
     },
     {
       "id": "story-3af5c8e035f66c59",
@@ -2051,13 +2054,12 @@
         "polymorphism",
         "abstraction"
       ],
-      "mode": "application",
+      "mode": "integrated",
       "entry": null,
       "description": "Explore Samsung OOP Stories through a story-first Python case study.",
-      "source": "summership-26-prs/Akash/CASE_STUDIES_README.md",
-      "presentation": "original",
-      "appId": "app-39be02c2307e227e",
-      "launchPath": "/"
+      "source": "case-studies/object-oriented-python-samsung-stories/CASE_STUDIES_README.md",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-3af5c8e035f66c59"
     },
     {
       "id": "story-e5fa6a9b145ec00e",
@@ -2069,29 +2071,32 @@
         "while",
         "conditionals"
       ],
-      "mode": "application",
+      "mode": "integrated",
       "entry": null,
       "description": "Explore The Thieves at the Well through a story-first Python case study.",
-      "source": "summership-26-prs/Harshal Ganatra/server/src/data/db.json",
-      "presentation": "original",
-      "appId": "app-2db168d3fa190744",
-      "launchPath": "/"
+      "source": "case-studies/functions-and-scope-thieves-at-the-well/server/src/data/db.json",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-e5fa6a9b145ec00e"
     },
     {
       "id": "story-82621fb31e80d371",
       "title": "The Royal Bakery & Thirsty Crow",
       "author": "Damanpreet Singh",
       "concepts": [
+        "variables",
         "for",
-        "while"
+        "while",
+        "control",
+        "lists",
+        "stacks",
+        "dictionaries"
       ],
-      "mode": "application",
+      "mode": "integrated",
       "entry": null,
       "description": "Explore The Royal Bakery & Thirsty Crow through a story-first Python case study.",
-      "source": "summership-26-prs/Damanpreet Singh/README.md",
-      "presentation": "original",
-      "appId": "app-c74300b31505fc3a",
-      "launchPath": "/"
+      "source": "case-studies/loops-royal-bakery-and-thirsty-crow/README.md",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-82621fb31e80d371"
     },
     {
       "id": "story-545172f653234a84",
@@ -2117,13 +2122,12 @@
         "validation",
         "memory"
       ],
-      "mode": "application",
+      "mode": "integrated",
       "entry": null,
       "description": "Explore Python Through Story Traditions through a story-first Python case study.",
-      "source": "summership-26-prs/Putta_Sri_Tejaswi/src/data/curriculum.ts",
-      "presentation": "original",
-      "appId": "app-98550de0d3e64a37",
-      "launchPath": "/"
+      "source": "case-studies/python-fundamentals-story-traditions/src/data/curriculum.ts",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-545172f653234a84"
     },
     {
       "id": "story-298332aee7ba2b32",
@@ -2132,837 +2136,30 @@
       "concepts": [
         "classes"
       ],
-      "mode": "original",
-      "entry": "/other-submissions/pybe-class/index.html",
+      "mode": "integrated",
+      "entry": "/submissions/classes-why-classes-exist/index.html",
       "description": "Discover the need for a reusable student format through twelve observations.",
-      "source": "rekhabattu-pr/pybe-class/README.md",
-      "presentation": "original"
+      "source": "case-studies/classes-why-classes-exist/README.md",
+      "presentation": "pybe",
+      "lessonEndpoint": "/api/lessons/story-298332aee7ba2b32"
     }
   ],
-  "applications": [
-    {
-      "id": "app-7b2d81d4c9472267",
-      "kind": "vite",
-      "directory": "summership-26-prs/Abhi Patel/client",
-      "backend": {
-        "directory": "summership-26-prs/Abhi Patel/server",
-        "entry": "src/index.js",
-        "port": 5000
-      },
-      "modernNode": false
-    },
-    {
-      "id": "app-ee744a35a2b7d87a",
-      "kind": "vite",
-      "directory": "summership-26-prs/Abhi_Mishra/client",
-      "backend": {
-        "directory": "summership-26-prs/Abhi_Mishra/server",
-        "entry": "src/server.js",
-        "port": 4000
-      },
-      "modernNode": true
-    },
-    {
-      "id": "app-264ab6e167253bae",
-      "kind": "vite",
-      "directory": "summership-26-prs/Akshra Gupta",
-      "backend": null,
-      "modernNode": true
-    },
-    {
-      "id": "app-026ada18d0e16b02",
-      "kind": "vite",
-      "directory": "summership-26-prs/Ankit Kumar Prajapati/pybe-iteration-feature/client",
-      "backend": null,
-      "modernNode": false
-    },
-    {
-      "id": "app-dacaecdfbbae1a7c",
-      "kind": "vite",
-      "directory": "summership-26-prs/Anshika Saraswat",
-      "backend": null,
-      "modernNode": false
-    },
-    {
-      "id": "app-e08f25845df25d2d",
-      "kind": "vite",
-      "directory": "summership-26-prs/Arka Kanji/client",
-      "backend": {
-        "directory": "summership-26-prs/Arka Kanji/server",
-        "entry": "src/index.js",
-        "port": 5000
-      },
-      "modernNode": false
-    },
-    {
-      "id": "app-636743daeb9f46e5",
-      "kind": "vite",
-      "directory": "summership-26-prs/Aryan Vaghasiya",
-      "backend": null,
-      "modernNode": true
-    },
-    {
-      "id": "app-64a37291b5b737e1",
-      "kind": "vite",
-      "directory": "summership-26-prs/Aryan Vishala",
-      "backend": null,
-      "modernNode": false
-    },
-    {
-      "id": "app-c0b4c6b19e8a214e",
-      "kind": "vite",
-      "directory": "summership-26-prs/Astha/percy-oracle",
-      "backend": null,
-      "modernNode": true
-    },
-    {
-      "id": "app-16d5ffd94bfb5258",
-      "kind": "vite",
-      "directory": "summership-26-prs/Deepa Basnet",
-      "backend": null,
-      "modernNode": false
-    },
-    {
-      "id": "app-0ace871b4b5bd641",
-      "kind": "vite",
-      "directory": "summership-26-prs/Dishi Gupta/client",
-      "backend": {
-        "directory": "summership-26-prs/Dishi Gupta/server",
-        "entry": "src/index.js",
-        "port": 5000
-      },
-      "modernNode": false
-    },
-    {
-      "id": "app-799484d6fb69ccfc",
-      "kind": "vite",
-      "directory": "summership-26-prs/Ghanate Lakshmi",
-      "backend": null,
-      "modernNode": false
-    },
-    {
-      "id": "app-4eea101c5f2887ab",
-      "kind": "vite",
-      "directory": "summership-26-prs/Husanpreet Singh/client",
-      "backend": null,
-      "modernNode": false
-    },
-    {
-      "id": "app-0b2d19412dba651d",
-      "kind": "vite",
-      "directory": "summership-26-prs/Jasdeep Kaur/client",
-      "backend": {
-        "directory": "summership-26-prs/Jasdeep Kaur/server",
-        "entry": "src/index.js",
-        "port": 5000
-      },
-      "modernNode": false
-    },
-    {
-      "id": "app-2c61bd22235ac317",
-      "kind": "vite",
-      "directory": "summership-26-prs/Jasvinder Kaur/client",
-      "backend": {
-        "directory": "summership-26-prs/Jasvinder Kaur/server",
-        "entry": "index.js",
-        "port": 5000
-      },
-      "modernNode": false
-    },
-    {
-      "id": "app-ccee7ebc0ed7368b",
-      "kind": "vite",
-      "directory": "summership-26-prs/joseph-antony-benedict/frontend",
-      "backend": null,
-      "modernNode": true
-    },
-    {
-      "id": "app-beca54a9d06d4ddc",
-      "kind": "vite",
-      "directory": "summership-26-prs/Kalyanam Hasith/client",
-      "backend": {
-        "directory": "summership-26-prs/Kalyanam Hasith/server",
-        "entry": "src/index.js",
-        "port": 5000
-      },
-      "modernNode": false
-    },
-    {
-      "id": "app-e5e2fb016e61bee4",
-      "kind": "vite",
-      "directory": "summership-26-prs/Mahi Agarwal",
-      "backend": null,
-      "modernNode": false
-    },
-    {
-      "id": "app-0c9544ffe869ceed",
-      "kind": "vite",
-      "directory": "summership-26-prs/Manav Bhatt/client",
-      "backend": {
-        "directory": "summership-26-prs/Manav Bhatt/server",
-        "entry": "src/index.js",
-        "port": 5000
-      },
-      "modernNode": false
-    },
-    {
-      "id": "app-aa57010730859eb2",
-      "kind": "streamlit",
-      "directory": "summership-26-prs/Mohammad Hamdan",
-      "entry": "app.py"
-    },
-    {
-      "id": "app-3dae8e5271df7a36",
-      "kind": "vite",
-      "directory": "summership-26-prs/NIKHIL KUMAR/client",
-      "backend": null,
-      "modernNode": true
-    },
-    {
-      "id": "app-00482e45e3d9af0b",
-      "kind": "vite",
-      "directory": "summership-26-prs/Nikhil-Kumawat/dashavatara-polymorphism",
-      "backend": null,
-      "modernNode": false
-    },
-    {
-      "id": "app-992db4b4871b6350",
-      "kind": "vite",
-      "directory": "summership-26-prs/Nikhil-Kumawat/village-mela-truthiness",
-      "backend": null,
-      "modernNode": false
-    },
-    {
-      "id": "app-71969231b101c1c5",
-      "kind": "vite",
-      "directory": "summership-26-prs/Pramod Sharma",
-      "backend": null,
-      "modernNode": true
-    },
-    {
-      "id": "app-3ce6b25707ad182f",
-      "kind": "vite",
-      "directory": "summership-26-prs/Pritam_Patra/client",
-      "backend": {
-        "directory": "summership-26-prs/Pritam_Patra/server",
-        "entry": "src/index.js",
-        "port": 5000
-      },
-      "modernNode": false
-    },
-    {
-      "id": "app-9fc6dc1c2d891869",
-      "kind": "vite",
-      "directory": "summership-26-prs/RAVADA LAKSHITHA/Adder/client",
-      "backend": {
-        "directory": "summership-26-prs/RAVADA LAKSHITHA/Adder/server",
-        "entry": "src/index.js",
-        "port": 5000
-      },
-      "modernNode": false
-    },
-    {
-      "id": "app-d1c4288344a3ef91",
-      "kind": "vite",
-      "directory": "summership-26-prs/Reddy-02",
-      "backend": null,
-      "modernNode": false
-    },
-    {
-      "id": "app-7a7d5dda71da562b",
-      "kind": "vite",
-      "directory": "summership-26-prs/Rohith N R/tuple-analogy",
-      "backend": null,
-      "modernNode": true
-    },
-    {
-      "id": "app-0a2a5cf92376989c",
-      "kind": "vite",
-      "directory": "summership-26-prs/Sanjana_Posannapeta",
-      "backend": null,
-      "modernNode": false
-    },
-    {
-      "id": "app-980429fafad3a95f",
-      "kind": "vite",
-      "directory": "summership-26-prs/Sharanu",
-      "backend": null,
-      "modernNode": false
-    },
-    {
-      "id": "app-2901babd360d8e19",
-      "kind": "vite",
-      "directory": "summership-26-prs/sheetal/client",
-      "backend": null,
-      "modernNode": false
-    },
-    {
-      "id": "app-e6eb44e8cc8704c2",
-      "kind": "vite",
-      "directory": "summership-26-prs/Simran/client",
-      "backend": null,
-      "modernNode": false
-    },
-    {
-      "id": "app-3f9177de23d0889e",
-      "kind": "vite",
-      "directory": "summership-26-prs/Somya  Kapoor/tiffin trail-case study",
-      "backend": null,
-      "modernNode": false
-    },
-    {
-      "id": "app-e5e2e59c1566d113",
-      "kind": "vite",
-      "directory": "summership-26-prs/Vanisha Tiwari/client",
-      "backend": {
-        "directory": "summership-26-prs/Vanisha Tiwari/server",
-        "entry": "src/index.js",
-        "port": 5000
-      },
-      "modernNode": false
-    },
-    {
-      "id": "app-2a88db6a9d151180",
-      "kind": "vite",
-      "directory": "summership-26-prs/Samruddhi Chate",
-      "backend": null,
-      "modernNode": false
-    },
-    {
-      "id": "app-9fae73a79254307e",
-      "kind": "vite",
-      "directory": "summership-26-prs/Neeraj Agrawal/pybe-iteration-feature/client",
-      "backend": {
-        "directory": "summership-26-prs/Neeraj Agrawal/pybe-iteration-feature/server",
-        "entry": "server.js",
-        "port": 5000
-      },
-      "modernNode": true
-    },
-    {
-      "id": "app-a77735f988cc675e",
-      "kind": "vite",
-      "directory": "summership-26-prs/Neeraj Agrawal/pybe-loopcontrols-standalone/client",
-      "backend": {
-        "directory": "summership-26-prs/Neeraj Agrawal/pybe-loopcontrols-standalone/server",
-        "entry": "server.js",
-        "port": 5000
-      },
-      "modernNode": true
-    },
-    {
-      "id": "app-5aa87c5df7f8c427",
-      "kind": "vite",
-      "directory": "summership-26-prs/Hemanth_Kumar_Reddy",
-      "backend": null,
-      "modernNode": true
-    },
-    {
-      "id": "app-f3388615cb54fb41",
-      "kind": "vite",
-      "directory": "summership-26-prs/Prasoon Lawania/client",
-      "backend": {
-        "directory": "summership-26-prs/Prasoon Lawania/server",
-        "entry": "src/index.js",
-        "port": 5000
-      },
-      "modernNode": false
-    },
-    {
-      "id": "app-1caf36318cc70531",
-      "kind": "vite",
-      "directory": "summership-26-prs/Saksham Sharma/client",
-      "backend": {
-        "directory": "summership-26-prs/Saksham Sharma/server",
-        "entry": "src/index.js",
-        "port": 5000
-      },
-      "modernNode": false
-    },
-    {
-      "id": "app-d9caa575fc418fb1",
-      "kind": "vite",
-      "directory": "summership-26-prs/Ansh/client",
-      "backend": {
-        "directory": "summership-26-prs/Ansh/server",
-        "entry": "src/index.js",
-        "port": 5000
-      },
-      "modernNode": false
-    },
-    {
-      "id": "app-e717e6fa1a5ebae9",
-      "kind": "vite",
-      "directory": "summership-26-prs/Namrata Saha/client",
-      "backend": {
-        "directory": "summership-26-prs/Namrata Saha/server",
-        "entry": "src/index.js",
-        "port": 5000
-      },
-      "modernNode": false
-    },
-    {
-      "id": "app-39be02c2307e227e",
-      "kind": "vite",
-      "directory": "summership-26-prs/Akash/client",
-      "backend": {
-        "directory": "summership-26-prs/Akash/server",
-        "entry": "src/index.js",
-        "port": 5000
-      },
-      "modernNode": false
-    },
-    {
-      "id": "app-2db168d3fa190744",
-      "kind": "vite",
-      "directory": "summership-26-prs/Harshal Ganatra/client",
-      "backend": {
-        "directory": "summership-26-prs/Harshal Ganatra/server",
-        "entry": "src/index.js",
-        "port": 5000
-      },
-      "modernNode": false
-    },
-    {
-      "id": "app-c74300b31505fc3a",
-      "kind": "vite",
-      "directory": "summership-26-prs/Damanpreet Singh/client",
-      "backend": {
-        "directory": "summership-26-prs/Damanpreet Singh/server",
-        "entry": "src/index.js",
-        "port": 5000
-      },
-      "modernNode": false
-    },
-    {
-      "id": "app-98550de0d3e64a37",
-      "kind": "vite",
-      "directory": "summership-26-prs/Putta_Sri_Tejaswi",
-      "backend": null,
-      "modernNode": true
-    }
-  ],
+  "applications": [],
   "inventory": [
     {
-      "author": "A.S.R.S.S Snigdha",
-      "stories": [
-        "story-02cecabc434c5db4"
-      ],
-      "status": "Cataloged"
-    },
-    {
-      "author": "Abhi Patel",
-      "stories": [
-        "story-d730e4fa3019fc6d"
-      ],
-      "status": "Cataloged"
-    },
-    {
-      "author": "Abhi_Mishra",
-      "stories": [
-        "story-4ad76a8313b0be1f"
-      ],
-      "status": "Cataloged"
-    },
-    {
-      "author": "Akash",
-      "stories": [
-        "story-3af5c8e035f66c59"
-      ],
-      "status": "Cataloged"
-    },
-    {
-      "author": "Akshay Vishwakarma",
-      "stories": [
-        "story-0fdb9bc4ae50094b"
-      ],
-      "status": "Cataloged"
-    },
-    {
-      "author": "Akshra Gupta",
-      "stories": [
-        "story-a76197f8448cddb6"
-      ],
-      "status": "Cataloged"
-    },
-    {
-      "author": "Ananya-Agarwall2",
-      "stories": [
-        "story-823fd0e08364881e"
-      ],
-      "status": "Cataloged"
-    },
-    {
-      "author": "Ankit Kumar Prajapati",
-      "stories": [
-        "story-ed372d85b4644984"
-      ],
-      "status": "Cataloged"
-    },
-    {
-      "author": "Ansh",
-      "stories": [
-        "story-7617eda5b6c5d39c"
-      ],
-      "status": "Cataloged"
-    },
-    {
-      "author": "Anshika Saraswat",
-      "stories": [
-        "story-4eb8cd5405a39cc1"
-      ],
-      "status": "Cataloged"
-    },
-    {
-      "author": "Arka Kanji",
-      "stories": [
-        "story-6c4e74eb56c56740"
-      ],
-      "status": "Cataloged"
-    },
-    {
-      "author": "Aryan Vaghasiya",
-      "stories": [
-        "story-c563eb4bb23307df"
-      ],
-      "status": "Cataloged"
-    },
-    {
-      "author": "Aryan Vishala",
-      "stories": [
-        "story-9ff9078eaeb976d4"
-      ],
-      "status": "Cataloged"
-    },
-    {
-      "author": "Astha",
-      "stories": [
-        "story-5b606fcb064ace2d"
-      ],
-      "status": "Cataloged"
-    },
-    {
-      "author": "Ayush_Anand",
-      "stories": [
-        "story-9a805a86ccec1a84"
-      ],
-      "status": "Cataloged"
-    },
-    {
-      "author": "Bhoomi Gupta",
-      "stories": [
-        "story-8167bf7ebbde1018"
-      ],
-      "status": "Cataloged"
-    },
-    {
-      "author": "Damanpreet Singh",
-      "stories": [
-        "story-82621fb31e80d371"
-      ],
-      "status": "Cataloged"
-    },
-    {
-      "author": "Deepa Basnet",
-      "stories": [
-        "story-7cede33ab799b7e3"
-      ],
-      "status": "Cataloged"
-    },
-    {
-      "author": "Dishi Gupta",
-      "stories": [
-        "story-0532cd450cb25c86"
-      ],
-      "status": "Cataloged"
-    },
-    {
-      "author": "Ghanate Lakshmi",
-      "stories": [
-        "story-249b9aa16e56653a"
-      ],
-      "status": "Cataloged"
-    },
-    {
-      "author": "Harshal Ganatra",
-      "stories": [
-        "story-e5fa6a9b145ec00e"
-      ],
-      "status": "Cataloged"
-    },
-    {
-      "author": "Hemanth_Kumar_Reddy",
-      "stories": [
-        "story-b5ddcf051b9a827c"
-      ],
-      "status": "Cataloged"
-    },
-    {
-      "author": "hosnnasruti",
-      "stories": [
-        "story-1bb2d0ced20d2774"
-      ],
-      "status": "Cataloged"
-    },
-    {
-      "author": "Husanpreet Singh",
-      "stories": [
-        "story-8f35c48bc68d1343"
-      ],
-      "status": "Cataloged"
-    },
-    {
-      "author": "Jandhyala Uma Sri Lekha",
-      "stories": [
-        "story-57fb53f5658f810a"
-      ],
-      "status": "Cataloged"
-    },
-    {
-      "author": "Jasdeep Kaur",
-      "stories": [
-        "story-2ad060f951f61c12",
-        "story-43d3d164c73db34c"
-      ],
-      "status": "Cataloged"
-    },
-    {
-      "author": "Jasvinder Kaur",
-      "stories": [
-        "story-dea913906bfd2b90"
-      ],
-      "status": "Cataloged"
-    },
-    {
-      "author": "joseph-antony-benedict",
-      "stories": [
-        "story-61b5840e0fd73941"
-      ],
-      "status": "Cataloged"
-    },
-    {
-      "author": "Kalyanam Hasith",
-      "stories": [
-        "story-e7b0d8a9fe8d0365"
-      ],
-      "status": "Cataloged"
-    },
-    {
-      "author": "Khushi Choudhary",
+      "author": "adaptive-scenario-learning-engine",
       "stories": [],
       "status": "Platform / generator / no distinct lesson cataloged"
     },
     {
-      "author": "Krishanu Das",
+      "author": "classes-and-encapsulation-magic-pet-shop",
       "stories": [
-        "story-3f56efaff302a5d1"
+        "story-6303a4097d69eca7"
       ],
       "status": "Cataloged"
     },
     {
-      "author": "Kritika",
-      "stories": [
-        "story-1441ae79505da6dc"
-      ],
-      "status": "Cataloged"
-    },
-    {
-      "author": "Mahi Agarwal",
-      "stories": [
-        "story-6dc52d0b1ddaecb9"
-      ],
-      "status": "Cataloged"
-    },
-    {
-      "author": "Manan Jain",
-      "stories": [
-        "story-5410a21f8666e0af"
-      ],
-      "status": "Cataloged"
-    },
-    {
-      "author": "Manav Bhatt",
-      "stories": [
-        "story-afad22b314e1637c"
-      ],
-      "status": "Cataloged"
-    },
-    {
-      "author": "Mannat Balyan",
-      "stories": [
-        "story-ad89eb826e121d2d"
-      ],
-      "status": "Cataloged"
-    },
-    {
-      "author": "Mehak Gupta",
-      "stories": [
-        "story-50b1ab4f25db0b54"
-      ],
-      "status": "Cataloged"
-    },
-    {
-      "author": "Mohammad Hamdan",
-      "stories": [
-        "story-d6ff7a5a81fd9717"
-      ],
-      "status": "Cataloged"
-    },
-    {
-      "author": "Mohammed Sameer Inamdar",
-      "stories": [
-        "story-9f7b5b4a8ade000c"
-      ],
-      "status": "Cataloged"
-    },
-    {
-      "author": "Namrata Saha",
-      "stories": [
-        "story-1be2b5357531f575"
-      ],
-      "status": "Cataloged"
-    },
-    {
-      "author": "Neeraj Agrawal",
-      "stories": [
-        "story-5ab6bebe7c3605f9",
-        "story-a639df8d84d12201"
-      ],
-      "status": "Cataloged"
-    },
-    {
-      "author": "NIKHIL KUMAR",
-      "stories": [
-        "story-9c94cab558e9f7a4"
-      ],
-      "status": "Cataloged"
-    },
-    {
-      "author": "Nikhil-Kumawat",
-      "stories": [
-        "story-676a8d1f1dc92e24",
-        "story-680740e43fc4d219"
-      ],
-      "status": "Cataloged"
-    },
-    {
-      "author": "Pradeep Mishra",
-      "stories": [
-        "story-fe18dfae0dfa817f"
-      ],
-      "status": "Cataloged"
-    },
-    {
-      "author": "Pramod Sharma",
-      "stories": [
-        "story-b31d201f15970ec2"
-      ],
-      "status": "Cataloged"
-    },
-    {
-      "author": "Prasoon Lawania",
-      "stories": [
-        "story-7a30209fcf39425b",
-        "story-a6599cda779ad306"
-      ],
-      "status": "Cataloged"
-    },
-    {
-      "author": "Pritam_Patra",
-      "stories": [
-        "story-c080d50fb7e5563f"
-      ],
-      "status": "Cataloged"
-    },
-    {
-      "author": "Putta_Sri_Tejaswi",
-      "stories": [
-        "story-545172f653234a84"
-      ],
-      "status": "Cataloged"
-    },
-    {
-      "author": "RAVADA LAKSHITHA",
-      "stories": [
-        "story-489b4ac6ef1bdf99"
-      ],
-      "status": "Cataloged"
-    },
-    {
-      "author": "Reddy-02",
-      "stories": [
-        "story-5b04d1c5808fe44e"
-      ],
-      "status": "Cataloged"
-    },
-    {
-      "author": "Rohith N R",
-      "stories": [
-        "story-f12f400b0845e259"
-      ],
-      "status": "Cataloged"
-    },
-    {
-      "author": "Sahil",
-      "stories": [
-        "story-f77458836eb67f34"
-      ],
-      "status": "Cataloged"
-    },
-    {
-      "author": "Saksham Sharma",
-      "stories": [
-        "story-4049523562c935ab"
-      ],
-      "status": "Cataloged"
-    },
-    {
-      "author": "Samruddhi Chate",
-      "stories": [
-        "story-ab72e09488ad93d8"
-      ],
-      "status": "Cataloged"
-    },
-    {
-      "author": "Saniya kousar",
-      "stories": [
-        "story-617c10ea8be694de"
-      ],
-      "status": "Cataloged"
-    },
-    {
-      "author": "saniya-kousar",
-      "stories": [],
-      "status": "Platform / generator / no distinct lesson cataloged"
-    },
-    {
-      "author": "Sanjana_Posannapeta",
-      "stories": [
-        "story-5477e5af513e2cc7"
-      ],
-      "status": "Cataloged"
-    },
-    {
-      "author": "Sharanu",
-      "stories": [
-        "story-c57e8679bce3a32e"
-      ],
-      "status": "Cataloged"
-    },
-    {
-      "author": "sheetal",
-      "stories": [
-        "story-f0b7bda78197765a"
-      ],
-      "status": "Cataloged"
-    },
-    {
-      "author": "Siddharth Sadhu",
-      "stories": [],
-      "status": "Platform / generator / no distinct lesson cataloged"
-    },
-    {
-      "author": "Simran",
+      "author": "classes-and-inheritance-squad-and-bird-family",
       "stories": [
         "story-d212101de2e2efa4",
         "story-b4e637427beca75c"
@@ -2970,63 +2167,476 @@
       "status": "Cataloged"
     },
     {
-      "author": "Simranjit Kaur",
+      "author": "classes-eternal-mold",
       "stories": [
-        "story-79891727e2a36617"
+        "story-f0b7bda78197765a"
       ],
       "status": "Cataloged"
     },
     {
-      "author": "Sneha Rajpoot",
+      "author": "classes-why-classes-exist",
+      "stories": [
+        "story-298332aee7ba2b32"
+      ],
+      "status": "Cataloged"
+    },
+    {
+      "author": "compilers-and-interpreters-humans-and-aliens",
+      "stories": [
+        "story-f77458836eb67f34"
+      ],
+      "status": "Cataloged"
+    },
+    {
+      "author": "conditionals-birbals-royal-reward",
+      "stories": [
+        "story-57fb53f5658f810a"
+      ],
+      "status": "Cataloged"
+    },
+    {
+      "author": "conditionals-hunt-for-calico-jack",
+      "stories": [
+        "story-8f35c48bc68d1343"
+      ],
+      "status": "Cataloged"
+    },
+    {
+      "author": "conditionals-magic-of-logic",
+      "stories": [
+        "story-6c4e74eb56c56740"
+      ],
+      "status": "Cataloged"
+    },
+    {
+      "author": "data-structures-everyday-python",
+      "stories": [
+        "story-c563eb4bb23307df"
+      ],
+      "status": "Cataloged"
+    },
+    {
+      "author": "data-structures-lost-kingdom",
+      "stories": [
+        "story-afad22b314e1637c"
+      ],
+      "status": "Cataloged"
+    },
+    {
+      "author": "data-visualization-novatech-investor-room",
+      "stories": [
+        "story-4ad76a8313b0be1f"
+      ],
+      "status": "Cataloged"
+    },
+    {
+      "author": "debugging-find-and-squash-the-bug",
+      "stories": [
+        "story-e7b0d8a9fe8d0365"
+      ],
+      "status": "Cataloged"
+    },
+    {
+      "author": "decorators-gates-of-rajgad",
+      "stories": [
+        "story-fe18dfae0dfa817f"
+      ],
+      "status": "Cataloged"
+    },
+    {
+      "author": "dictionaries-discovery-adventure",
+      "stories": [
+        "story-61b5840e0fd73941"
+      ],
+      "status": "Cataloged"
+    },
+    {
+      "author": "dictionaries-royal-tax-registry",
+      "stories": [
+        "story-3f56efaff302a5d1"
+      ],
+      "status": "Cataloged"
+    },
+    {
+      "author": "empty-submission",
       "stories": [],
       "status": "Platform / generator / no distinct lesson cataloged"
     },
     {
-      "author": "Somya  Kapoor",
+      "author": "encapsulation-khul-ja-sim-sim",
       "stories": [
-        "story-e11815652818ebf2"
+        "story-5410a21f8666e0af"
       ],
       "status": "Cataloged"
     },
     {
-      "author": "Swastika Mitra",
+      "author": "exceptions-dasara-festival",
+      "stories": [
+        "story-5b04d1c5808fe44e"
+      ],
+      "status": "Cataloged"
+    },
+    {
+      "author": "exceptions-dharma-validator",
+      "stories": [
+        "story-c57e8679bce3a32e"
+      ],
+      "status": "Cataloged"
+    },
+    {
+      "author": "exceptions-himalayan-ride",
+      "stories": [
+        "story-1441ae79505da6dc"
+      ],
+      "status": "Cataloged"
+    },
+    {
+      "author": "exceptions-monkey-and-crocodile",
+      "stories": [
+        "story-d730e4fa3019fc6d"
+      ],
+      "status": "Cataloged"
+    },
+    {
+      "author": "exceptions-oracle-journey",
+      "stories": [
+        "story-5b606fcb064ace2d"
+      ],
+      "status": "Cataloged"
+    },
+    {
+      "author": "exceptions-postmans-route",
+      "stories": [
+        "story-9f7b5b4a8ade000c"
+      ],
+      "status": "Cataloged"
+    },
+    {
+      "author": "file-handling-kitchen-lab",
       "stories": [
         "story-f0859aba1663ed62"
       ],
       "status": "Cataloged"
     },
     {
-      "author": "Vanisha Tiwari",
+      "author": "functions-adder",
       "stories": [
-        "story-6303a4097d69eca7"
+        "story-489b4ac6ef1bdf99"
       ],
       "status": "Cataloged"
     },
     {
-      "author": "Vanshika17-05",
+      "author": "functions-and-closures-tiffin-trail",
       "stories": [
-        "story-6bab419ac15f13d3"
+        "story-e11815652818ebf2"
       ],
       "status": "Cataloged"
     },
     {
-      "author": "Writwik Das",
+      "author": "functions-and-scope-hawkins-division",
       "stories": [
-        "story-c7c40793d26c5b2a"
+        "story-4eb8cd5405a39cc1"
       ],
       "status": "Cataloged"
     },
     {
-      "author": "Yash Parmar",
+      "author": "functions-and-scope-thieves-at-the-well",
+      "stories": [
+        "story-e5fa6a9b145ec00e"
+      ],
+      "status": "Cataloged"
+    },
+    {
+      "author": "functions-smart-parking-gate",
+      "stories": [
+        "story-ab72e09488ad93d8"
+      ],
+      "status": "Cataloged"
+    },
+    {
+      "author": "generators-treasure-kingdom",
+      "stories": [
+        "story-b5ddcf051b9a827c"
+      ],
+      "status": "Cataloged"
+    },
+    {
+      "author": "inheritance-wildlife-field-journal",
+      "stories": [
+        "story-c080d50fb7e5563f"
+      ],
+      "status": "Cataloged"
+    },
+    {
+      "author": "keywords-lost-library",
+      "stories": [
+        "story-50b1ab4f25db0b54"
+      ],
+      "status": "Cataloged"
+    },
+    {
+      "author": "keywords-traffic-system",
+      "stories": [
+        "story-0fdb9bc4ae50094b"
+      ],
+      "status": "Cataloged"
+    },
+    {
+      "author": "lists-and-indexing-maple-heights",
       "stories": [
         "story-0bdeee990fa852ea"
       ],
       "status": "Cataloged"
     },
     {
-      "author": "Yaswanth Reddy",
+      "author": "lists-royal-supply-scroll",
+      "stories": [
+        "story-02cecabc434c5db4"
+      ],
+      "status": "Cataloged"
+    },
+    {
+      "author": "loop-control-and-printing-flow-tales",
+      "stories": [
+        "story-823fd0e08364881e"
+      ],
+      "status": "Cataloged"
+    },
+    {
+      "author": "loop-control-wind-crystal-chase",
+      "stories": [
+        "story-ad89eb826e121d2d"
+      ],
+      "status": "Cataloged"
+    },
+    {
+      "author": "loops-cricket-chase-and-loop-control",
+      "stories": [
+        "story-5ab6bebe7c3605f9",
+        "story-a639df8d84d12201"
+      ],
+      "status": "Cataloged"
+    },
+    {
+      "author": "loops-iteration-learning-journey",
+      "stories": [
+        "story-ed372d85b4644984"
+      ],
+      "status": "Cataloged"
+    },
+    {
+      "author": "loops-raidurg-adventure",
+      "stories": [
+        "story-249b9aa16e56653a"
+      ],
+      "status": "Cataloged"
+    },
+    {
+      "author": "loops-reason-discover-and-build",
+      "stories": [
+        "story-4049523562c935ab"
+      ],
+      "status": "Cataloged"
+    },
+    {
+      "author": "loops-royal-bakery-and-thirsty-crow",
+      "stories": [
+        "story-82621fb31e80d371"
+      ],
+      "status": "Cataloged"
+    },
+    {
+      "author": "multithreading-restaurant-orders",
+      "stories": [
+        "story-b31d201f15970ec2"
+      ],
+      "status": "Cataloged"
+    },
+    {
+      "author": "object-oriented-python-samsung-stories",
+      "stories": [
+        "story-3af5c8e035f66c59"
+      ],
+      "status": "Cataloged"
+    },
+    {
+      "author": "polymorphism-and-truthiness-dashavatara-and-mela",
+      "stories": [
+        "story-676a8d1f1dc92e24",
+        "story-680740e43fc4d219"
+      ],
+      "status": "Cataloged"
+    },
+    {
+      "author": "printing-royal-messengers",
+      "stories": [
+        "story-617c10ea8be694de"
+      ],
+      "status": "Cataloged"
+    },
+    {
+      "author": "python-fundamentals-arcade-and-case-study-engine",
+      "stories": [
+        "story-7a30209fcf39425b",
+        "story-a6599cda779ad306"
+      ],
+      "status": "Cataloged"
+    },
+    {
+      "author": "python-fundamentals-betaal-tales",
+      "stories": [
+        "story-1be2b5357531f575"
+      ],
+      "status": "Cataloged"
+    },
+    {
+      "author": "python-fundamentals-flight-218",
+      "stories": [
+        "story-c7c40793d26c5b2a"
+      ],
+      "status": "Cataloged"
+    },
+    {
+      "author": "python-fundamentals-story-traditions",
+      "stories": [
+        "story-545172f653234a84"
+      ],
+      "status": "Cataloged"
+    },
+    {
+      "author": "python-learning-path-platform",
       "stories": [],
       "status": "Platform / generator / no distinct lesson cataloged"
+    },
+    {
+      "author": "recursion-ant-colony-adventure",
+      "stories": [
+        "story-9ff9078eaeb976d4"
+      ],
+      "status": "Cataloged"
+    },
+    {
+      "author": "recursion-discovery-journey",
+      "stories": [
+        "story-dea913906bfd2b90"
+      ],
+      "status": "Cataloged"
+    },
+    {
+      "author": "references-and-memory-modules",
+      "stories": [
+        "story-9c94cab558e9f7a4"
+      ],
+      "status": "Cataloged"
+    },
+    {
+      "author": "scenario-authoring-and-review-platform",
+      "stories": [],
+      "status": "Platform / generator / no distinct lesson cataloged"
+    },
+    {
+      "author": "scope-campus-fest",
+      "stories": [
+        "story-5477e5af513e2cc7"
+      ],
+      "status": "Cataloged"
+    },
+    {
+      "author": "scope-palace-of-whispers",
+      "stories": [
+        "story-79891727e2a36617"
+      ],
+      "status": "Cataloged"
+    },
+    {
+      "author": "sets-and-dictionaries-doraemon",
+      "stories": [
+        "story-a76197f8448cddb6"
+      ],
+      "status": "Cataloged"
+    },
+    {
+      "author": "sets-case-study",
+      "stories": [
+        "story-6bab419ac15f13d3"
+      ],
+      "status": "Cataloged"
+    },
+    {
+      "author": "sorting-and-searching-basics",
+      "stories": [
+        "story-7617eda5b6c5d39c"
+      ],
+      "status": "Cataloged"
+    },
+    {
+      "author": "story-to-code-authoring-engine",
+      "stories": [],
+      "status": "Platform / generator / no distinct lesson cataloged"
+    },
+    {
+      "author": "string-processing-attendance-cleaner",
+      "stories": [
+        "story-1bb2d0ced20d2774"
+      ],
+      "status": "Cataloged"
+    },
+    {
+      "author": "strings-royal-scribes-secret",
+      "stories": [
+        "story-9a805a86ccec1a84"
+      ],
+      "status": "Cataloged"
+    },
+    {
+      "author": "text-processing-and-recursion-rosewood-manor",
+      "stories": [
+        "story-0532cd450cb25c86"
+      ],
+      "status": "Cataloged"
+    },
+    {
+      "author": "tuples-analogy-playground",
+      "stories": [
+        "story-f12f400b0845e259"
+      ],
+      "status": "Cataloged"
+    },
+    {
+      "author": "tuples-sealed-record",
+      "stories": [
+        "story-8167bf7ebbde1018"
+      ],
+      "status": "Cataloged"
+    },
+    {
+      "author": "variables-and-arithmetic-dabbos-orchard",
+      "stories": [
+        "story-d6ff7a5a81fd9717"
+      ],
+      "status": "Cataloged"
+    },
+    {
+      "author": "variables-and-conditionals-pyfarm",
+      "stories": [
+        "story-7cede33ab799b7e3"
+      ],
+      "status": "Cataloged"
+    },
+    {
+      "author": "variables-and-loops-poko-and-gurukul",
+      "stories": [
+        "story-2ad060f951f61c12",
+        "story-43d3d164c73db34c"
+      ],
+      "status": "Cataloged"
+    },
+    {
+      "author": "variables-and-loops-robo-and-doraemon",
+      "stories": [
+        "story-6dc52d0b1ddaecb9"
+      ],
+      "status": "Cataloged"
     }
   ],
   "backlogNote": "Proposed topics for dedicated case studies, not an approved syllabus. Some ideas may be mentioned within existing stories without having a dedicated case study."
