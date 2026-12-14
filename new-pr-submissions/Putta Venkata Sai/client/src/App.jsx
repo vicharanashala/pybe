@@ -1,7 +1,3 @@
-// App.jsx — The Lunchbox That Never Forgets
-// Author: Putta Venkata Sai
-// Concept: Python Mutable Default Arguments
-
 import { useState } from 'react';
 import StoryView from './components/StoryView.jsx';
 import ConceptView from './components/ConceptView.jsx';
@@ -12,12 +8,9 @@ const TABS = [
   { id: 'concept', label: '🧠 Concept', desc: 'Understand the rule' },
   { id: 'quiz',    label: '📝 Quiz',    desc: 'Test yourself' },
 ];
-
 export default function App() {
   const [tab, setTab] = useState('story');
-
   const progress = { story: 33, concept: 66, quiz: 100 };
-
   return (
     <div className="app">
       <header className="header">
@@ -39,14 +32,10 @@ export default function App() {
           ))}
         </nav>
       </header>
-
       <main className="main">
-        {/* Progress bar */}
         <div className="progress-bar">
           <div className="progress-fill" style={{ width: `${progress[tab]}%` }} />
         </div>
-
-        {/* Mobile tab pills */}
         <div className="step-nav">
           {TABS.map(t => (
             <button
@@ -58,12 +47,10 @@ export default function App() {
             </button>
           ))}
         </div>
-
         {tab === 'story'   && <StoryView onNavigateTab={setTab} />}
         {tab === 'concept' && <ConceptView />}
         {tab === 'quiz'    && <QuizView />}
       </main>
-
       <footer style={{
         textAlign: 'center',
         padding: '1.5rem',

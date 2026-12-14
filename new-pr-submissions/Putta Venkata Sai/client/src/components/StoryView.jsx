@@ -6,17 +6,9 @@ const TOTAL_SLIDES = 7;
 
 export default function StoryView({ onNavigateTab }) {
   const [slide, setSlide] = useState(1);
-
-  // Slide 2: Monday test state
   const [mondayTested, setMondayTested] = useState(false);
-
-  // Slide 4: Wednesday pack state
   const [wednesdayPacked, setWednesdayPacked] = useState(false);
-
-  // Slide 5: Memory Inspector state
   const [inspectedDay, setInspectedDay] = useState('wednesday');
-
-  // Slide 6: Try It Out state
   const [codeRun, setCodeRun] = useState(false);
 
   function nextSlide() {
@@ -33,9 +25,7 @@ export default function StoryView({ onNavigateTab }) {
 
   return (
     <div className="visual-story-wrapper">
-      {/* ── Slide Card Frame ── */}
       <div className="slide-card-container">
-          {/* ── SLIDE 1: The Morning Rush ── */}
           {slide === 1 && (
             <div className="story-slide slide-1 animate-fade">
               <div className="slide-header header-blue">
@@ -61,8 +51,6 @@ export default function StoryView({ onNavigateTab }) {
                   </div>
                 </div>
               </div>
-
-              {/* Artwork: Leo Rushing */}
               <div className="slide-scene-hero">
                 <img
                   src="/leo-rushing.jpg"
@@ -91,8 +79,6 @@ export default function StoryView({ onNavigateTab }) {
               </div>
             </div>
           )}
-
-          {/* ── SLIDE 2: Leo's Invention & Monday's Apple ── */}
           {slide === 2 && (
             <div className="story-slide slide-2 animate-fade">
               <div className="slide-header header-purple">
@@ -184,8 +170,6 @@ export default function StoryView({ onNavigateTab }) {
               </div>
             </div>
           )}
-
-          {/* ── SLIDE 3: Tuesday: Yesterday's Apple is Still There! ── */}
           {slide === 3 && (
             <div className="story-slide slide-3 animate-fade">
               <div className="slide-header header-blue">
@@ -211,8 +195,6 @@ export default function StoryView({ onNavigateTab }) {
                   </div>
                 </div>
               </div>
-
-              {/* Artwork: Leo looking in confusion */}
               <div className="slide-scene-hero">
                 <img
                   src="/leo-kitchen.jpg"
@@ -242,8 +224,6 @@ export default function StoryView({ onNavigateTab }) {
               </div>
             </div>
           )}
-
-          {/* ── SLIDE 4: Wednesday: The Pizza Slice Meltdown ── */}
           {slide === 4 && (
             <div className="story-slide slide-4 animate-fade">
               <div className="slide-header header-purple">
@@ -380,8 +360,6 @@ export default function StoryView({ onNavigateTab }) {
                   &quot;Leo, your kitchen isn&apos;t giving you a new lunchbox every morning. It&apos;s giving you the <em>same lunchbox every time</em>.&quot;
                 </p>
               </div>
-
-              {/* Memory Diagram */}
               <div className="memory-inspector-layout" style={{ paddingTop: '1rem' }}>
                 <div className="memory-calls-column">
                   <div
@@ -449,8 +427,6 @@ export default function StoryView({ onNavigateTab }) {
               </div>
             </div>
           )}
-
-          {/* ── SLIDE 6: Guido's Recipe Fix ── */}
           {slide === 6 && (
             <div className="story-slide slide-6 animate-fade">
               <div className="slide-header header-green">
@@ -540,8 +516,6 @@ export default function StoryView({ onNavigateTab }) {
               </div>
             </div>
           )}
-
-          {/* ── SLIDE 7: How This Relates to Python & Moral ── */}
           {slide === 7 && (
             <div className="story-slide slide-7 animate-fade">
               <div className="slide-header header-orange">
@@ -567,16 +541,12 @@ export default function StoryView({ onNavigateTab }) {
                   </div>
                 </div>
               </div>
-
-              {/* Moral Banner */}
               <div className="moral-banner-card">
                 <span className="moral-quote-icon">🍱</span>
                 <p className="moral-quote-text">
                   <strong>The Moral of the Story:</strong> A mutable default argument is like leaving one lunchbox permanently on the kitchen counter. Every time someone asks for a lunchbox without bringing their own, Python hands them the same one. And if that lunchbox is a list, whatever you put inside stays there for the next person.
                 </p>
               </div>
-
-              {/* Story Concept Table */}
               <div className="summary-table-container">
                 <table className="concept-table">
                   <thead>
@@ -617,8 +587,6 @@ export default function StoryView({ onNavigateTab }) {
                   </tbody>
                 </table>
               </div>
-
-              {/* Action Buttons */}
               <div className="slide-completion-actions">
                 <button
                   className="btn btn-secondary"
