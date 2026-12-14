@@ -1,4 +1,4 @@
-// QuizView.jsx — 5-question quiz with API-validated answers
+// QuizView.jsx — 5-question quiz
 import { useState } from 'react';
 
 const QUESTIONS = [
@@ -75,14 +75,14 @@ const QUESTIONS = [
 ];
 
 export default function QuizView() {
-  const [answers, setAnswers] = useState({}); // { qId: { selected, correct, correctAnswer } }
+  const [answers, setAnswers] = useState({}); 
   const [loading, setLoading] = useState({});
   const [finished, setFinished] = useState(false);
 
   const score = Object.values(answers).filter(a => a.correct).length;
 
   async function pickAnswer(qId, key) {
-    if (answers[qId]) return; // already answered
+    if (answers[qId]) return; 
     setLoading(l => ({ ...l, [qId]: true }));
     try {
       const res = await fetch('/api/quiz', {
@@ -93,7 +93,6 @@ export default function QuizView() {
       const data = await res.json();
       setAnswers(a => ({ ...a, [qId]: { selected: key, correct: data.correct, correctAnswer: data.correctAnswer } }));
     } catch {
-      // offline fallback — validate client-side using local map
       const localAnswers = { q1: 'b', q2: 'c', q3: 'b', q4: 'a', q5: 'c' };
       const correctAnswer = localAnswers[qId];
       setAnswers(a => ({ ...a, [qId]: { selected: key, correct: key === correctAnswer, correctAnswer } }));
