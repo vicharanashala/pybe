@@ -2287,3 +2287,141 @@ body {
   border-bottom: 1.5px solid #fef3c7;
   padding: 1rem 1.6rem;
 }
+
+/* ── Story-Only Cards & Code Reveal ── */
+
+.story-outcome-card {
+  background: #f0fdf4;
+  border: 1.5px solid #86efac;
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  animation: popIn 0.3s ease;
+}
+
+.story-outcome-card.story-outcome-alert {
+  background: #fef2f2;
+  border-color: #fca5a5;
+}
+
+.story-outcome-items {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.45rem;
+}
+
+.story-food-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: white;
+  border: 1px solid #86efac;
+  color: #166534;
+  padding: 0.25rem 0.7rem;
+  border-radius: 100px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.story-food-pill.danger {
+  border-color: #fca5a5;
+  color: #b91c1c;
+}
+
+.story-outcome-text {
+  font-size: 0.88rem;
+  color: #1e293b;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.story-timeline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.story-timeline-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: #fffbeb;
+  border: 1.5px solid #fde68a;
+  border-radius: 10px;
+  padding: 0.65rem 0.9rem;
+}
+
+.timeline-day {
+  background: #d97706;
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+  min-width: 88px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.timeline-desc {
+  font-size: 0.88rem;
+  color: #78350f;
+  font-weight: 600;
+}
+
+.code-reveal-intro {
+  background: #f5f3ff;
+  border-bottom: 1.5px solid #ddd6fe;
+  padding: 0.9rem 1.6rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+  color: #4c1d95;
+}
+
+.phase-badge-inline {
+  background: #7c3aed;
+  color: white;
+  padding: 0.2rem 0.65rem;
+  border-radius: 100px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.code-reveal-top-box {
+  padding: 1.25rem 2rem 0.25rem;
+}
+
+.memory-state-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #6d28d9;
+  margin-bottom: 0.4rem;
+}
+
+.memory-list-preview {
+  background: #0f172a;
+  color: #fde68a;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  font-family: 'Consolas', monospace;
+  font-size: 0.92rem;
+  font-weight: 700;
+  width: 100%;
+  text-align: center;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+.memory-state-note {
+  font-size: 0.82rem;
+  color: #4c1d95;
+  text-align: center;
+  margin: 0.6rem 0 0;
+  line-height: 1.45;
+}

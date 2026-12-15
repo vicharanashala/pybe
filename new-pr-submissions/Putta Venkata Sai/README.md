@@ -60,7 +60,7 @@ Then open [http://localhost:5741](http://localhost:5741).
 
 | Tab          | Description                                                        |
 |--------------|--------------------------------------------------------------------|
-| 📖 Story     | 7-slide visual interactive module matching Pixar-style 3D artwork (with Leo's rush, Monday trial, Tuesday mystery, Wednesday meltdown, memory inspector, Guido dialogue, and fix runner) |
+| 📖 Story     | 8-slide two-phase interactive story: Phase 1 tells Leo's lunchbox mystery without any code (Slides 1–5), and Phase 2 reveals the Python code, memory inspector, and `lunchbox=None` fix (Slides 6–8) |
 | 🧠 Concept   | Story → Python concept mapping table, code deep-dive, golden rule |
 | 📝 Quiz      | 5-question quiz with server-validated answers and score           |
 
