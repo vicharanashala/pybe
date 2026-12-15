@@ -1,7 +1,6 @@
 # Santa's Christmas Mailroom
 
-**Concept:** Regular Expressions in Python  
-**Author:** Rithika R.
+**Concept:** Regular Expressions in Python 
 
 ## Overview
 
