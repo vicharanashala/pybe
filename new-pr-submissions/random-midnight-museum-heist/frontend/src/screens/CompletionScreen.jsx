@@ -9,22 +9,12 @@ import { sound } from '../utils/sound';
 export function CompletionScreen({
   completedLevels,
   completedExercises,
-  introQuizScore,
-  introQuizTotal,
-  levelQuizCorrectCount,
   onReplay,
   onOpenReview,
 }) {
   const levelsCount = completedLevels.length;
   const exercisesCount = completedExercises.length;
   const overallPercent = Math.round(((levelsCount + exercisesCount) / 10) * 100);
-
-  let achievement = 'Shadow Operative';
-  if (levelsCount === 5 && exercisesCount === 5 && (introQuizScore ?? 0) >= 4) {
-    achievement = 'Grandmaster Python Phantom-Breaker';
-  } else if (levelsCount === 5 && exercisesCount >= 3) {
-    achievement = 'Elite Midnight Agent';
-  }
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-10 space-y-8 animate-fade-up relative z-10">
@@ -114,15 +104,8 @@ export function CompletionScreen({
         </div>
 
         <div className="rounded-xl bg-black/55 border border-[#c89d54]/35 p-4 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <div className="text-xs uppercase tracking-wider text-[#c89d54] font-semibold">
-              Final Agent Rank
-            </div>
-            <div className="text-lg font-museum font-bold text-white">{achievement}</div>
-          </div>
-          <div className="text-xs text-neutral-300">
-            Intro Quiz: <strong className="text-white">{introQuizScore !== null ? `${introQuizScore}/${introQuizTotal}` : `0/${introQuizTotal}`}</strong>
-            {' • '}Debrief quiz correct: <strong className="text-white">{levelQuizCorrectCount}</strong>
+          <div className="text-xs sm:text-sm text-emerald-200">
+            Operation Zero &amp; all five museum wings completed. Use the options below to review concepts or replay.
           </div>
         </div>
       </section>

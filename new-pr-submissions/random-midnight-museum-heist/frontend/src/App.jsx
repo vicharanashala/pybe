@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { createStoryProgressHook } from '../../../../shared/story-progress.mjs';
 import { ProgressHUD } from './components/ProgressHUD';
 import { ConceptReviewModal } from './components/ConceptReviewModal';
 import { SceneBackdrop } from './components/SceneBackdrop';
@@ -12,21 +13,10 @@ import { Level4LaserMaze } from './screens/Level4LaserMaze';
 import { Level5MemoryTrap } from './screens/Level5MemoryTrap';
 import { LevelTeachingScreen } from './screens/LevelTeachingScreen';
 import { CompletionScreen } from './screens/CompletionScreen';
-import { INTRO_QUIZ } from './data/lessons';
 import { api } from './utils/api';
 import { sound } from './utils/sound';
 
-const PROGRESS_STORAGE_KEY = 'tmmh_game_progress';
-
-function loadSavedProgress() {
-  try {
-    const raw = sessionStorage.getItem(PROGRESS_STORAGE_KEY);
-    if (!raw) return null;
-    return JSON.parse(raw);
-  } catch {
-    return null;
-  }
-}
+const useStoryProgress = createStoryProgressHook(React);
 
 const WING_TRANSITIONS = {
   'level-1': { wing: 'Wing I', name: 'Main Security Entrance' },
@@ -36,54 +26,42 @@ const WING_TRANSITIONS = {
   'level-5': { wing: 'Wing V', name: 'Secret Exit Chamber' },
 };
 
-export default function App() {
-  const saved = loadSavedProgress();
+export default function App({ onComplete, assetBase = '' }) {
+  const [sharedCompleted, markSharedDone] = useStoryProgress('random-midnight-museum-heist');
 
-  const [screen, setScreen] = useState(saved?.screen || 'home');
-  const [completedLevels, setCompletedLevels] = useState(saved?.completedLevels || []);
-  const [completedExercises, setCompletedExercises] = useState(saved?.completedExercises || []);
-  const [introQuizScore, setIntroQuizScore] = useState(saved?.introQuizScore ?? null);
-  const [levelQuizCorrect, setLevelQuizCorrect] = useState(saved?.levelQuizCorrect || {});
+  const [screen, setScreen] = useState('home');
+  const [completedLevels, setCompletedLevels] = useState(() =>
+    [1, 2, 3, 4, 5].filter((n) => sharedCompleted.has(`level-${n}`))
+  );
+  const [completedExercises, setCompletedExercises] = useState(() =>
+    [1, 2, 3, 4, 5].filter((n) => sharedCompleted.has(`exercise-${n}`))
+  );
   const [muted, setMuted] = useState(false);
   const [ambienceOn, setAmbienceOn] = useState(false);
   const [reviewOpen, setReviewOpen] = useState(false);
   const [roomBanner, setRoomBanner] = useState(null);
 
   useEffect(() => {
-    try {
-      sessionStorage.setItem(
-        PROGRESS_STORAGE_KEY,
-        JSON.stringify({
-          screen,
-          completedLevels,
-          completedExercises,
-          introQuizScore,
-          levelQuizCorrect,
-        })
-      );
-    } catch {
-      // ignore storage quota errors
+    if (screen === 'complete') {
+      markSharedDone('mission-complete');
+      onComplete?.();
     }
-  }, [screen, completedLevels, completedExercises, introQuizScore, levelQuizCorrect]);
+  }, [screen, markSharedDone, onComplete]);
 
   const markLevelDone = (lvl) => {
+    markSharedDone(`level-${lvl}`);
     setCompletedLevels((prev) => (prev.includes(lvl) ? prev : [...prev, lvl]));
   };
 
   const markExerciseDone = (lvl) => {
+    markSharedDone(`exercise-${lvl}`);
     setCompletedExercises((prev) => (prev.includes(lvl) ? prev : [...prev, lvl]));
-  };
-
-  const handleQuizAnswered = (lvl, qId, isCorrect) => {
-    setLevelQuizCorrect((prev) => ({ ...prev, [`${lvl}_${qId}`]: isCorrect }));
   };
 
   const handleReplay = async () => {
     await api.resetSession().catch(() => {});
     setCompletedLevels([]);
     setCompletedExercises([]);
-    setIntroQuizScore(null);
-    setLevelQuizCorrect({});
     setScreen('intro');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -122,8 +100,7 @@ export default function App() {
     return 'Museum Terminal';
   };
 
-  const levelQuizCorrectCount = Object.values(levelQuizCorrect).filter(Boolean).length;
-  const hasSavedProgress = screen !== 'home' || completedLevels.length > 0 || introQuizScore !== null;
+  const hasSavedProgress = completedLevels.length > 0 || sharedCompleted.has('intro');
 
   const goScreen = (next) => {
     setScreen(next);
@@ -136,7 +113,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#080809] text-[#ece7df] flex flex-col relative">
-      <SceneBackdrop screen={screen} />
+      <SceneBackdrop screen={screen} assetBase={assetBase} />
 
       {roomBanner && (
         <div className="pointer-events-none fixed top-20 left-1/2 -translate-x-1/2 z-50 animate-fade-up">
@@ -150,13 +127,12 @@ export default function App() {
           </div>
         </div>
       )}
+
       <ProgressHUD
         stageLabel={getStageLabel()}
         currentLevel={getCurrentLevel()}
         completedLevels={completedLevels}
         completedExercises={completedExercises}
-        introQuizScore={introQuizScore}
-        introQuizTotal={INTRO_QUIZ.length}
         muted={muted}
         ambienceOn={ambienceOn}
         onToggleMute={handleToggleMute}
@@ -179,9 +155,9 @@ export default function App() {
 
         {screen === 'intro' && (
           <IntroModuleScreen
-            savedScore={introQuizScore}
-            onCompleteIntro={(score) => {
-              setIntroQuizScore(score);
+            assetBase={assetBase}
+            onCompleteIntro={() => {
+              markSharedDone('intro');
               goScreen('level-1');
             }}
           />
@@ -241,7 +217,7 @@ export default function App() {
             level={getCurrentLevel()}
             exerciseCompleted={completedExercises.includes(getCurrentLevel())}
             onExerciseComplete={markExerciseDone}
-            onQuizAnswered={handleQuizAnswered}
+            onQuizAnswered={() => {}}
             onContinue={() => {
               const lvl = getCurrentLevel();
               if (lvl < 5) {
@@ -258,9 +234,6 @@ export default function App() {
           <CompletionScreen
             completedLevels={completedLevels}
             completedExercises={completedExercises}
-            introQuizScore={introQuizScore}
-            introQuizTotal={INTRO_QUIZ.length}
-            levelQuizCorrectCount={levelQuizCorrectCount}
             onReplay={handleReplay}
             onOpenReview={() => setReviewOpen(true)}
           />

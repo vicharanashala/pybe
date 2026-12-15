@@ -12,90 +12,77 @@ Rather than teaching syntax upfront, each level follows a discovery-first flow:
 1. Experience a security challenge driven by Python's `random` module.
 2. Solve the interactive mission puzzle.
 3. Inspect the exact Python code behind the level line by line.
-4. Practice writing real Python in the sandboxed coding terminal and verify understanding with concept checks.
+4. Practice writing real Python in the coding terminal and verify understanding with concept checks.
 
 ## Concepts Covered
 
-- **Operation Zero (Introductory Training):** Why programs use randomness (`import random`), live Museum Security Simulation, interactive `random.choice()` Python Lab, and readiness check.
+- **Operation Zero (Introductory Training):** Why programs use randomness (`import random`), live Museum Security Simulation powered by `random.choice()`, interactive Python Lab, and readiness decision.
 - **Level 1 — Security Gate:** `random.randint(0, 50)`, variables, loops, `if`/`elif`/`else`, comparisons, `break` (6 attempts with High/Low hints).
 - **Level 2 — Guard Patrol:** `random.choice(sequence)` and Python lists across four museum locations.
 - **Level 3 — Hidden Clues:** `random.shuffle(list)` and in-place list mutation via drag-and-drop clue reconstruction.
 - **Level 4 — Laser Maze:** `random.sample(population, k)` (unique selections without replacement) to disarm vault traps and recover *The Heart of Time*.
 - **Level 5 — The Phantom's Memory Trap:** `random.randrange(start, stop)`, half-open ranges, and two interactive memory rounds (Easy: 3 symbols, Medium: 5 symbols) before unlocking the final museum escape.
 
+## PyBe Infrastructure Integration
+
+- **Shared Python Runtime (`library/learning/python-client.mjs`):** All level `random` generation, Operation Zero simulations, and Level 1–5 coding exercise execution + `ast` verification run in PyBe's shared browser Pyodide Web Worker (`runPython()`).
+- **Shared Progress Tracking (`shared/story-progress.mjs`):** Level and coding exercise completions persist via `createStoryProgressHook(React)` without local learner scores or agent ranks.
+- **Shared Native UI Portal (`client/src/learning/AuthoredStory.jsx`):** Mounted through `<AuthoredStory>` in `frontend/src/main.jsx` with `completionHeading="MISSION ACCOMPLISHED!"` and scoped shadow-DOM styling.
+
 ## Entry Points
 
-- **Backend Entry Point (API + Built App Server):** `backend/app.py`
-- **Frontend Entry Point (Vite / React):** `frontend/index.html` -> `frontend/src/main.jsx`
+- **HTML Entry Point:** `frontend/index.html`
+- **React / `AuthoredStory` Entry Point:** `frontend/src/main.jsx` -> `frontend/src/App.jsx`
 
 ## Project Structure
 
 ```text
 random-midnight-museum-heist/
 ├── README.md
-├── backend/
-│   ├── app.py              # Flask API + static production server
-│   ├── game_engine.py      # Level 1-5 mechanics using Python's random module
-│   ├── python_sandbox.py   # AST-validated isolated Python 3 runner & exercise grader
-│   ├── requirements.txt    # flask, flask-cors, pytest
-│   └── test_app.py         # Automated backend & sandbox tests
 └── frontend/
     ├── index.html
     ├── package.json
     ├── package-lock.json
-    ├── vite.config.js
-    ├── public/assets/      # Local museum scene artwork
-    └── src/                # React UI, Operation Zero intro, Levels 1-5, and debriefs
+    ├── vite.config.js          # Resolves PyBe shared runtime & story-elements.css cleanly
+    ├── public/assets/          # Local museum scene artwork
+    └── src/
+        ├── App.jsx             # Integrated with shared/story-progress.mjs
+        ├── main.jsx            # Integrated with client/src/learning/AuthoredStory.jsx
+        ├── components/         # UI components & CodeExercise terminal
+        ├── data/lessons.js     # Curriculum, code walkthroughs, exercises, quizzes
+        ├── screens/            # Operation Zero intro, Levels 1-5, debriefs, completion
+        ├── styles/theme.css
+        └── utils/
+            ├── pybeRunner.js   # PyBe shared runPython() + in-Python AST exercise verifier
+            ├── gameEngine.js   # Browser Level 1-5 state powered by Python random via runPython()
+            ├── api.js
+            └── sound.js        # Web Audio API sound effects
 ```
 
 ## Dependencies
 
-- **Python 3.10+** with packages in `backend/requirements.txt`:
-  - `flask`
-  - `flask-cors`
-  - `pytest` (for running automated tests)
-- **Node.js 20+** and **npm** (packages listed in `frontend/package.json`):
-  - `react`, `react-dom`, `lucide-react`, `tailwindcss`, `@tailwindcss/vite`, `@vitejs/plugin-react`, `vite`
+- **Node.js 20+** and **npm**
+- Frontend packages listed in `frontend/package.json`: `react`, `react-dom`, `lucide-react`, `tailwindcss`, `@tailwindcss/vite`, `@vitejs/plugin-react`, `vite`
+- PyBe shared runtime packages at repository root: `library/learning/python-client.mjs`, `shared/story-progress.mjs`, `client/src/learning/AuthoredStory.jsx`
 
 ## Local-Only Compliance
 
-This submission operates completely locally with no external LLM APIs, cloud AI SDKs, or remote AI image generation calls. All scene illustrations are stored locally in `frontend/public/assets/`, audio uses the browser Web Audio API, and student Python exercises run in an isolated local Python subprocess sandbox (`backend/python_sandbox.py`).
+This submission operates completely locally with no external LLM APIs, cloud AI SDKs, or remote AI image generation calls. All scene illustrations are stored locally in `frontend/public/assets/`, audio uses the browser Web Audio API, and Python executes in PyBe's isolated browser Pyodide worker.
 
 ## How to Run Locally
 
-### 1. Install Backend Dependencies
-```bash
-cd backend
-pip install -r requirements.txt
-```
-
-### 2. Build Frontend & Run Combined App (Recommended)
-```bash
-cd frontend
-npm install
-npm run build
-cd ../backend
-python app.py
-```
-Then open `http://127.0.0.1:5000` in your browser.
-
-### 3. Development Mode (Separate Frontend + Backend)
-Terminal 1 (Backend on port `5000`):
-```bash
-cd backend
-python app.py
-```
-Terminal 2 (Frontend Vite dev server on port `5173`, proxying `/api` to `5000`):
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
 
-### 4. Run Automated Tests
+Then open `http://localhost:5173` in your browser (note: first Python execution downloads Pyodide once via PyBe's shared worker).
+
+### Production Build Check
 ```bash
-cd backend
-pytest -v test_app.py
+cd frontend
+npm run build
 ```
 
 ## Author Credits

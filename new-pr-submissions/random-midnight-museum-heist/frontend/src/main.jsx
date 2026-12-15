@@ -1,10 +1,27 @@
 import React from 'react';
-import ReactDOM from 'react-dom/client';
-import App from './App';
+import { createRoot } from 'react-dom/client';
+import AuthoredStory from '../../../../client/src/learning/AuthoredStory.jsx';
+import App from './App.jsx';
 import './styles/theme.css';
+import themeCss from './styles/theme.css?inline';
 
-ReactDOM.createRoot(document.getElementById('root')).render(
+const museumShadowTheme = `
+:host {
+  display: block;
+  color: #ece7df;
+  background: #080809;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+`;
+
+createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    <App />
+    <AuthoredStory
+      styles={[themeCss]}
+      theme={museumShadowTheme}
+      completionHeading="MISSION ACCOMPLISHED!"
+    >
+      <App />
+    </AuthoredStory>
   </React.StrictMode>
 );

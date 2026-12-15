@@ -15,8 +15,6 @@ export function ProgressHUD({
   currentLevel,
   completedLevels,
   completedExercises,
-  introQuizScore,
-  introQuizTotal,
   muted,
   ambienceOn,
   onToggleMute,
@@ -92,12 +90,6 @@ export function ProgressHUD({
             <span>{progressCount}/5 Rooms</span>
             <span className="text-neutral-600">•</span>
             <span>{completedExercises.length}/5 Code</span>
-            {introQuizScore !== null && (
-              <>
-                <span className="text-neutral-600">•</span>
-                <span>Quiz {introQuizScore}/{introQuizTotal}</span>
-              </>
-            )}
           </div>
 
           <button

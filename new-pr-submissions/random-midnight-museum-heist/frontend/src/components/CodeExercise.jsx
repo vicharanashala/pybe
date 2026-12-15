@@ -90,7 +90,7 @@ export function CodeExercise({ level, exercise, completed, onComplete }) {
             </h4>
             <p className="text-xs text-neutral-400 flex items-center gap-1.5 m-0 mt-0.5">
               <Cpu className="w-3.5 h-3.5 text-cyan-400" />
-              Executes in an isolated Python 3 sandbox on the backend
+              Executes in PyBe’s shared Python 3 browser worker (Pyodide)
             </p>
           </div>
         </div>

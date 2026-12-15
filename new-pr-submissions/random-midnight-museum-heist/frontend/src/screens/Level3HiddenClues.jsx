@@ -21,15 +21,19 @@ export function Level3HiddenClues({ onLevelCleared }) {
   const [feedback, setFeedback] = useState('');
   const [won, setWon] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [initError, setInitError] = useState('');
   const [checking, setChecking] = useState(false);
 
   const loadClues = async () => {
     setLoading(true);
+    setInitError('');
     setFeedback('');
     setWon(false);
     try {
       const data = await api.level3Start();
       setClues(data.clues || []);
+    } catch (err) {
+      setInitError(err.message || 'Could not initialize clue shuffle in Python runtime.');
     } finally {
       setLoading(false);
     }
@@ -113,7 +117,19 @@ export function Level3HiddenClues({ onLevelCleared }) {
           </div>
 
           {loading ? (
-            <div className="py-12 text-center text-neutral-400 text-sm">Inspecting gallery evidence...</div>
+            <div className="py-12 text-center text-neutral-400 text-sm">Shuffling gallery evidence via Python runtime...</div>
+          ) : initError ? (
+            <div className="rounded-xl bg-red-950/60 border border-red-500/60 p-5 text-center space-y-3">
+              <p className="text-sm text-red-100 m-0">{initError}</p>
+              <button
+                type="button"
+                onClick={loadClues}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-red-700 hover:bg-red-600 text-white font-museum font-bold text-xs tracking-wider cursor-pointer"
+              >
+                <RotateCcw className="w-4 h-4" />
+                RETRY PYTHON RUNTIME
+              </button>
+            </div>
           ) : (
             <div className="space-y-3">
               {clues.map((clue, idx) => (

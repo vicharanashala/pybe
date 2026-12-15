@@ -44,14 +44,18 @@ export function Level2GuardPatrol({ onLevelCleared }) {
   const [locations, setLocations] = useState(Object.keys(ROOM_META));
   const [outcome, setOutcome] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [initError, setInitError] = useState('');
   const [checking, setChecking] = useState(false);
 
   const startPatrol = async () => {
     setLoading(true);
+    setInitError('');
     setOutcome(null);
     try {
       const data = await api.level2Start();
       setLocations(data.locations || Object.keys(ROOM_META));
+    } catch (err) {
+      setInitError(err.message || 'Could not initialize guard patrol in Python runtime.');
     } finally {
       setLoading(false);
     }
@@ -112,6 +116,19 @@ export function Level2GuardPatrol({ onLevelCleared }) {
           </div>
         </div>
 
+        {initError ? (
+          <div className="rounded-xl bg-red-950/60 border border-red-500/60 p-5 text-center space-y-3">
+            <p className="text-sm text-red-100 m-0">{initError}</p>
+            <button
+              type="button"
+              onClick={startPatrol}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-red-700 hover:bg-red-600 text-white font-museum font-bold text-xs tracking-wider cursor-pointer"
+            >
+              <RotateCcw className="w-4 h-4" />
+              RETRY PYTHON RUNTIME
+            </button>
+          </div>
+        ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {locations.map((room) => {
             const meta = ROOM_META[room] || { icon: Compass, sector: 'Wing', desc: '' };
@@ -179,6 +196,7 @@ export function Level2GuardPatrol({ onLevelCleared }) {
             );
           })}
         </div>
+        )}
 
         {outcome && (
           <div className="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-4 animate-fade-up">

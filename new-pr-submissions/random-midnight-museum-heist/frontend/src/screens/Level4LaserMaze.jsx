@@ -55,9 +55,11 @@ export function Level4LaserMaze({ onLevelCleared }) {
   const [failed, setFailed] = useState(false);
   const [diamondClaimed, setDiamondClaimed] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [initError, setInitError] = useState('');
 
   const initMaze = async () => {
     setLoading(true);
+    setInitError('');
     setStepIdx(0);
     setClearedNodes([]);
     setFailed(false);
@@ -66,9 +68,10 @@ export function Level4LaserMaze({ onLevelCleared }) {
     try {
       const data = await api.level4Start();
       setSelectedObstacles(data.selectedObstacles || []);
-      setSafeTile(Math.floor(Math.random() * 3) + 1);
-      const wires = ['Cyan', 'Purple', 'Amber'];
-      setTargetWire(wires[Math.floor(Math.random() * wires.length)]);
+      setSafeTile(data.safeTile ?? 2);
+      setTargetWire(data.targetWire || 'Cyan');
+    } catch (err) {
+      setInitError(err.message || 'Could not initialize Python security vault.');
     } finally {
       setLoading(false);
     }
@@ -374,7 +377,19 @@ export function Level4LaserMaze({ onLevelCleared }) {
         </div>
 
         {loading ? (
-          <div className="py-10 text-center text-neutral-400 text-sm">Scanning active vault defenses...</div>
+          <div className="py-10 text-center text-neutral-400 text-sm">Scanning active vault defenses via Python runtime...</div>
+        ) : initError ? (
+          <div className="rounded-2xl bg-red-950/60 border border-red-500/60 p-6 text-center space-y-4">
+            <p className="text-sm text-red-100 m-0">{initError}</p>
+            <button
+              type="button"
+              onClick={initMaze}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-red-700 hover:bg-red-600 text-white font-museum font-bold text-xs tracking-wider cursor-pointer"
+            >
+              <RotateCcw className="w-4 h-4" />
+              RETRY PYTHON RUNTIME
+            </button>
+          </div>
         ) : diamondClaimed ? (
           <div className="rounded-2xl bg-emerald-950/35 border border-emerald-500/55 p-7 text-center space-y-5 animate-fade-up">
             <HeartOfTimeDiamond size="md" inCase label="Recovered Asset" />

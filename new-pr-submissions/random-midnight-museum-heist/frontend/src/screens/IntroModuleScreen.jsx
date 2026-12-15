@@ -80,7 +80,8 @@ function GuardSilhouetteIcon() {
   );
 }
 
-export function IntroModuleScreen({ onCompleteIntro }) {
+export function IntroModuleScreen({ onCompleteIntro, assetBase = '' }) {
+  const resolveAsset = (p) => (assetBase ? `${assetBase}${p}` : p);
   const [stepIndex, setStepIndex] = useState(0);
   const [highestStep, setHighestStep] = useState(0);
 
@@ -89,11 +90,13 @@ export function IntroModuleScreen({ onCompleteIntro }) {
   const [scanIndex, setScanIndex] = useState(null);
   const [guardRoom, setGuardRoom] = useState(null);
   const [simCount, setSimCount] = useState(0);
+  const [simError, setSimError] = useState('');
   const scanTimerRef = useRef(null);
 
   // Scene 4: Python Lab state
   const [labRunning, setLabRunning] = useState(false);
   const [labOutput, setLabOutput] = useState('');
+  const [labError, setLabError] = useState('');
   const [labMode, setLabMode] = useState(null);
   const [labRunCount, setLabRunCount] = useState(0);
 
@@ -132,53 +135,82 @@ export function IntroModuleScreen({ onCompleteIntro }) {
     }
   }, [currentStep]);
 
-  const handleRunSimulation = () => {
+  const handleRunSimulation = async () => {
     if (simulating) return;
     if (scanTimerRef.current) clearInterval(scanTimerRef.current);
 
     sound.playClick();
     setSimulating(true);
-    const chosenIdx = Math.floor(Math.random() * PATROL_ROOMS.length);
-    let tick = 0;
+    setSimError('');
 
+    let tick = 0;
     scanTimerRef.current = setInterval(() => {
       setScanIndex(tick % PATROL_ROOMS.length);
       tick += 1;
-      if (tick >= 7) {
+    }, 95);
+
+    try {
+      const pyRooms = PATROL_ROOMS.map((r) => r.name);
+      const res = await api.executePython(
+        `import random\nrooms = ${JSON.stringify(pyRooms)}\nprint(random.choice(rooms))`,
+        null,
+        false
+      );
+      clearInterval(scanTimerRef.current);
+      scanTimerRef.current = null;
+      setScanIndex(null);
+
+      const chosen = (res?.stdout || '').trim();
+      if (!res?.executed || res?.stderr || !pyRooms.includes(chosen)) {
+        sound.playError();
+        setSimError(
+          res?.stderr ||
+            'PyBe shared Python runtime (Pyodide) is unavailable. Check your connection and try again.'
+        );
+        return;
+      }
+
+      setGuardRoom(chosen);
+      setSimCount((c) => c + 1);
+      sound.playSuccess();
+    } catch (err) {
+      if (scanTimerRef.current) {
         clearInterval(scanTimerRef.current);
         scanTimerRef.current = null;
-        setScanIndex(null);
-        setGuardRoom(PATROL_ROOMS[chosenIdx].name);
-        setSimCount((c) => c + 1);
-        setSimulating(false);
-        sound.playSuccess();
       }
-    }, 85);
+      setScanIndex(null);
+      sound.playError();
+      setSimError(err.message || 'Could not reach PyBe shared Python runtime.');
+    } finally {
+      setSimulating(false);
+    }
   };
 
   const handleRunPythonLab = async () => {
     if (labRunning) return;
     sound.playClick();
     setLabRunning(true);
+    setLabError('');
 
     try {
       const res = await api.executePython(PYTHON_LAB_CODE, null, false);
-      if (res && res.executed && res.stdout) {
+      if (res && res.executed && res.stdout && !res.stderr) {
         setLabOutput(res.stdout.trim());
         setLabMode('python');
+        setLabRunCount((c) => c + 1);
+        sound.playSuccess();
       } else {
-        const picked = PATROL_ROOMS[Math.floor(Math.random() * PATROL_ROOMS.length)].name;
-        setLabOutput(`Guard is in: ${picked}`);
-        setLabMode('simulated');
+        sound.playError();
+        setLabError(
+          res?.stderr ||
+            'PyBe shared Python runtime (Pyodide) is unavailable. Check your connection and try again.'
+        );
       }
-    } catch {
-      const picked = PATROL_ROOMS[Math.floor(Math.random() * PATROL_ROOMS.length)].name;
-      setLabOutput(`Guard is in: ${picked}`);
-      setLabMode('simulated');
+    } catch (err) {
+      sound.playError();
+      setLabError(err.message || 'Could not run Python example in PyBe runtime.');
     } finally {
-      setLabRunCount((c) => c + 1);
       setLabRunning(false);
-      sound.playSuccess();
     }
   };
 
@@ -231,7 +263,7 @@ export function IntroModuleScreen({ onCompleteIntro }) {
         <section className="relative rounded-3xl overflow-hidden border border-[#c89d54]/35 shadow-[0_24px_70px_rgba(0,0,0,0.85)] min-h-[72vh] flex items-center animate-fade-up">
           <div
             className="absolute inset-0 bg-cover bg-center opacity-55 animate-kenburns"
-            style={{ backgroundImage: "url('/assets/museum-exterior.jpg')" }}
+            style={{ backgroundImage: `url('${resolveAsset('/assets/museum-exterior.jpg')}')` }}
             aria-hidden="true"
           />
           <div
@@ -298,7 +330,7 @@ export function IntroModuleScreen({ onCompleteIntro }) {
           <div className="relative rounded-3xl overflow-hidden border border-[#c89d54]/30 shadow-2xl">
             <div
               className="absolute inset-0 bg-cover bg-center opacity-35"
-              style={{ backgroundImage: "url('/assets/museum-training-room.jpg')" }}
+              style={{ backgroundImage: `url('${resolveAsset('/assets/museum-training-room.jpg')}')` }}
               aria-hidden="true"
             />
             <div
@@ -417,7 +449,7 @@ export function IntroModuleScreen({ onCompleteIntro }) {
                   }`}
                 >
                   <img
-                    src={room.image}
+                    src={resolveAsset(room.image)}
                     alt={room.name}
                     className={`absolute inset-0 w-full h-full object-cover transition duration-300 ${
                       isGuardHere ? 'opacity-75 scale-105' : 'opacity-50'
@@ -471,7 +503,11 @@ export function IntroModuleScreen({ onCompleteIntro }) {
           </div>
 
           {/* Dynamic Simulation Feedback */}
-          {guardRoom && !simulating ? (
+          {simError ? (
+            <div className="rounded-xl bg-red-950/60 border border-red-500/70 px-4 py-3 text-xs sm:text-sm text-red-100 animate-fade-up">
+              {simError}
+            </div>
+          ) : guardRoom && !simulating ? (
             <div className="rounded-xl bg-[#211a10]/85 border border-[#e5b869]/55 px-4 py-3.5 flex flex-wrap items-center justify-between gap-3 animate-fade-up">
               <div className="text-sm sm:text-base font-semibold text-[#fff5dc]">
                 The guard is currently patrolling the <strong className="text-[#e5b869]">{guardRoom}</strong>!
@@ -483,7 +519,7 @@ export function IntroModuleScreen({ onCompleteIntro }) {
           ) : (
             <div className="rounded-xl bg-black/55 border border-white/10 px-4 py-3 text-xs sm:text-sm text-neutral-400">
               {simulating
-                ? 'Scanning all four museum security feeds...'
+                ? 'Running Python random.choice() via PyBe shared worker...'
                 : 'Click "RUN SECURITY SIMULATION" above to randomly locate the patrolling guard.'}
             </div>
           )}
@@ -561,14 +597,16 @@ export function IntroModuleScreen({ onCompleteIntro }) {
                   </span>
                   {labMode && (
                     <span className="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-[10px] text-neutral-300">
-                      {labMode === 'python'
-                        ? 'Executed via Python 3 backend'
-                        : 'Interactive frontend simulation of Python output'}
+                      Executed via PyBe shared Python 3 runtime (Pyodide)
                     </span>
                   )}
                 </div>
 
-                {labOutput ? (
+                {labError ? (
+                  <pre className="font-mono-code text-xs sm:text-sm text-red-300 m-0 whitespace-pre-wrap animate-fade-up">
+                    {labError}
+                  </pre>
+                ) : labOutput ? (
                   <pre className="font-mono-code text-sm sm:text-base text-emerald-300 m-0 animate-fade-up">
                     {labOutput}
                   </pre>
@@ -739,7 +777,7 @@ export function IntroModuleScreen({ onCompleteIntro }) {
         <section className="relative rounded-3xl overflow-hidden border border-[#e5b869]/50 shadow-[0_24px_75px_rgba(0,0,0,0.9)] animate-fade-up">
           <div
             className="absolute inset-0 bg-cover bg-center opacity-55 animate-kenburns"
-            style={{ backgroundImage: "url('/assets/level1-entrance-gate.jpg')" }}
+            style={{ backgroundImage: `url('${resolveAsset('/assets/level1-entrance-gate.jpg')}')` }}
             aria-hidden="true"
           />
           <div
@@ -818,7 +856,7 @@ export function IntroModuleScreen({ onCompleteIntro }) {
                 type="button"
                 onClick={() => {
                   sound.playUnlock();
-                  onCompleteIntro(1);
+                  onCompleteIntro(true);
                 }}
                 className="inline-flex items-center gap-3 px-10 py-4 rounded-xl bg-gradient-to-r from-[#c89d54] via-[#e5b869] to-[#b5873d] hover:brightness-110 text-[#0b0a09] font-museum font-extrabold text-sm sm:text-base tracking-[0.14em] shadow-[0_12px_36px_rgba(0,0,0,0.8)] transition transform hover:scale-[1.03] cursor-pointer"
               >

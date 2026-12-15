@@ -18,9 +18,10 @@ const SCENE_BACKGROUNDS = {
   complete: '/assets/museum-exterior.jpg',
 };
 
-export function SceneBackdrop({ screen }) {
+export function SceneBackdrop({ screen, assetBase = '' }) {
   const [failedSrc, setFailedSrc] = useState(null);
-  const src = SCENE_BACKGROUNDS[screen] || SCENE_BACKGROUNDS.home;
+  const rawSrc = SCENE_BACKGROUNDS[screen] || SCENE_BACKGROUNDS.home;
+  const src = assetBase ? `${assetBase}${rawSrc}` : rawSrc;
   const isHome = screen === 'home' || screen === 'complete';
 
   return (
