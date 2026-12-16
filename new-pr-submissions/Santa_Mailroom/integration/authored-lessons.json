@@ -1,0 +1,723 @@
+{
+  "schema": "mailroom-authored-v1",
+  "studyId": "regex-santas-christmas-mailroom",
+  "concept": "Regular expressions",
+  "stages": [
+    "Story",
+    "Play",
+    "Discover",
+    "Learn",
+    "Code"
+  ],
+  "chapters": [
+    {
+      "id": "chapter-1",
+      "title": "The Christmas Mail Journey",
+      "concept": "Pattern recognition",
+      "sub": "Every letter is different. What do they have in common?",
+      "scene": "North Pole · international mail terminal",
+      "story": "Good morning, helper! Overseas postal services delivered sealed mailbags to our North Pole depot. I will drive our local van to collect them. Open the regional bags and compare the letters inside.",
+      "activity": "Open the international mailbags",
+      "instruction": "These bags arrived separately from India, Japan, Canada and the USA. Click each bag to inspect one fictional letter.",
+      "text": "",
+      "pattern": "",
+      "op": "find",
+      "presets": [],
+      "learn": "A regular expression describes a text pattern. Python’s re module searches text. A match object indicates a match; None means no match.",
+      "example": "import re\nletter = \"Dear Santa, I want a guitar.\"\nprint(bool(re.search(\"guitar\", letter)))\n# True",
+      "general": "import re\ntext = input(\"Enter text: \")\npattern = input(\"Enter pattern: \")\nprint(bool(re.search(pattern, text)))",
+      "challenge": "Find the word telescope.",
+      "ctext": "I would love a telescope.",
+      "cp": "telescope",
+      "expected": [
+        "telescope"
+      ],
+      "reflection": [
+        "Every letter has its own voice.",
+        "We found a name, a wish, a country and a postal code in different letters. A pattern describes what these details have in common."
+      ],
+      "coding": {
+        "task": "Find whether a pattern appears in a letter. Store True or False in found.",
+        "inputs": {
+          "text": "I would love a telescope.",
+          "pattern": "telescope"
+        },
+        "starter": "import re\n\nfound = ____\nprint(found)",
+        "answer": "import re\nfound = bool(re.search(pattern, text))\nprint(found)",
+        "hints": [
+          "Use re.search(pattern, text). It returns a match object or None.",
+          "Wrap the search in bool(...) and assign it to found."
+        ]
+      },
+      "codingMode": {
+        "title": "The first search",
+        "kind": "Predict, then run",
+        "question": "Will searching for telescope in the sample letter return a match?",
+        "options": [
+          "True",
+          "False"
+        ],
+        "correct": 0,
+        "why": "The literal pattern occurs in the text. Python returns a match object; bool converts it to True."
+      },
+      "sampleOutput": "True",
+      "transfer": [
+        "Library notice",
+        "Return books on Friday.",
+        "Which pattern finds a word in this notice?",
+        [
+          "Friday",
+          "Monday"
+        ],
+        0,
+        "The literal pattern Friday occurs in the notice."
+      ]
+    },
+    {
+      "id": "chapter-2",
+      "title": "The Overflowing Mailroom",
+      "concept": "Literal search · IGNORECASE",
+      "sub": "The same word can look different. Can you find every mention?",
+      "scene": "Mail arrival · search station",
+      "story": "The workshop needs to find letters that mention a gift. Children write the same words with different capital letters. Let’s predict the matches, then check with Python.",
+      "activity": "Find wish mentions",
+      "instruction": "Search any gift name. Try football with and without ignoring case. A mention is not proof of a wish.",
+      "text": "I want a football.\nPlease bring me a Football.\nI wish for a FOOTBALL.\nI would like a violin.\nCan I have a telescope?\nI want a cricket bat.",
+      "pattern": "football",
+      "op": "literal",
+      "presets": [
+        "football",
+        "violin",
+        "telescope"
+      ],
+      "learn": "re.search() finds the first match. re.IGNORECASE ignores capitalization; re.escape() treats the user’s word literally.",
+      "example": "import re\nletter = \"Please bring me a CAMERA.\"\nprint(bool(re.search(\"camera\", letter)))\nprint(bool(re.search(\"camera\", letter, re.IGNORECASE)))\n# False\n# True",
+      "general": "import re\ntext = input(\"Enter text: \")\nword = input(\"Enter search word: \")\nprint(bool(re.search(re.escape(word), text, re.IGNORECASE)))",
+      "challenge": "Find all spellings of violin (case-insensitive).",
+      "ctext": "violin Violin VIOLIN guitar",
+      "cp": "violin",
+      "expected": [
+        "violin",
+        "Violin",
+        "VIOLIN"
+      ],
+      "reflection": [
+        "Same wish, different spelling.",
+        "A case-sensitive search misses capital letters. A case-insensitive search can find the same word in different capitalizations, but a mention is not always a request."
+      ],
+      "coding": {
+        "task": "Find a literal gift name, regardless of capitalization. Store a Boolean in found.",
+        "inputs": {
+          "text": "Please bring me a CAMERA.",
+          "word": "camera"
+        },
+        "starter": "import re\n\n# This program has a bug. Repair it.\nfound = bool(re.search(word, text))\nprint(found)",
+        "answer": "import re\nfound = bool(re.search(re.escape(word), text, re.IGNORECASE))\nprint(found)",
+        "hints": [
+          "Use re.escape(word) so symbols in a gift name are literal.",
+          "Use re.IGNORECASE as the third argument to re.search(), then convert to bool."
+        ]
+      },
+      "codingMode": {
+        "title": "Repair the gift finder",
+        "kind": "Debug a broken program",
+        "question": "Why does the current code miss CAMERA?",
+        "options": [
+          "The case differs",
+          "The letter has no gift",
+          "The search needs a digit"
+        ],
+        "correct": 0,
+        "why": "A literal case-sensitive search misses different capitalization. Also escape punctuation in the search word."
+      },
+      "sampleOutput": "True",
+      "transfer": [
+        "Course catalogue",
+        "Intro to PYTHON",
+        "Which search finds python here?",
+        [
+          "Case-sensitive search",
+          "Case-insensitive search"
+        ],
+        1,
+        "The case flag allows the lowercase pattern to match uppercase text."
+      ]
+    },
+    {
+      "id": "chapter-3",
+      "title": "The Address Detective",
+      "concept": "Special characters",
+      "sub": "Discover the characters hiding in an address.",
+      "scene": "Inspection desk · magnifying scanner",
+      "story": "I need to recognize numbers without knowing which ones the children wrote. Help me teach the scanner new symbols.",
+      "activity": "Character scanner",
+      "instruction": "Choose a symbol, then scan. Edit the address and see which characters match.",
+      "text": "24 Baker Street, SW1A 1AA",
+      "pattern": "\\d",
+      "op": "find",
+      "presets": [
+        "\\d",
+        "\\w",
+        "\\s",
+        ".",
+        "\\D",
+        "\\W",
+        "\\S"
+      ],
+      "learn": "\\d matches digits; \\w word characters; \\s whitespace; . any character except newline by default. Uppercase variants match the opposite category. A raw string r\"...\" preserves backslashes.",
+      "example": "import re\naddress = \"24 Baker Street\"\nprint(re.findall(r\"\\d\", address))\n# ['2', '4']",
+      "general": "import re\ntext = input(\"Enter text: \")\npattern = input(\"Enter regex pattern: \")\nprint(re.findall(pattern, text))",
+      "challenge": "Extract each digit.",
+      "ctext": "7 Pine Lane, 80331",
+      "cp": "\\d",
+      "expected": [
+        "7",
+        "8",
+        "0",
+        "3",
+        "3",
+        "1"
+      ],
+      "reflection": [
+        "Look at the kind of character.",
+        "Instead of naming every number, we can describe the whole category. Digits, word characters and whitespace each have their own Regex symbols."
+      ],
+      "coding": {
+        "task": "Extract each digit from any address into a list named digits.",
+        "inputs": {
+          "text": "7 Pine Lane, 80331"
+        },
+        "starter": "# Write your own program.\n# Input: text\n# Store a list of digits in digits.\n",
+        "answer": "import re\ndigits = re.findall(r\"\\d\", text)\nprint(digits)",
+        "hints": [
+          "The special symbol for a digit is \\d.",
+          "Use a raw string such as r\"\\d\" as the first argument."
+        ]
+      },
+      "codingMode": {
+        "title": "Write your own scanner",
+        "kind": "Independent coding",
+        "question": "Which symbol describes one digit?",
+        "options": [
+          "\\w",
+          "\\d",
+          "\\s"
+        ],
+        "correct": 1,
+        "why": "A digit is described by \\d. Use findall to collect every digit, not just the first."
+      },
+      "sampleOutput": "['7', '8', '0', '3', '3', '1']",
+      "transfer": [
+        "Inventory label",
+        "Shelf ٣, bin 12",
+        "Which pattern finds the Unicode decimal digits?",
+        [
+          "\\d",
+          "[A-Z]"
+        ],
+        0,
+        "Python’s Unicode digit class includes ٣ as well as 1 and 2."
+      ]
+    },
+    {
+      "id": "chapter-4",
+      "title": "The International Sorting Centre",
+      "concept": "Character classes",
+      "sub": "Different countries, different character combinations.",
+      "scene": "Sorting hall · character conveyor",
+      "story": "Some codes use digits and others use letters too. I need a machine that accepts just the characters I ask for.",
+      "activity": "Sort the characters",
+      "instruction": "Select a character class or build your own. Compare the matching and remaining trays.",
+      "text": "K1A 0B1",
+      "pattern": "[A-Z]",
+      "op": "sort",
+      "presets": [
+        "[A-Z]",
+        "[a-z]",
+        "[0-9]",
+        "[A-Za-z0-9]",
+        "[^0-9]",
+        "[AB]"
+      ],
+      "learn": "Square brackets match one character from a set. A hyphen creates a range. ^ at the beginning of a class negates it. A postal code alone cannot identify a country.",
+      "example": "import re\npostal = \"K1A 0B1\"\nprint(re.findall(r\"[A-Z]\", postal))\nprint(re.findall(r\"[0-9]\", postal))\n# ['K', 'A', 'B']\n# ['1', '0', '1']",
+      "general": "import re\ntext = input(\"Enter text: \")\npattern = input(\"Enter character class: \")\nprint(re.findall(pattern, text))\nprint(re.sub(pattern, \"\", text))",
+      "challenge": "Extract uppercase English letters.",
+      "ctext": "SW1A 1AA",
+      "cp": "[A-Z]",
+      "expected": [
+        "S",
+        "W",
+        "A",
+        "A",
+        "A"
+      ],
+      "reflection": [
+        "Make your own sorting rule.",
+        "A character class tells the machine which individual characters to recognize. Ranges and negation let us describe a whole set at once."
+      ],
+      "coding": {
+        "task": "Sort uppercase letters into letters and preserve every other character in remaining. Use the same pattern for both trays.",
+        "inputs": {
+          "text": "SW1A 1AA"
+        },
+        "starter": "import re\n\npattern = ____\nletters = re.findall(pattern, text)\nremaining = ____\nprint(letters, remaining)",
+        "answer": "import re\npattern = r\"[A-Z]\"\nletters = re.findall(pattern, text)\nremaining = re.sub(pattern, \"\", text)\nprint(letters, remaining)",
+        "hints": [
+          "Use a character class containing A-Z.",
+          "re.sub can remove each matching uppercase letter by replacing it with an empty string."
+        ]
+      },
+      "codingMode": {
+        "title": "Two sorting trays",
+        "kind": "Construct a rule and route text",
+        "question": "For SW1A 1AA, what should remain after removing uppercase letters?",
+        "options": [
+          "SWAAA",
+          "1 1",
+          "11AA"
+        ],
+        "correct": 1,
+        "why": "The uppercase letters are removed. The digits and the original space remain."
+      },
+      "sampleOutput": "['S', 'W', 'A', 'A', 'A'] 1 1",
+      "transfer": [
+        "Library identifier",
+        "B7Z-4",
+        "Which class extracts B and Z?",
+        [
+          "[0-9]",
+          "[A-Z]"
+        ],
+        1,
+        "The uppercase English range matches B and Z, not the digits or dash."
+      ]
+    },
+    {
+      "id": "chapter-5",
+      "title": "The Global Postal Scanner",
+      "concept": "Quantifiers",
+      "sub": "One postal rule cannot fit the whole world.",
+      "scene": "International dispatch · format scanner",
+      "story": "Japan has three digits, a dash and four more digits. India has six digits. Let’s teach the scanner how many characters to expect!",
+      "activity": "Build a postal pattern",
+      "instruction": "Choose a country to view an example, then modify the pattern. Extract matching portions; full validation comes next.",
+      "text": "Tokyo, Japan, 100-0001",
+      "pattern": "[0-9]{3}-[0-9]{4}",
+      "op": "find",
+      "presets": [
+        "\\d+",
+        "\\d{3}",
+        "\\d{3}-\\d{4}",
+        "\\d{2,4}"
+      ],
+      "learn": "* = zero or more; + = one or more; ? = zero or one; {n} = exactly n; {m,n} = between m and n. These country patterns are simplified format examples.",
+      "example": "import re\naddress = \"Tokyo, Japan, 100-0001\"\nprint(re.findall(r\"\\d{3}-\\d{4}\", address))\n# ['100-0001']",
+      "general": "import re\ntext = input(\"Enter text: \")\npattern = input(\"Enter regex pattern: \")\nprint(re.findall(pattern, text))",
+      "challenge": "Extract both Japanese-style postal codes.",
+      "ctext": "Tokyo 100-0001; Osaka 530-0001",
+      "cp": "\\d{3}-\\d{4}",
+      "expected": [
+        "100-0001",
+        "530-0001"
+      ],
+      "reflection": [
+        "How many characters belong together?",
+        "A quantifier tells the scanner how often the previous pattern can repeat. Different postal formats need different arrangements and counts."
+      ],
+      "coding": {
+        "task": "Construct two reusable patterns. Extract Japanese-style codes into japan_codes and Indian-style six-digit codes into india_codes, using the two supplied text variables.",
+        "inputs": {
+          "japan_text": "Tokyo 100-0001; Osaka 530-0001",
+          "india_text": "Chennai 600028; Madurai 625001"
+        },
+        "starter": "import re\n\njapan_pattern = ____\nindia_pattern = ____\njapan_codes = re.findall(japan_pattern, japan_text)\nindia_codes = re.findall(india_pattern, india_text)\nprint(japan_codes, india_codes)",
+        "answer": "import re\njapan_pattern = r\"\\b[0-9]{3}-[0-9]{4}\\b\"\nindia_pattern = r\"\\b[1-9][0-9]{5}\\b\"\njapan_codes = re.findall(japan_pattern, japan_text)\nindia_codes = re.findall(india_pattern, india_text)\nprint(japan_codes, india_codes)",
+        "hints": [
+          "Japan: three digits, a hyphen, four digits. India: nonzero first digit, then five digits.",
+          "Use word boundaries so you do not extract a code from a longer sequence of digits."
+        ]
+      },
+      "codingMode": {
+        "title": "Build two postal patterns",
+        "kind": "Pattern construction",
+        "question": "What distinguishes the two supplied formats?",
+        "options": [
+          "Both have six digits",
+          "Japan has a hyphen; the Indian example has six digits",
+          "All postal codes are identical"
+        ],
+        "correct": 1,
+        "why": "Repetition and separators describe format. The country label supplies the rule; the code alone does not identify a country."
+      },
+      "sampleOutput": "['100-0001', '530-0001'] ['600028', '625001']",
+      "transfer": [
+        "Classroom code",
+        "AB-1234",
+        "Which rule describes four digits after the hyphen?",
+        [
+          "[0-9]{3}",
+          "[0-9]{4}"
+        ],
+        1,
+        "The exact repetition count is four."
+      ]
+    },
+    {
+      "id": "chapter-6",
+      "title": "The Incorrect Address Mystery",
+      "concept": "Full match · anchors",
+      "sub": "A matching part is not a valid whole.",
+      "scene": "Inspection gate · postal format",
+      "story": "Our old scanner accepted seven digits because it found six digits inside. Let’s inspect the whole envelope field.",
+      "activity": "Inspect the entire code",
+      "instruction": "Compare search() and fullmatch(). Try correct and incorrect codes. Format matching is not proof of a real address.",
+      "text": "6000289",
+      "pattern": "[1-9][0-9]{5}",
+      "op": "full",
+      "presets": [
+        "[1-9][0-9]{5}",
+        "\\d{3}-\\d{4}",
+        "[A-Z][0-9][A-Z] [0-9][A-Z][0-9]"
+      ],
+      "learn": "search() matches anywhere; fullmatch() requires the whole string. ^ and $ mark boundaries by default ($ can also match before a final newline). Prefer fullmatch() for whole fields.",
+      "example": "import re\npostal = \"6000289\"\npattern = r\"[1-9][0-9]{5}\"\nprint(bool(re.search(pattern, postal)))\nprint(bool(re.fullmatch(pattern, postal)))\n# True\n# False",
+      "general": "import re\ntext = input(\"Enter text: \")\npattern = input(\"Enter pattern: \")\nprint(\"Partial:\", bool(re.search(pattern, text)))\nprint(\"Whole:\", bool(re.fullmatch(pattern, text)))",
+      "challenge": "Accept six digits with a nonzero first digit. Reject seven digits and leading zero.",
+      "ctext": "600028",
+      "cp": "[1-9][0-9]{5}",
+      "expected": [],
+      "reflection": [
+        "A little match is not the whole answer.",
+        "A six-digit substring may appear inside an invalid seven-digit code. Full matching checks the complete field. It does not prove the address exists."
+      ],
+      "coding": {
+        "task": "The first gate already uses search. Repair the second gate so it validates the entire field. Save the partial result in partial and the whole-field result in valid.",
+        "inputs": {
+          "postal": "6000289",
+          "pattern": "[1-9][0-9]{5}"
+        },
+        "starter": "import re\n\npartial = bool(re.search(pattern, postal))\n# BUG: this gate also uses search.\nvalid = bool(re.search(pattern, postal))\nprint(partial, valid)",
+        "answer": "import re\npartial = bool(re.search(pattern, postal))\nvalid = bool(re.fullmatch(pattern, postal))\nprint(partial, valid)",
+        "hints": [
+          "search() may match only a substring.",
+          "Use fullmatch() and convert the result to a Boolean. The same code should work for other country patterns."
+        ]
+      },
+      "codingMode": {
+        "title": "Investigate the faulty gate",
+        "kind": "Compare and repair",
+        "question": "For 6000289, should the whole-field gate accept it?",
+        "options": [
+          "Yes, six digits exist inside it",
+          "No, the complete field has seven digits"
+        ],
+        "correct": 1,
+        "why": "A substring can match while fullmatch fails. Both results are useful for explaining the bug."
+      },
+      "sampleOutput": "True False",
+      "transfer": [
+        "Registration field",
+        "ID1234extra",
+        "Which function rejects extra characters for the rule ID[0-9]{4}?",
+        [
+          "re.search",
+          "re.fullmatch"
+        ],
+        1,
+        "Full matching requires the entire field to follow the pattern."
+      ]
+    },
+    {
+      "id": "chapter-7",
+      "title": "The Christmas Wish Extractor",
+      "concept": "Alternation · capture groups",
+      "sub": "Unlimited gifts. No gift codes.",
+      "scene": "Workshop · wish-slip machine",
+      "story": "The elves need actual wishes, not just words mentioned in letters. Children ask in many ways! Let’s capture text after familiar wish phrases.",
+      "activity": "Extract wish phrases",
+      "instruction": "Edit the letter to request any gift. Add phrase alternatives. Unrecognized or ambiguous wishes require review.",
+      "text": "Dear Santa!\nI want a piano.\nI wish for a camera.\nPlease bring me a storybook.\nIt would be lovely to own a telescope.",
+      "pattern": "\\b(?:I want|I wish for|I would like|Please bring me|Can I have)\\s+([^.!?\\n]+)",
+      "op": "find",
+      "presets": [
+        "I want\\s+([^.!?\\n]+)",
+        "\\b(?:I want|I wish for|I would like|Please bring me|Can I have)\\s+([^.!?\\n]+)"
+      ],
+      "learn": "| means OR. ( ) captures; (?: ) groups without capturing. \\b is a word boundary; [^.!?\\n]+ stops at punctuation or newline. Regex matches patterns, not meaning or intent.",
+      "example": "import re\nletter = \"I want a piano. I wish for a camera.\"\npattern = r\"(?:I want|I wish for)\\s+([^.!?\\n]+)\"\nprint(re.findall(pattern, letter))\n# ['a piano', 'a camera']",
+      "general": "import re\ntext = input(\"Enter text: \")\npattern = input(\"Enter regex pattern: \")\nprint(re.findall(pattern, text))",
+      "challenge": "Capture just the wishes after I want or I wish for.",
+      "ctext": "I want a kite. I wish for a drum.",
+      "cp": "(?:I want|I wish for)\\s+([^.!?\\n]+)",
+      "expected": [
+        "a kite",
+        "a drum"
+      ],
+      "reflection": [
+        "Keep the wish, leave the introduction.",
+        "Alternation recognizes familiar request phrases. Capture groups keep the useful part, but Regex cannot understand every possible way a child expresses a wish."
+      ],
+      "coding": {
+        "task": "Extract wish phrases after “I want”, “I wish for”, or “Please bring me”. Ignore case. Save the list as wishes.",
+        "inputs": {
+          "text": "I want a kite. I wish for a drum."
+        },
+        "starter": "import re\n\npattern = ____\nwishes = re.findall(pattern, text, re.IGNORECASE)\nprint(wishes)",
+        "answer": "import re\npattern = r\"\\b(?:I want|I wish for|Please bring me)\\s+([^.!?\\n]+)\"\nwishes = re.findall(pattern, text, re.IGNORECASE)\nprint(wishes)",
+        "hints": [
+          "Join the three introductory phrases with | inside a non-capturing group (?:...).",
+          "After whitespace, capture the wish with a group that stops at punctuation or newline."
+        ]
+      },
+      "codingMode": {
+        "title": "Extract the wish, not the greeting",
+        "kind": "Design an extraction pattern",
+        "question": "Which part should a capture group keep?",
+        "options": [
+          "I want",
+          "a kite",
+          "The entire greeting"
+        ],
+        "correct": 1,
+        "why": "Keep the candidate wish phrase after a supported introduction. It still needs human confirmation."
+      },
+      "sampleOutput": "['a kite', 'a drum']",
+      "transfer": [
+        "Study note",
+        "Topic: matrices",
+        "Which part should a capture group return?",
+        [
+          "Topic:",
+          "matrices"
+        ],
+        1,
+        "Capture the value after the label, rather than the label itself."
+      ]
+    },
+    {
+      "id": "chapter-8",
+      "title": "The Letter Repair Workshop",
+      "concept": "Substitution · splitting",
+      "sub": "Keep the original; prepare a tidy copy.",
+      "scene": "Archive room · paper cleaning machine",
+      "story": "Some letters have extra spaces and lots of punctuation. We’ll keep the original safely and make a clean processing copy.",
+      "activity": "Clean and split text",
+      "instruction": "Switch between replace and split. Edit text, pattern and replacement. Not every comma or “and” separates gifts.",
+      "text": "Dear    Santa!!!   I want a guitar.",
+      "pattern": " {2,}",
+      "op": "sub",
+      "presets": [
+        " {2,}",
+        "!+",
+        "[,;]\\s*"
+      ],
+      "learn": "re.sub(pattern, replacement, text) replaces matches; re.split(pattern, text) divides at matches. Python strings are immutable, so the original can be preserved.",
+      "example": "import re\nletter = \"Dear    Santa!!!\"\nprint(re.sub(r\" +\", \" \", letter))\nprint(re.split(r\"[,;]\\s*\", \"Guitar, Camera; Books\"))\n# Dear Santa!!!\n# ['Guitar', 'Camera', 'Books']",
+      "general": "import re\ntext = input(\"Enter text: \")\npattern = input(\"Enter pattern: \")\nreplacement = input(\"Enter replacement: \")\nprint(re.sub(pattern, replacement, text))\nprint(re.split(pattern, text))",
+      "challenge": "Match each run of two or more exclamation marks.",
+      "ctext": "Hello!!! Santa!! Wow!",
+      "cp": "!{2,}",
+      "expected": [
+        "!!!",
+        "!!"
+      ],
+      "reflection": [
+        "A clean copy, not a lost original.",
+        "Substitution changes matching text in a copy. Splitting separates structured list items at a chosen separator. Keep the original letter safe."
+      ],
+      "coding": {
+        "task": "Replace repeated spaces with one space in cleaned. Split the separate structured gift list at commas or semicolons into items.",
+        "inputs": {
+          "text": "Dear    Santa!!!",
+          "list_text": "Guitar, Camera; Books"
+        },
+        "starter": "import re\n\ncleaned = re.sub(____, \" \", text)\nitems = re.split(____, list_text)\nprint(cleaned)\nprint(items)",
+        "answer": "import re\ncleaned = re.sub(r\" {2,}\", \" \", text)\nitems = re.split(r\"[,;]\\s*\", list_text)\nprint(cleaned)\nprint(items)",
+        "hints": [
+          "Match two or more ordinary spaces using a quantifier.",
+          "Use a character class containing comma and semicolon, followed by optional whitespace."
+        ]
+      },
+      "codingMode": {
+        "title": "Restore and separate",
+        "kind": "Two-step transformation",
+        "question": "What must we preserve before cleaning?",
+        "options": [
+          "Only the cleaned letter",
+          "The original letter"
+        ],
+        "correct": 1,
+        "why": "Keep the original unchanged. Make a processing copy, then split only an explicitly structured list."
+      },
+      "sampleOutput": "Dear Santa!!!\n['Guitar', 'Camera', 'Books']",
+      "transfer": [
+        "Structured inventory",
+        "Pen; Book; Ruler",
+        "Which operation separates the three items?",
+        [
+          "re.split",
+          "re.search"
+        ],
+        0,
+        "Splitting on semicolons yields the individual structured list items."
+      ]
+    },
+    {
+      "id": "chapter-9",
+      "title": "The Final Christmas Dispatch",
+      "concept": "Integrated regex challenge",
+      "sub": "The last mailbag has arrived!",
+      "scene": "Christmas Eve · sleigh loading dock",
+      "story": "The sleigh is ready! Extract names, wishes, countries and postal codes. Check formats and send uncertain details for human review. Every wish deserves care.",
+      "activity": "Process the final mailbag",
+      "instruction": "Choose a letter or paste a fictional one. Edit extraction rules. All records need human confirmation before delivery.",
+      "text": "Dear Santa!\nMy name is Haruto.\nPlease bring me a guitar.\nCountry: Japan\nPostal: 100-0001",
+      "pattern": "",
+      "op": "dispatch",
+      "presets": [],
+      "learn": "A reusable function takes text and a dictionary of patterns. Extract fields, check missing values and use country-specific rules for postal format validation.",
+      "example": "import re\nletter = \"My name is Haruto. I want a guitar.\"\nname = re.findall(r\"My name is ([^.]+)\", letter)\nwishes = re.findall(r\"I want ([^.]+)\", letter)\nprint(name, wishes)\n# ['Haruto'] ['a guitar']",
+      "general": "import re\n\ndef process_letter(text, patterns):\n    return {field: re.findall(pattern, text, re.I)\n            for field, pattern in patterns.items()}\n\ndef validate_postal(postal, country, rules):\n    rule = rules.get(country.strip().lower())\n    return bool(rule and re.fullmatch(rule, postal.strip(), re.I | re.ASCII))\n\n# Supply letter, patterns, and country rules.\n# Review missing fields and ambiguous wishes manually.",
+      "challenge": "Capture just the name after My name is or I am.",
+      "ctext": "I am Noor. My name is Lina.",
+      "cp": "(?:My name is|I am)\\s+([^.!?\\n]+)",
+      "expected": [
+        "Noor",
+        "Lina"
+      ],
+      "reflection": [
+        "Everything fits together.",
+        "Use extraction, validation and cleaning together. Keep missing or uncertain details for human review instead of guessing."
+      ],
+      "coding": {
+        "task": "Write a complete letter processor using text and postal_rules (a dictionary of simplified country formats). Extract name, wishes, country and postal as lists. Support My name is and I'm, and the three request phrases from Chapter 7. Country and Postal are labeled lines: preserve empty and repeated fields. Select the format using the extracted country, not a preselected pattern. Normalize country casing and surrounding whitespace. For postal matching use re.IGNORECASE | re.ASCII and strip surrounding whitespace. Set valid=False for missing, repeated, unsupported or malformed postal/country fields. Set review=True for these cases, missing/repeated/blank names or missing/blank wishes. Passing format checks never confirms delivery.",
+        "inputs": {
+          "text": "My name is Haruto.\nI want a guitar.\nCountry: Japan\nPostal: 100-0001",
+          "postal_rules": {
+            "india": "[1-9][0-9]{5}",
+            "japan": "[0-9]{3}-[0-9]{4}",
+            "usa": "[0-9]{5}(?:-[0-9]{4})?",
+            "canada": "[A-Z][0-9][A-Z] [0-9][A-Z][0-9]",
+            "germany": "[0-9]{5}",
+            "uk": "(?:GIR 0AA|[A-Z]{1,2}[0-9][A-Z0-9]? [0-9][A-Z]{2})",
+            "australia": "[0-9]{4}",
+            "france": "[0-9]{5}",
+            "brazil": "[0-9]{5}-[0-9]{3}",
+            "south korea": "[0-9]{5}"
+          }
+        },
+        "starter": "# Capstone: write your own program.\n# Inputs: text, postal_rules (dictionary)\n# Outputs: name, wishes, country, postal, valid, review\nimport re\n",
+        "answer": "import re\nname = re.findall(r\"(?:My name is|I'm)[ \\t]+([^.!?\\n]+)\", text, re.I)\nwishes = re.findall(r\"(?:I want|I wish for|Please bring me)[ \\t]+([^.!?\\n]+)\", text, re.I)\ncountry = re.findall(r\"^Country:[ \\t]*([^\\n]*)\", text, re.M)\npostal = re.findall(r\"^Postal:[ \\t]*([^\\n]*)\", text, re.M)\nrule = None\nif len(country) == 1:\n    rule = postal_rules.get(country[0].strip().lower())\nvalid = bool(rule and len(postal) == 1 and re.fullmatch(rule, postal[0].strip(), re.I | re.ASCII))\nreview = True\nif len(name) == 1 and len(country) == 1 and wishes and valid:\n    review = not bool(name[0].strip() and country[0].strip())\n    for wish in wishes:\n        if not wish.strip():\n            review = True\nprint(name, wishes, country, postal, valid, review)",
+        "hints": [
+          "Use ^Country: and ^Postal: with re.MULTILINE. Capture zero or more non-newline characters to retain blank fields.",
+          "Use postal_rules.get(country[0].strip().lower()) only after checking len(country) == 1. Guard against None before re.fullmatch.",
+          "Use re.I | re.ASCII for the simplified postal rules. Require one nonblank name and country, one matching postal field, and nonblank candidate wishes."
+        ]
+      },
+      "codingMode": {
+        "title": "Process the final mailbag",
+        "kind": "Independent capstone",
+        "question": "What should happen if a postal field is missing?",
+        "options": [
+          "Guess a code",
+          "Send for manual review"
+        ],
+        "correct": 1,
+        "why": "Do not invent missing information. Guard against an empty result and keep uncertain records for review."
+      },
+      "sampleOutput": "['Haruto'] ['a guitar'] ['Japan'] ['100-0001'] True False",
+      "transfer": [
+        "Fictional application",
+        "Country: Unknown",
+        "No postal rule is known. What should the program do?",
+        [
+          "Guess a pattern",
+          "Hold for manual review"
+        ],
+        1,
+        "An unknown format cannot be validated safely by guessing."
+      ]
+    }
+  ],
+  "fictionalLetters": [
+    [
+      "India",
+      "Ananya",
+      "I would like a painting kit and a storybook.",
+      "600028"
+    ],
+    [
+      "Japan",
+      "Haruto",
+      "Please bring me a guitar.",
+      "100-0001"
+    ],
+    [
+      "Canada",
+      "Emma",
+      "I wish for ice skates.",
+      "K1A 0B1"
+    ],
+    [
+      "USA",
+      "Noah",
+      "I want a FOOTBALL.",
+      "10001"
+    ],
+    [
+      "Canada",
+      "Lina",
+      "I wish for a puzzle.",
+      "K1A 0B"
+    ]
+  ],
+  "postalRules": {
+    "India": [
+      "[1-9][0-9]{5}",
+      "600028"
+    ],
+    "Japan": [
+      "[0-9]{3}-[0-9]{4}",
+      "100-0001"
+    ],
+    "USA": [
+      "[0-9]{5}(?:-[0-9]{4})?",
+      "10001"
+    ],
+    "Canada": [
+      "[A-Z][0-9][A-Z] [0-9][A-Z][0-9]",
+      "K1A 0B1"
+    ],
+    "Germany": [
+      "[0-9]{5}",
+      "10115"
+    ],
+    "UK": [
+      "(?:GIR 0AA|[A-Z]{1,2}[0-9][A-Z0-9]? [0-9][A-Z]{2})",
+      "SW1A 1AA"
+    ],
+    "Australia": [
+      "[0-9]{4}",
+      "2000"
+    ],
+    "France": [
+      "[0-9]{5}",
+      "75001"
+    ],
+    "Brazil": [
+      "[0-9]{5}-[0-9]{3}",
+      "01001-000"
+    ],
+    "South Korea": [
+      "[0-9]{5}",
+      "04524"
+    ]
+  },
+  "extractionPatterns": {
+    "Name": "\\b(?:My name is|I am|I'm)\\s+([^.!?\\n]+)",
+    "Wishes": "\\b(?:I want|I wish for|I would like|Please bring me|Can I have)\\s+([^.!?\\n]+)",
+    "Country": "(?m)^Country:[ \\t]*([^\\n]*)",
+    "Postal": "(?m)^Postal:[ \\t]*([^\\n]*)"
+  }
+}
