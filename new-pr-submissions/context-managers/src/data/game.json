@@ -1,0 +1,2999 @@
+{
+ "prelude": "doors = {}\n\nclass Alarm(Exception):\n    pass\n\nclass FalseAlarm(Alarm):\n    pass\n\nclass Smoke(Alarm):\n    pass\n\ndef open_door(name):\n    doors[name] = \"open\"\n    print(f\"{name} opened\")\n\ndef shut_door(name):\n    doors[name] = \"shut\"\n    print(f\"{name} shut\")\n\ndef count_coins():\n    print(\"Tock counts the coins\")\n\ndef bell_rings():\n    raise Alarm(\"the bell tower alarm\")\n",
+ "harness": "\ntry:\n    exec(compile(SCROLL, \"scroll\", \"exec\"), globals())\nexcept Alarm as alarm:\n    print(f\"ALARM: {alarm}\")\nexcept SyntaxError as err:\n    print(f\"UNREADABLE: {err.msg}\")\nexcept Exception as err:\n    print(f\"BROKEN: {type(err).__name__}: {err}\")\n\nleft_open = [name for name, state in doors.items() if state == \"open\"]\nprint(\"DAWN:\", \"open \" + \", \".join(left_open) if left_open else \"all shut\")\n",
+ "tracer": "\"\"\"Records what Tock does while real Python runs a scroll.\n\nUsed twice, unchanged: by tools/build_traces.py to pre-record every night,\nand inside the browser (Pyodide) to trace the scroll the learner writes at Dawn.\n\"\"\"\nimport sys\n\n\ndef run_scroll(prelude, harness, scroll):\n    events, seen = [], set()\n    g = {\"__name__\": \"__night__\"}\n\n    def snapshot():\n        return dict(g.get(\"doors\", {}))\n\n    def record_print(*args, sep=\" \", end=\"\\n\", **_):\n        events.append({\"t\": \"out\", \"s\": sep.join(str(a) for a in args), \"doors\": snapshot()})\n\n    def tracer(frame, event, arg):\n        if frame.f_code.co_filename != \"scroll\":\n            return None\n        if event == \"line\":\n            events.append({\"t\": \"line\", \"n\": frame.f_lineno, \"doors\": snapshot()})\n        elif event == \"exception\" and id(arg[1]) not in seen:\n            seen.add(id(arg[1]))\n            events.append({\"t\": \"raise\", \"n\": frame.f_lineno, \"kind\": arg[0].__name__,\n                           \"msg\": str(arg[1]), \"doors\": snapshot()})\n        return tracer\n\n    g[\"print\"] = record_print\n    exec(compile(prelude, \"prelude\", \"exec\"), g)\n    g[\"SCROLL\"] = scroll\n    previous = sys.gettrace()\n    sys.settrace(tracer)\n    try:\n        exec(compile(harness, \"harness\", \"exec\"), g)\n    finally:\n        sys.settrace(previous)\n    return events\n",
+ "nights": [
+  {
+   "id": "first-night",
+   "title": "The First Night",
+   "rooms": [
+    "vault"
+   ],
+   "story": [
+    [
+     "narrator",
+     "Lanternfall. The clock tower strikes eleven. Under it sleeps the Ninth Vault."
+    ],
+    [
+     "tock",
+     "Evening, Keeper. I am Tock. I do exactly what the scroll says. Nothing more. Nothing less."
+    ],
+    [
+     "narrator",
+     "The old keeper left one warning: if any door is open when the dawn bell rings, the night repeats."
+    ],
+    [
+     "tock",
+     "Tonight's scroll is already written. Shall we see how it goes?"
+    ]
+   ],
+   "task": "This scroll was written by the last keeper. Run the night and watch what Tock does.",
+   "template": "open_door(\"vault\")\nbell_rings()\nshut_door(\"vault\")\n",
+   "slots": {},
+   "reflect": {
+    "question": "Why was the vault still open at dawn?",
+    "options": [
+     "Tock forgot to read the last line",
+     "The alarm stopped the scroll, so shut_door never ran",
+     "shut_door only works in the morning"
+    ],
+    "answer": 1,
+    "right": "Exactly. When an error is raised, Python leaves right away. Every line after it is skipped.",
+    "wrong": "Look at the struck-out line in the scroll. Did Tock ever reach it?"
+   },
+   "ledger": {
+    "title": "Errors skip the rest",
+    "lines": [
+     "When an exception is raised, Python jumps out of the block at once.",
+     "Cleanup written after the risky line is skipped."
+    ],
+    "code": "open_door(\"vault\")\nbell_rings()        # raises\nshut_door(\"vault\")  # never runs"
+   },
+   "traces": {
+    "": {
+     "scroll": "open_door(\"vault\")\nbell_rings()\nshut_door(\"vault\")\n",
+     "won": false,
+     "events": [
+      {
+       "t": "line",
+       "n": 1,
+       "doors": {}
+      },
+      {
+       "t": "out",
+       "s": "vault opened",
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 2,
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "raise",
+       "n": 2,
+       "kind": "Alarm",
+       "msg": "the bell tower alarm",
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "out",
+       "s": "ALARM: the bell tower alarm",
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "out",
+       "s": "DAWN: open vault",
+       "doors": {
+        "vault": "open"
+       }
+      }
+     ],
+     "ran": [
+      1,
+      2
+     ],
+     "hint": "The alarm ran Tock out of the vault before he reached shut_door. A line after an error never runs."
+    }
+   },
+   "slotNames": []
+  },
+  {
+   "id": "guard-word",
+   "title": "The Guard Word",
+   "rooms": [
+    "vault"
+   ],
+   "story": [
+    [
+     "narrator",
+     "The clock spins back. Eleven again."
+    ],
+    [
+     "tock",
+     "The old keeper scribbled two words in the margin. One means 'attempt this'. The other means 'no matter what happens'."
+    ],
+    [
+     "tock",
+     "One more thing, Keeper. Whatever you do, never hide the alarm. The town must always hear it."
+    ]
+   ],
+   "task": "Fill both blanks so the vault is shut at dawn and the alarm still reaches the town.",
+   "template": "open_door(\"vault\")\n{A}:\n    count_coins()\n    bell_rings()\n{B}:\n    shut_door(\"vault\")\n",
+   "slots": {
+    "A": [
+     "try",
+     "if True"
+    ],
+    "B": [
+     "finally",
+     "except Alarm",
+     "else"
+    ]
+   },
+   "ledger": {
+    "title": "try / finally",
+    "lines": [
+     "finally runs on every way out of try: a normal finish, a return, or an error.",
+     "except catches the error. finally does not, so the alarm keeps travelling."
+    ],
+    "code": "open_door(\"vault\")\ntry:\n    bell_rings()\nfinally:\n    shut_door(\"vault\")"
+   },
+   "overflow": {
+    "doors": [
+     "tower gate",
+     "vault",
+     "lantern room",
+     "coin cellar",
+     "map room"
+    ],
+    "limit": 12,
+    "tock": "Tomorrow there are five doors, and the scroll has room for only 12 lines. Copying the guard for every door will not fit.",
+    "after": "Thirteen lines too many. There must be a way to write the guard once and use it for every door."
+   },
+   "traces": {
+    "0-0": {
+     "scroll": "open_door(\"vault\")\ntry:\n    count_coins()\n    bell_rings()\nfinally:\n    shut_door(\"vault\")\n",
+     "won": true,
+     "events": [
+      {
+       "t": "line",
+       "n": 1,
+       "doors": {}
+      },
+      {
+       "t": "out",
+       "s": "vault opened",
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 2,
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 3,
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "out",
+       "s": "Tock counts the coins",
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 4,
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "raise",
+       "n": 4,
+       "kind": "Alarm",
+       "msg": "the bell tower alarm",
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 6,
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "out",
+       "s": "vault shut",
+       "doors": {
+        "vault": "shut"
+       }
+      },
+      {
+       "t": "out",
+       "s": "ALARM: the bell tower alarm",
+       "doors": {
+        "vault": "shut"
+       }
+      },
+      {
+       "t": "out",
+       "s": "DAWN: all shut",
+       "doors": {
+        "vault": "shut"
+       }
+      }
+     ],
+     "ran": [
+      1,
+      2,
+      3,
+      4,
+      6
+     ],
+     "hint": null
+    },
+    "0-1": {
+     "scroll": "open_door(\"vault\")\ntry:\n    count_coins()\n    bell_rings()\nexcept Alarm:\n    shut_door(\"vault\")\n",
+     "won": false,
+     "events": [
+      {
+       "t": "line",
+       "n": 1,
+       "doors": {}
+      },
+      {
+       "t": "out",
+       "s": "vault opened",
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 2,
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 3,
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "out",
+       "s": "Tock counts the coins",
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 4,
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "raise",
+       "n": 4,
+       "kind": "Alarm",
+       "msg": "the bell tower alarm",
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 5,
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 6,
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "out",
+       "s": "vault shut",
+       "doors": {
+        "vault": "shut"
+       }
+      },
+      {
+       "t": "out",
+       "s": "DAWN: all shut",
+       "doors": {
+        "vault": "shut"
+       }
+      }
+     ],
+     "ran": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "hint": "The vault is shut, but except caught the alarm and kept it quiet. The town never heard the bell."
+    },
+    "0-2": {
+     "scroll": "open_door(\"vault\")\ntry:\n    count_coins()\n    bell_rings()\nelse:\n    shut_door(\"vault\")\n",
+     "won": false,
+     "events": [
+      {
+       "t": "out",
+       "s": "UNREADABLE: expected 'except' or 'finally' block",
+       "doors": {}
+      },
+      {
+       "t": "out",
+       "s": "DAWN: all shut",
+       "doors": {}
+      }
+     ],
+     "ran": [],
+     "hint": "Tock could not read the scroll. A try must be followed by except or finally. An else on its own is not enough."
+    },
+    "1-0": {
+     "scroll": "open_door(\"vault\")\nif True:\n    count_coins()\n    bell_rings()\nfinally:\n    shut_door(\"vault\")\n",
+     "won": false,
+     "events": [
+      {
+       "t": "out",
+       "s": "UNREADABLE: invalid syntax",
+       "doors": {}
+      },
+      {
+       "t": "out",
+       "s": "DAWN: all shut",
+       "doors": {}
+      }
+     ],
+     "ran": [],
+     "hint": "Tock could not read the scroll. A finally block only makes sense after a try."
+    },
+    "1-1": {
+     "scroll": "open_door(\"vault\")\nif True:\n    count_coins()\n    bell_rings()\nexcept Alarm:\n    shut_door(\"vault\")\n",
+     "won": false,
+     "events": [
+      {
+       "t": "out",
+       "s": "UNREADABLE: invalid syntax",
+       "doors": {}
+      },
+      {
+       "t": "out",
+       "s": "DAWN: all shut",
+       "doors": {}
+      }
+     ],
+     "ran": [],
+     "hint": "Tock could not read the scroll. except needs a try in front of it."
+    },
+    "1-2": {
+     "scroll": "open_door(\"vault\")\nif True:\n    count_coins()\n    bell_rings()\nelse:\n    shut_door(\"vault\")\n",
+     "won": false,
+     "events": [
+      {
+       "t": "line",
+       "n": 1,
+       "doors": {}
+      },
+      {
+       "t": "out",
+       "s": "vault opened",
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 2,
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 3,
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "out",
+       "s": "Tock counts the coins",
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 4,
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "raise",
+       "n": 4,
+       "kind": "Alarm",
+       "msg": "the bell tower alarm",
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "out",
+       "s": "ALARM: the bell tower alarm",
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "out",
+       "s": "DAWN: open vault",
+       "doors": {
+        "vault": "open"
+       }
+      }
+     ],
+     "ran": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "hint": "if True runs the coins and the alarm. The else branch never runs, because True is never false."
+    }
+   },
+   "slotNames": [
+    "A",
+    "B"
+   ]
+  },
+  {
+   "id": "sealed-pact",
+   "title": "The Sealed Pact",
+   "rooms": [
+    "vault"
+   ],
+   "story": [
+    [
+     "tock",
+     "In the cellar I found an old pact. It is a promise written once and kept every time."
+    ],
+    [
+     "tock",
+     "A pact has two parts: what happens on the way in, and what happens on the way out. The word 'with' calls them for you."
+    ],
+    [
+     "narrator",
+     "Two names on the pact are smudged. Python only knows the special ones."
+    ]
+   ],
+   "task": "Name the two methods so 'with' opens the vault on the way in and shuts it on the way out.",
+   "template": "class Pact:\n    def __init__(self, door):\n        self.door = door\n\n    def {A}(self):\n        open_door(self.door)\n        return self.door\n\n    def {B}(self, kind, err, trace):\n        shut_door(self.door)\n\nwith Pact(\"vault\") as room:\n    print(\"Tock works in the\", room)\n    bell_rings()\n",
+   "slots": {
+    "A": [
+     "__enter__",
+     "__exit__",
+     "__start__"
+    ],
+    "B": [
+     "__exit__",
+     "__enter__",
+     "__end__"
+    ]
+   },
+   "question": {
+    "question": "__enter__ returns self.door. What does the name room hold inside the with block?",
+    "options": [
+     "The Pact object",
+     "The string \"vault\"",
+     "None"
+    ],
+    "answer": 1,
+    "right": "Yes. 'as room' receives whatever __enter__ returns. That is why Tock says 'works in the vault'.",
+    "wrong": "Check the console: Tock printed the value of room."
+   },
+   "ledger": {
+    "title": "with, __enter__, __exit__",
+    "lines": [
+     "with obj as x: calls obj.__enter__() and gives its return value to x.",
+     "When the block ends for any reason, Python calls obj.__exit__().",
+     "Any object with these two methods is a context manager."
+    ],
+    "code": "with Pact(\"vault\") as room:\n    ...  # __exit__ runs here, always"
+   },
+   "traces": {
+    "0-0": {
+     "scroll": "class Pact:\n    def __init__(self, door):\n        self.door = door\n\n    def __enter__(self):\n        open_door(self.door)\n        return self.door\n\n    def __exit__(self, kind, err, trace):\n        shut_door(self.door)\n\nwith Pact(\"vault\") as room:\n    print(\"Tock works in the\", room)\n    bell_rings()\n",
+     "won": true,
+     "events": [
+      {
+       "t": "line",
+       "n": 1,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 1,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 2,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 5,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 9,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 12,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 3,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 6,
+       "doors": {}
+      },
+      {
+       "t": "out",
+       "s": "vault opened",
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 7,
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 13,
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "out",
+       "s": "Tock works in the vault",
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 14,
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "raise",
+       "n": 14,
+       "kind": "Alarm",
+       "msg": "the bell tower alarm",
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 12,
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 10,
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "out",
+       "s": "vault shut",
+       "doors": {
+        "vault": "shut"
+       }
+      },
+      {
+       "t": "out",
+       "s": "ALARM: the bell tower alarm",
+       "doors": {
+        "vault": "shut"
+       }
+      },
+      {
+       "t": "out",
+       "s": "DAWN: all shut",
+       "doors": {
+        "vault": "shut"
+       }
+      }
+     ],
+     "ran": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      9,
+      10,
+      12,
+      13,
+      14
+     ],
+     "hint": null
+    },
+    "0-1": {
+     "scroll": "class Pact:\n    def __init__(self, door):\n        self.door = door\n\n    def __enter__(self):\n        open_door(self.door)\n        return self.door\n\n    def __enter__(self, kind, err, trace):\n        shut_door(self.door)\n\nwith Pact(\"vault\") as room:\n    print(\"Tock works in the\", room)\n    bell_rings()\n",
+     "won": false,
+     "events": [
+      {
+       "t": "line",
+       "n": 1,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 1,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 2,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 5,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 9,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 12,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 3,
+       "doors": {}
+      },
+      {
+       "t": "raise",
+       "n": 12,
+       "kind": "TypeError",
+       "msg": "'Pact' object does not support the context manager protocol (missed __exit__ method)",
+       "doors": {}
+      },
+      {
+       "t": "out",
+       "s": "BROKEN: TypeError: 'Pact' object does not support the context manager protocol (missed __exit__ method)",
+       "doors": {}
+      },
+      {
+       "t": "out",
+       "s": "DAWN: all shut",
+       "doors": {}
+      }
+     ],
+     "ran": [
+      1,
+      2,
+      3,
+      5,
+      9,
+      12
+     ],
+     "hint": "There are now two __enter__ methods, and Python keeps only the last one. The pact has no __exit__ at all."
+    },
+    "0-2": {
+     "scroll": "class Pact:\n    def __init__(self, door):\n        self.door = door\n\n    def __enter__(self):\n        open_door(self.door)\n        return self.door\n\n    def __end__(self, kind, err, trace):\n        shut_door(self.door)\n\nwith Pact(\"vault\") as room:\n    print(\"Tock works in the\", room)\n    bell_rings()\n",
+     "won": false,
+     "events": [
+      {
+       "t": "line",
+       "n": 1,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 1,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 2,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 5,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 9,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 12,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 3,
+       "doors": {}
+      },
+      {
+       "t": "raise",
+       "n": 12,
+       "kind": "TypeError",
+       "msg": "'Pact' object does not support the context manager protocol (missed __exit__ method)",
+       "doors": {}
+      },
+      {
+       "t": "out",
+       "s": "BROKEN: TypeError: 'Pact' object does not support the context manager protocol (missed __exit__ method)",
+       "doors": {}
+      },
+      {
+       "t": "out",
+       "s": "DAWN: all shut",
+       "doors": {}
+      }
+     ],
+     "ran": [
+      1,
+      2,
+      3,
+      5,
+      9,
+      12
+     ],
+     "hint": "Python only calls __exit__ on the way out. __end__ means nothing to it."
+    },
+    "1-0": {
+     "scroll": "class Pact:\n    def __init__(self, door):\n        self.door = door\n\n    def __exit__(self):\n        open_door(self.door)\n        return self.door\n\n    def __exit__(self, kind, err, trace):\n        shut_door(self.door)\n\nwith Pact(\"vault\") as room:\n    print(\"Tock works in the\", room)\n    bell_rings()\n",
+     "won": false,
+     "events": [
+      {
+       "t": "line",
+       "n": 1,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 1,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 2,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 5,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 9,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 12,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 3,
+       "doors": {}
+      },
+      {
+       "t": "raise",
+       "n": 12,
+       "kind": "TypeError",
+       "msg": "'Pact' object does not support the context manager protocol",
+       "doors": {}
+      },
+      {
+       "t": "out",
+       "s": "BROKEN: TypeError: 'Pact' object does not support the context manager protocol",
+       "doors": {}
+      },
+      {
+       "t": "out",
+       "s": "DAWN: all shut",
+       "doors": {}
+      }
+     ],
+     "ran": [
+      1,
+      2,
+      3,
+      5,
+      9,
+      12
+     ],
+     "hint": "Two methods named __exit__, and no __enter__. Python cannot start the pact."
+    },
+    "1-1": {
+     "scroll": "class Pact:\n    def __init__(self, door):\n        self.door = door\n\n    def __exit__(self):\n        open_door(self.door)\n        return self.door\n\n    def __enter__(self, kind, err, trace):\n        shut_door(self.door)\n\nwith Pact(\"vault\") as room:\n    print(\"Tock works in the\", room)\n    bell_rings()\n",
+     "won": false,
+     "events": [
+      {
+       "t": "line",
+       "n": 1,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 1,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 2,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 5,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 9,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 12,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 3,
+       "doors": {}
+      },
+      {
+       "t": "raise",
+       "n": 12,
+       "kind": "TypeError",
+       "msg": "Pact.__enter__() missing 3 required positional arguments: 'kind', 'err', and 'trace'",
+       "doors": {}
+      },
+      {
+       "t": "out",
+       "s": "BROKEN: TypeError: Pact.__enter__() missing 3 required positional arguments: 'kind', 'err', and 'trace'",
+       "doors": {}
+      },
+      {
+       "t": "out",
+       "s": "DAWN: all shut",
+       "doors": {}
+      }
+     ],
+     "ran": [
+      1,
+      2,
+      3,
+      5,
+      9,
+      12
+     ],
+     "hint": "The names are swapped. On the way in, Python called the method with only self, but this one expects four arguments."
+    },
+    "1-2": {
+     "scroll": "class Pact:\n    def __init__(self, door):\n        self.door = door\n\n    def __exit__(self):\n        open_door(self.door)\n        return self.door\n\n    def __end__(self, kind, err, trace):\n        shut_door(self.door)\n\nwith Pact(\"vault\") as room:\n    print(\"Tock works in the\", room)\n    bell_rings()\n",
+     "won": false,
+     "events": [
+      {
+       "t": "line",
+       "n": 1,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 1,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 2,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 5,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 9,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 12,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 3,
+       "doors": {}
+      },
+      {
+       "t": "raise",
+       "n": 12,
+       "kind": "TypeError",
+       "msg": "'Pact' object does not support the context manager protocol",
+       "doors": {}
+      },
+      {
+       "t": "out",
+       "s": "BROKEN: TypeError: 'Pact' object does not support the context manager protocol",
+       "doors": {}
+      },
+      {
+       "t": "out",
+       "s": "DAWN: all shut",
+       "doors": {}
+      }
+     ],
+     "ran": [
+      1,
+      2,
+      3,
+      5,
+      9,
+      12
+     ],
+     "hint": "There is no __enter__ for the way in."
+    },
+    "2-0": {
+     "scroll": "class Pact:\n    def __init__(self, door):\n        self.door = door\n\n    def __start__(self):\n        open_door(self.door)\n        return self.door\n\n    def __exit__(self, kind, err, trace):\n        shut_door(self.door)\n\nwith Pact(\"vault\") as room:\n    print(\"Tock works in the\", room)\n    bell_rings()\n",
+     "won": false,
+     "events": [
+      {
+       "t": "line",
+       "n": 1,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 1,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 2,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 5,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 9,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 12,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 3,
+       "doors": {}
+      },
+      {
+       "t": "raise",
+       "n": 12,
+       "kind": "TypeError",
+       "msg": "'Pact' object does not support the context manager protocol",
+       "doors": {}
+      },
+      {
+       "t": "out",
+       "s": "BROKEN: TypeError: 'Pact' object does not support the context manager protocol",
+       "doors": {}
+      },
+      {
+       "t": "out",
+       "s": "DAWN: all shut",
+       "doors": {}
+      }
+     ],
+     "ran": [
+      1,
+      2,
+      3,
+      5,
+      9,
+      12
+     ],
+     "hint": "Python looks for __enter__ on the way in. __start__ is not one of its special names."
+    },
+    "2-1": {
+     "scroll": "class Pact:\n    def __init__(self, door):\n        self.door = door\n\n    def __start__(self):\n        open_door(self.door)\n        return self.door\n\n    def __enter__(self, kind, err, trace):\n        shut_door(self.door)\n\nwith Pact(\"vault\") as room:\n    print(\"Tock works in the\", room)\n    bell_rings()\n",
+     "won": false,
+     "events": [
+      {
+       "t": "line",
+       "n": 1,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 1,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 2,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 5,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 9,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 12,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 3,
+       "doors": {}
+      },
+      {
+       "t": "raise",
+       "n": 12,
+       "kind": "TypeError",
+       "msg": "'Pact' object does not support the context manager protocol (missed __exit__ method)",
+       "doors": {}
+      },
+      {
+       "t": "out",
+       "s": "BROKEN: TypeError: 'Pact' object does not support the context manager protocol (missed __exit__ method)",
+       "doors": {}
+      },
+      {
+       "t": "out",
+       "s": "DAWN: all shut",
+       "doors": {}
+      }
+     ],
+     "ran": [
+      1,
+      2,
+      3,
+      5,
+      9,
+      12
+     ],
+     "hint": "__start__ is not a special name, and __enter__ belongs on the way in, not the way out."
+    },
+    "2-2": {
+     "scroll": "class Pact:\n    def __init__(self, door):\n        self.door = door\n\n    def __start__(self):\n        open_door(self.door)\n        return self.door\n\n    def __end__(self, kind, err, trace):\n        shut_door(self.door)\n\nwith Pact(\"vault\") as room:\n    print(\"Tock works in the\", room)\n    bell_rings()\n",
+     "won": false,
+     "events": [
+      {
+       "t": "line",
+       "n": 1,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 1,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 2,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 5,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 9,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 12,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 3,
+       "doors": {}
+      },
+      {
+       "t": "raise",
+       "n": 12,
+       "kind": "TypeError",
+       "msg": "'Pact' object does not support the context manager protocol",
+       "doors": {}
+      },
+      {
+       "t": "out",
+       "s": "BROKEN: TypeError: 'Pact' object does not support the context manager protocol",
+       "doors": {}
+      },
+      {
+       "t": "out",
+       "s": "DAWN: all shut",
+       "doors": {}
+      }
+     ],
+     "ran": [
+      1,
+      2,
+      3,
+      5,
+      9,
+      12
+     ],
+     "hint": "Neither special name is right. Python needs __enter__ and __exit__."
+    }
+   },
+   "slotNames": [
+    "A",
+    "B"
+   ]
+  },
+  {
+   "id": "false-alarm",
+   "title": "The False Alarm",
+   "rooms": [
+    "vault",
+    "lantern room"
+   ],
+   "story": [
+    [
+     "narrator",
+     "This night brings two kinds of trouble."
+    ],
+    [
+     "tock",
+     "At midnight a cat swings on the bell rope. That is a false alarm. I should shut the door and carry on counting."
+    ],
+    [
+     "tock",
+     "Later there will be real smoke in the lantern room. That one the whole town must hear."
+    ],
+    [
+     "tock",
+     "__exit__ gets told what went wrong. If it returns True, the trouble is treated as handled."
+    ]
+   ],
+   "task": "Choose what __exit__ returns so the false alarm is ignored and the smoke is still reported.",
+   "template": "class Pact:\n    def __init__(self, door):\n        self.door = door\n\n    def __enter__(self):\n        open_door(self.door)\n        return self.door\n\n    def __exit__(self, kind, err, trace):\n        shut_door(self.door)\n        {A}\n\nwith Pact(\"vault\"):\n    count_coins()\n    raise FalseAlarm(\"a cat on the bell rope\")\nprint(\"Tock finishes the count\")\n\nwith Pact(\"lantern room\"):\n    raise Smoke(\"smoke in the lantern room\")\n",
+   "slots": {
+    "A": [
+     "return True",
+     "return False",
+     "return kind is FalseAlarm",
+     "return kind is not None"
+    ]
+   },
+   "ledger": {
+    "title": "__exit__ decides",
+    "lines": [
+     "__exit__(self, kind, err, trace) gets None, None, None on a clean exit.",
+     "On an error, it gets the error's class, the error object and its traceback.",
+     "Return True to suppress the error. Return False or nothing to let it continue.",
+     "Suppress only what you really handled."
+    ],
+    "code": "def __exit__(self, kind, err, trace):\n    shut_door(self.door)\n    return kind is FalseAlarm"
+   },
+   "traces": {
+    "0": {
+     "scroll": "class Pact:\n    def __init__(self, door):\n        self.door = door\n\n    def __enter__(self):\n        open_door(self.door)\n        return self.door\n\n    def __exit__(self, kind, err, trace):\n        shut_door(self.door)\n        return True\n\nwith Pact(\"vault\"):\n    count_coins()\n    raise FalseAlarm(\"a cat on the bell rope\")\nprint(\"Tock finishes the count\")\n\nwith Pact(\"lantern room\"):\n    raise Smoke(\"smoke in the lantern room\")\n",
+     "won": false,
+     "events": [
+      {
+       "t": "line",
+       "n": 1,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 1,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 2,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 5,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 9,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 13,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 3,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 6,
+       "doors": {}
+      },
+      {
+       "t": "out",
+       "s": "vault opened",
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 7,
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 14,
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "out",
+       "s": "Tock counts the coins",
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 15,
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "raise",
+       "n": 15,
+       "kind": "FalseAlarm",
+       "msg": "a cat on the bell rope",
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 13,
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 10,
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "out",
+       "s": "vault shut",
+       "doors": {
+        "vault": "shut"
+       }
+      },
+      {
+       "t": "line",
+       "n": 11,
+       "doors": {
+        "vault": "shut"
+       }
+      },
+      {
+       "t": "line",
+       "n": 16,
+       "doors": {
+        "vault": "shut"
+       }
+      },
+      {
+       "t": "out",
+       "s": "Tock finishes the count",
+       "doors": {
+        "vault": "shut"
+       }
+      },
+      {
+       "t": "line",
+       "n": 18,
+       "doors": {
+        "vault": "shut"
+       }
+      },
+      {
+       "t": "line",
+       "n": 3,
+       "doors": {
+        "vault": "shut"
+       }
+      },
+      {
+       "t": "line",
+       "n": 6,
+       "doors": {
+        "vault": "shut"
+       }
+      },
+      {
+       "t": "out",
+       "s": "lantern room opened",
+       "doors": {
+        "vault": "shut",
+        "lantern room": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 7,
+       "doors": {
+        "vault": "shut",
+        "lantern room": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 19,
+       "doors": {
+        "vault": "shut",
+        "lantern room": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 18,
+       "doors": {
+        "vault": "shut",
+        "lantern room": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 10,
+       "doors": {
+        "vault": "shut",
+        "lantern room": "open"
+       }
+      },
+      {
+       "t": "out",
+       "s": "lantern room shut",
+       "doors": {
+        "vault": "shut",
+        "lantern room": "shut"
+       }
+      },
+      {
+       "t": "line",
+       "n": 11,
+       "doors": {
+        "vault": "shut",
+        "lantern room": "shut"
+       }
+      },
+      {
+       "t": "out",
+       "s": "DAWN: all shut",
+       "doors": {
+        "vault": "shut",
+        "lantern room": "shut"
+       }
+      }
+     ],
+     "ran": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      9,
+      10,
+      11,
+      13,
+      14,
+      15,
+      16,
+      18,
+      19
+     ],
+     "hint": "True swallows every error, including the real smoke. The town slept through a fire."
+    },
+    "1": {
+     "scroll": "class Pact:\n    def __init__(self, door):\n        self.door = door\n\n    def __enter__(self):\n        open_door(self.door)\n        return self.door\n\n    def __exit__(self, kind, err, trace):\n        shut_door(self.door)\n        return False\n\nwith Pact(\"vault\"):\n    count_coins()\n    raise FalseAlarm(\"a cat on the bell rope\")\nprint(\"Tock finishes the count\")\n\nwith Pact(\"lantern room\"):\n    raise Smoke(\"smoke in the lantern room\")\n",
+     "won": false,
+     "events": [
+      {
+       "t": "line",
+       "n": 1,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 1,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 2,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 5,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 9,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 13,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 3,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 6,
+       "doors": {}
+      },
+      {
+       "t": "out",
+       "s": "vault opened",
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 7,
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 14,
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "out",
+       "s": "Tock counts the coins",
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 15,
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "raise",
+       "n": 15,
+       "kind": "FalseAlarm",
+       "msg": "a cat on the bell rope",
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 13,
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 10,
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "out",
+       "s": "vault shut",
+       "doors": {
+        "vault": "shut"
+       }
+      },
+      {
+       "t": "line",
+       "n": 11,
+       "doors": {
+        "vault": "shut"
+       }
+      },
+      {
+       "t": "out",
+       "s": "ALARM: a cat on the bell rope",
+       "doors": {
+        "vault": "shut"
+       }
+      },
+      {
+       "t": "out",
+       "s": "DAWN: all shut",
+       "doors": {
+        "vault": "shut"
+       }
+      }
+     ],
+     "ran": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      9,
+      10,
+      11,
+      13,
+      14,
+      15
+     ],
+     "hint": "False lets every error through. The whole town woke up for a cat, and Tock never finished the count."
+    },
+    "2": {
+     "scroll": "class Pact:\n    def __init__(self, door):\n        self.door = door\n\n    def __enter__(self):\n        open_door(self.door)\n        return self.door\n\n    def __exit__(self, kind, err, trace):\n        shut_door(self.door)\n        return kind is FalseAlarm\n\nwith Pact(\"vault\"):\n    count_coins()\n    raise FalseAlarm(\"a cat on the bell rope\")\nprint(\"Tock finishes the count\")\n\nwith Pact(\"lantern room\"):\n    raise Smoke(\"smoke in the lantern room\")\n",
+     "won": true,
+     "events": [
+      {
+       "t": "line",
+       "n": 1,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 1,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 2,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 5,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 9,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 13,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 3,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 6,
+       "doors": {}
+      },
+      {
+       "t": "out",
+       "s": "vault opened",
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 7,
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 14,
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "out",
+       "s": "Tock counts the coins",
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 15,
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "raise",
+       "n": 15,
+       "kind": "FalseAlarm",
+       "msg": "a cat on the bell rope",
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 13,
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 10,
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "out",
+       "s": "vault shut",
+       "doors": {
+        "vault": "shut"
+       }
+      },
+      {
+       "t": "line",
+       "n": 11,
+       "doors": {
+        "vault": "shut"
+       }
+      },
+      {
+       "t": "line",
+       "n": 16,
+       "doors": {
+        "vault": "shut"
+       }
+      },
+      {
+       "t": "out",
+       "s": "Tock finishes the count",
+       "doors": {
+        "vault": "shut"
+       }
+      },
+      {
+       "t": "line",
+       "n": 18,
+       "doors": {
+        "vault": "shut"
+       }
+      },
+      {
+       "t": "line",
+       "n": 3,
+       "doors": {
+        "vault": "shut"
+       }
+      },
+      {
+       "t": "line",
+       "n": 6,
+       "doors": {
+        "vault": "shut"
+       }
+      },
+      {
+       "t": "out",
+       "s": "lantern room opened",
+       "doors": {
+        "vault": "shut",
+        "lantern room": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 7,
+       "doors": {
+        "vault": "shut",
+        "lantern room": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 19,
+       "doors": {
+        "vault": "shut",
+        "lantern room": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 18,
+       "doors": {
+        "vault": "shut",
+        "lantern room": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 10,
+       "doors": {
+        "vault": "shut",
+        "lantern room": "open"
+       }
+      },
+      {
+       "t": "out",
+       "s": "lantern room shut",
+       "doors": {
+        "vault": "shut",
+        "lantern room": "shut"
+       }
+      },
+      {
+       "t": "line",
+       "n": 11,
+       "doors": {
+        "vault": "shut",
+        "lantern room": "shut"
+       }
+      },
+      {
+       "t": "out",
+       "s": "ALARM: smoke in the lantern room",
+       "doors": {
+        "vault": "shut",
+        "lantern room": "shut"
+       }
+      },
+      {
+       "t": "out",
+       "s": "DAWN: all shut",
+       "doors": {
+        "vault": "shut",
+        "lantern room": "shut"
+       }
+      }
+     ],
+     "ran": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      9,
+      10,
+      11,
+      13,
+      14,
+      15,
+      16,
+      18,
+      19
+     ],
+     "hint": null
+    },
+    "3": {
+     "scroll": "class Pact:\n    def __init__(self, door):\n        self.door = door\n\n    def __enter__(self):\n        open_door(self.door)\n        return self.door\n\n    def __exit__(self, kind, err, trace):\n        shut_door(self.door)\n        return kind is not None\n\nwith Pact(\"vault\"):\n    count_coins()\n    raise FalseAlarm(\"a cat on the bell rope\")\nprint(\"Tock finishes the count\")\n\nwith Pact(\"lantern room\"):\n    raise Smoke(\"smoke in the lantern room\")\n",
+     "won": false,
+     "events": [
+      {
+       "t": "line",
+       "n": 1,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 1,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 2,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 5,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 9,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 13,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 3,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 6,
+       "doors": {}
+      },
+      {
+       "t": "out",
+       "s": "vault opened",
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 7,
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 14,
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "out",
+       "s": "Tock counts the coins",
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 15,
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "raise",
+       "n": 15,
+       "kind": "FalseAlarm",
+       "msg": "a cat on the bell rope",
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 13,
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 10,
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "out",
+       "s": "vault shut",
+       "doors": {
+        "vault": "shut"
+       }
+      },
+      {
+       "t": "line",
+       "n": 11,
+       "doors": {
+        "vault": "shut"
+       }
+      },
+      {
+       "t": "line",
+       "n": 16,
+       "doors": {
+        "vault": "shut"
+       }
+      },
+      {
+       "t": "out",
+       "s": "Tock finishes the count",
+       "doors": {
+        "vault": "shut"
+       }
+      },
+      {
+       "t": "line",
+       "n": 18,
+       "doors": {
+        "vault": "shut"
+       }
+      },
+      {
+       "t": "line",
+       "n": 3,
+       "doors": {
+        "vault": "shut"
+       }
+      },
+      {
+       "t": "line",
+       "n": 6,
+       "doors": {
+        "vault": "shut"
+       }
+      },
+      {
+       "t": "out",
+       "s": "lantern room opened",
+       "doors": {
+        "vault": "shut",
+        "lantern room": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 7,
+       "doors": {
+        "vault": "shut",
+        "lantern room": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 19,
+       "doors": {
+        "vault": "shut",
+        "lantern room": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 18,
+       "doors": {
+        "vault": "shut",
+        "lantern room": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 10,
+       "doors": {
+        "vault": "shut",
+        "lantern room": "open"
+       }
+      },
+      {
+       "t": "out",
+       "s": "lantern room shut",
+       "doors": {
+        "vault": "shut",
+        "lantern room": "shut"
+       }
+      },
+      {
+       "t": "line",
+       "n": 11,
+       "doors": {
+        "vault": "shut",
+        "lantern room": "shut"
+       }
+      },
+      {
+       "t": "out",
+       "s": "DAWN: all shut",
+       "doors": {
+        "vault": "shut",
+        "lantern room": "shut"
+       }
+      }
+     ],
+     "ran": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      9,
+      10,
+      11,
+      13,
+      14,
+      15,
+      16,
+      18,
+      19
+     ],
+     "hint": "kind is not None is true for any error, so the smoke was hidden too."
+    }
+   },
+   "slotNames": [
+    "A"
+   ]
+  },
+  {
+   "id": "short-pact",
+   "title": "The Short Pact",
+   "rooms": [
+    "vault"
+   ],
+   "story": [
+    [
+     "tock",
+     "An apprentice found a shortcut: a pact written as one function, with yield in the middle."
+    ],
+    [
+     "tock",
+     "Everything before yield is the way in. Everything after yield is the way out. The yielded value is what 'as' receives."
+    ],
+    [
+     "narrator",
+     "But the apprentice's nights kept repeating. Something about the way out is fragile."
+    ]
+   ],
+   "task": "Pick the body for pact so the vault is open while Tock works and shut at dawn, even with the alarm.",
+   "template": "from contextlib import contextmanager\n\n@contextmanager\ndef pact(door):\n    open_door(door)\n{A}\n\nwith pact(\"vault\") as room:\n    print(\"Tock works in the\", room)\n    bell_rings()\n",
+   "slots": {
+    "A": [
+     "    yield door\n    shut_door(door)",
+     "    try:\n        yield door\n    finally:\n        shut_door(door)",
+     "    shut_door(door)\n    yield door",
+     "    return door"
+    ]
+   },
+   "slot_labels": {
+    "A": [
+     "yield, then shut",
+     "try: yield / finally: shut",
+     "shut, then yield",
+     "return instead of yield"
+    ]
+   },
+   "ledger": {
+    "title": "@contextmanager",
+    "lines": [
+     "Before yield = the way in. The yielded value = what 'as' gets. After yield = the way out.",
+     "An error inside the with block appears at the yield line.",
+     "So always wrap yield in try / finally."
+    ],
+    "code": "@contextmanager\ndef pact(door):\n    open_door(door)\n    try:\n        yield door\n    finally:\n        shut_door(door)"
+   },
+   "traces": {
+    "0": {
+     "scroll": "from contextlib import contextmanager\n\n@contextmanager\ndef pact(door):\n    open_door(door)\n    yield door\n    shut_door(door)\n\nwith pact(\"vault\") as room:\n    print(\"Tock works in the\", room)\n    bell_rings()\n",
+     "won": false,
+     "events": [
+      {
+       "t": "line",
+       "n": 1,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 3,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 4,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 3,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 4,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 9,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 5,
+       "doors": {}
+      },
+      {
+       "t": "out",
+       "s": "vault opened",
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 6,
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 10,
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "out",
+       "s": "Tock works in the vault",
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 11,
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "raise",
+       "n": 11,
+       "kind": "Alarm",
+       "msg": "the bell tower alarm",
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 9,
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "out",
+       "s": "ALARM: the bell tower alarm",
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "out",
+       "s": "DAWN: open vault",
+       "doors": {
+        "vault": "open"
+       }
+      }
+     ],
+     "ran": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      9,
+      10,
+      11
+     ],
+     "hint": "The alarm is thrown back into pact at the yield line. Nothing there catches it, so shut_door is skipped. This was the apprentice's bug."
+    },
+    "1": {
+     "scroll": "from contextlib import contextmanager\n\n@contextmanager\ndef pact(door):\n    open_door(door)\n    try:\n        yield door\n    finally:\n        shut_door(door)\n\nwith pact(\"vault\") as room:\n    print(\"Tock works in the\", room)\n    bell_rings()\n",
+     "won": true,
+     "events": [
+      {
+       "t": "line",
+       "n": 1,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 3,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 4,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 3,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 4,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 11,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 5,
+       "doors": {}
+      },
+      {
+       "t": "out",
+       "s": "vault opened",
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 6,
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 7,
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 12,
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "out",
+       "s": "Tock works in the vault",
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 13,
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "raise",
+       "n": 13,
+       "kind": "Alarm",
+       "msg": "the bell tower alarm",
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 11,
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 9,
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "out",
+       "s": "vault shut",
+       "doors": {
+        "vault": "shut"
+       }
+      },
+      {
+       "t": "out",
+       "s": "ALARM: the bell tower alarm",
+       "doors": {
+        "vault": "shut"
+       }
+      },
+      {
+       "t": "out",
+       "s": "DAWN: all shut",
+       "doors": {
+        "vault": "shut"
+       }
+      }
+     ],
+     "ran": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      7,
+      9,
+      11,
+      12,
+      13
+     ],
+     "hint": null
+    },
+    "2": {
+     "scroll": "from contextlib import contextmanager\n\n@contextmanager\ndef pact(door):\n    open_door(door)\n    shut_door(door)\n    yield door\n\nwith pact(\"vault\") as room:\n    print(\"Tock works in the\", room)\n    bell_rings()\n",
+     "won": false,
+     "events": [
+      {
+       "t": "line",
+       "n": 1,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 3,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 4,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 3,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 4,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 9,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 5,
+       "doors": {}
+      },
+      {
+       "t": "out",
+       "s": "vault opened",
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 6,
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "out",
+       "s": "vault shut",
+       "doors": {
+        "vault": "shut"
+       }
+      },
+      {
+       "t": "line",
+       "n": 7,
+       "doors": {
+        "vault": "shut"
+       }
+      },
+      {
+       "t": "line",
+       "n": 10,
+       "doors": {
+        "vault": "shut"
+       }
+      },
+      {
+       "t": "out",
+       "s": "Tock works in the vault",
+       "doors": {
+        "vault": "shut"
+       }
+      },
+      {
+       "t": "line",
+       "n": 11,
+       "doors": {
+        "vault": "shut"
+       }
+      },
+      {
+       "t": "raise",
+       "n": 11,
+       "kind": "Alarm",
+       "msg": "the bell tower alarm",
+       "doors": {
+        "vault": "shut"
+       }
+      },
+      {
+       "t": "line",
+       "n": 9,
+       "doors": {
+        "vault": "shut"
+       }
+      },
+      {
+       "t": "out",
+       "s": "ALARM: the bell tower alarm",
+       "doors": {
+        "vault": "shut"
+       }
+      },
+      {
+       "t": "out",
+       "s": "DAWN: all shut",
+       "doors": {
+        "vault": "shut"
+       }
+      }
+     ],
+     "ran": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      7,
+      9,
+      10,
+      11
+     ],
+     "hint": "The vault was shut before Tock even started working."
+    },
+    "3": {
+     "scroll": "from contextlib import contextmanager\n\n@contextmanager\ndef pact(door):\n    open_door(door)\n    return door\n\nwith pact(\"vault\") as room:\n    print(\"Tock works in the\", room)\n    bell_rings()\n",
+     "won": false,
+     "events": [
+      {
+       "t": "line",
+       "n": 1,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 3,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 4,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 3,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 4,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 8,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 5,
+       "doors": {}
+      },
+      {
+       "t": "out",
+       "s": "vault opened",
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 6,
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "raise",
+       "n": 8,
+       "kind": "TypeError",
+       "msg": "'str' object is not an iterator",
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "out",
+       "s": "BROKEN: TypeError: 'str' object is not an iterator",
+       "doors": {
+        "vault": "open"
+       }
+      },
+      {
+       "t": "out",
+       "s": "DAWN: open vault",
+       "doors": {
+        "vault": "open"
+       }
+      }
+     ],
+     "ran": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      8
+     ],
+     "hint": "Without yield, pact is not a generator. @contextmanager has nothing to pause on."
+    }
+   },
+   "slotNames": [
+    "A"
+   ]
+  },
+  {
+   "id": "rooms-within-rooms",
+   "title": "Rooms Within Rooms",
+   "rooms": [
+    "tower gate",
+    "vault",
+    "lantern room"
+   ],
+   "story": [
+    [
+     "narrator",
+     "The last night. The lantern room sits inside the vault, and the vault sits inside the tower gate."
+    ],
+    [
+     "tock",
+     "One 'with' can hold several pacts. They open from left to right."
+    ],
+    [
+     "tock",
+     "But when the alarm rings, I cannot shut the gate while I am still inside the lantern room. In what order do they close?"
+    ]
+   ],
+   "task": "Predict the order the three doors shut, then run the night.",
+   "template": "from contextlib import contextmanager\n\n@contextmanager\ndef pact(door):\n    open_door(door)\n    try:\n        yield door\n    finally:\n        shut_door(door)\n\nwith pact(\"tower gate\"), pact(\"vault\"), pact(\"lantern room\"):\n    print(\"Tock lights the lantern\")\n    bell_rings()\n",
+   "slots": {},
+   "ledger": {
+    "title": "Nested pacts close in reverse",
+    "lines": [
+     "with A(), B(), C(): opens A, then B, then C.",
+     "It closes C, then B, then A: last in, first out.",
+     "The innermost resource is always cleaned up first."
+    ],
+    "code": "with pact(\"gate\"), pact(\"vault\"):\n    ...  # shuts vault, then gate"
+   },
+   "traces": {
+    "": {
+     "scroll": "from contextlib import contextmanager\n\n@contextmanager\ndef pact(door):\n    open_door(door)\n    try:\n        yield door\n    finally:\n        shut_door(door)\n\nwith pact(\"tower gate\"), pact(\"vault\"), pact(\"lantern room\"):\n    print(\"Tock lights the lantern\")\n    bell_rings()\n",
+     "won": true,
+     "events": [
+      {
+       "t": "line",
+       "n": 1,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 3,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 4,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 3,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 4,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 11,
+       "doors": {}
+      },
+      {
+       "t": "line",
+       "n": 5,
+       "doors": {}
+      },
+      {
+       "t": "out",
+       "s": "tower gate opened",
+       "doors": {
+        "tower gate": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 6,
+       "doors": {
+        "tower gate": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 7,
+       "doors": {
+        "tower gate": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 5,
+       "doors": {
+        "tower gate": "open"
+       }
+      },
+      {
+       "t": "out",
+       "s": "vault opened",
+       "doors": {
+        "tower gate": "open",
+        "vault": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 6,
+       "doors": {
+        "tower gate": "open",
+        "vault": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 7,
+       "doors": {
+        "tower gate": "open",
+        "vault": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 5,
+       "doors": {
+        "tower gate": "open",
+        "vault": "open"
+       }
+      },
+      {
+       "t": "out",
+       "s": "lantern room opened",
+       "doors": {
+        "tower gate": "open",
+        "vault": "open",
+        "lantern room": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 6,
+       "doors": {
+        "tower gate": "open",
+        "vault": "open",
+        "lantern room": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 7,
+       "doors": {
+        "tower gate": "open",
+        "vault": "open",
+        "lantern room": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 12,
+       "doors": {
+        "tower gate": "open",
+        "vault": "open",
+        "lantern room": "open"
+       }
+      },
+      {
+       "t": "out",
+       "s": "Tock lights the lantern",
+       "doors": {
+        "tower gate": "open",
+        "vault": "open",
+        "lantern room": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 13,
+       "doors": {
+        "tower gate": "open",
+        "vault": "open",
+        "lantern room": "open"
+       }
+      },
+      {
+       "t": "raise",
+       "n": 13,
+       "kind": "Alarm",
+       "msg": "the bell tower alarm",
+       "doors": {
+        "tower gate": "open",
+        "vault": "open",
+        "lantern room": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 11,
+       "doors": {
+        "tower gate": "open",
+        "vault": "open",
+        "lantern room": "open"
+       }
+      },
+      {
+       "t": "line",
+       "n": 9,
+       "doors": {
+        "tower gate": "open",
+        "vault": "open",
+        "lantern room": "open"
+       }
+      },
+      {
+       "t": "out",
+       "s": "lantern room shut",
+       "doors": {
+        "tower gate": "open",
+        "vault": "open",
+        "lantern room": "shut"
+       }
+      },
+      {
+       "t": "line",
+       "n": 11,
+       "doors": {
+        "tower gate": "open",
+        "vault": "open",
+        "lantern room": "shut"
+       }
+      },
+      {
+       "t": "line",
+       "n": 9,
+       "doors": {
+        "tower gate": "open",
+        "vault": "open",
+        "lantern room": "shut"
+       }
+      },
+      {
+       "t": "out",
+       "s": "vault shut",
+       "doors": {
+        "tower gate": "open",
+        "vault": "shut",
+        "lantern room": "shut"
+       }
+      },
+      {
+       "t": "line",
+       "n": 11,
+       "doors": {
+        "tower gate": "open",
+        "vault": "shut",
+        "lantern room": "shut"
+       }
+      },
+      {
+       "t": "line",
+       "n": 9,
+       "doors": {
+        "tower gate": "open",
+        "vault": "shut",
+        "lantern room": "shut"
+       }
+      },
+      {
+       "t": "out",
+       "s": "tower gate shut",
+       "doors": {
+        "tower gate": "shut",
+        "vault": "shut",
+        "lantern room": "shut"
+       }
+      },
+      {
+       "t": "out",
+       "s": "ALARM: the bell tower alarm",
+       "doors": {
+        "tower gate": "shut",
+        "vault": "shut",
+        "lantern room": "shut"
+       }
+      },
+      {
+       "t": "out",
+       "s": "DAWN: all shut",
+       "doors": {
+        "tower gate": "shut",
+        "vault": "shut",
+        "lantern room": "shut"
+       }
+      }
+     ],
+     "ran": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      7,
+      9,
+      11,
+      12,
+      13
+     ],
+     "hint": null
+    }
+   },
+   "slotNames": []
+  }
+ ],
+ "final": {
+  "title": "Dawn",
+  "story": [
+   [
+    "tock",
+    "One door left, Keeper. The clock room, where the great clock is wound."
+   ],
+   [
+    "tock",
+    "No blanks this time. Write the whole pact yourself."
+   ]
+  ],
+  "task": "Write __enter__ and __exit__ so the clock room is open while Tock winds the clock, shut at dawn, and the alarm still reaches the town.",
+  "starter": "class Pact:\n    def __init__(self, door):\n        self.door = door\n\n    # way in: open the door and hand it to \"as\"\n\n\n    # way out: always shut the door, never hide the alarm\n\n\nwith Pact(\"clock room\") as room:\n    print(\"Tock winds the great clock in the\", room)\n    bell_rings()\n",
+  "solution": "class Pact:\n    def __init__(self, door):\n        self.door = door\n\n    def __enter__(self):\n        open_door(self.door)\n        return self.door\n\n    def __exit__(self, kind, err, trace):\n        shut_door(self.door)\n\nwith Pact(\"clock room\") as room:\n    print(\"Tock winds the great clock in the\", room)\n    bell_rings()\n",
+  "expect": [
+   "clock room opened",
+   "Tock winds the great clock in the clock room",
+   "clock room shut",
+   "ALARM: the bell tower alarm",
+   "DAWN: all shut"
+  ],
+  "win": "The dawn bell rings over Lanternfall. Every door is shut, the town heard the alarm, and for the first time in a long while, the night does not repeat."
+ }
+}
