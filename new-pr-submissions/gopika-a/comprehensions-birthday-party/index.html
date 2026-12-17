@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PyBe · The Birthday Pizza Party</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top PyBe Header + Continuous Progress Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="pybe-badge">PyBe</span>
+        <span class="brand-subtitle">The Birthday Pizza Party</span>
+      </div>
+      <button id="top-lessons-btn" class="top-lessons-btn" type="button" hidden>← All Lessons</button>
+      <div class="progress-wrap">
+        <div class="progress-track" aria-label="Lesson progress">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+        <span id="top-stage-label" class="top-stage-label">Stage 1 of 8</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Centered Zero-Scroll Card Area -->
+  <main class="stage-viewport">
+    <section class="story-card" aria-live="polite">
+      <div id="visual-panel" class="visual-panel"></div>
+      <div id="text-panel" class="text-panel"></div>
+    </section>
+  </main>
+
+  <!-- Fixed PyBe Footer Navigation -->
+  <footer class="bottombar">
+    <div class="bottombar-inner">
+      <button id="back-btn" class="nav-link" type="button">← Back</button>
+      <span id="stage-indicator" class="stage-indicator">Stage 1 of 8 · Welcome</span>
+      <button id="next-btn" class="next-btn" type="button">Next →</button>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
