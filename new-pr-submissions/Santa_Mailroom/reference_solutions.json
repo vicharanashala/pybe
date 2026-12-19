@@ -1,0 +1,11 @@
+[
+  "import re\nfound = bool(re.search(pattern, text))\nprint(found)",
+  "import re\nfound = bool(re.search(re.escape(word), text, re.IGNORECASE))\nprint(found)",
+  "import re\ndigits = re.findall(r\"\\d\", text)\nprint(digits)",
+  "import re\npattern = r\"[A-Z]\"\nletters = re.findall(pattern, text)\nremaining = re.sub(pattern, \"\", text)\nprint(letters, remaining)",
+  "import re\njapan_pattern = r\"\\b[0-9]{3}-[0-9]{4}\\b\"\nindia_pattern = r\"\\b[1-9][0-9]{5}\\b\"\njapan_codes = re.findall(japan_pattern, japan_text)\nindia_codes = re.findall(india_pattern, india_text)\nprint(japan_codes, india_codes)",
+  "import re\npartial = bool(re.search(pattern, postal))\nvalid = bool(re.fullmatch(pattern, postal))\nprint(partial, valid)",
+  "import re\npattern = r\"\\b(?:I want|I wish for|Please bring me)\\s+([^.!?\\n]+)\"\nwishes = re.findall(pattern, text, re.IGNORECASE)\nprint(wishes)",
+  "import re\ncleaned = re.sub(r\" {2,}\", \" \", text)\nitems = re.split(r\"[,;]\\s*\", list_text)\nprint(cleaned)\nprint(items)",
+  "import re\nname = re.findall(r\"(?:My name is|I'm)[ \\t]+([^.!?\\n]+)\", text, re.I)\nwishes = re.findall(r\"(?:I want|I wish for|Please bring me)[ \\t]+([^.!?\\n]+)\", text, re.I)\ncountry = re.findall(r\"^Country:[ \\t]*([^\\n]*)\", text, re.M)\npostal = re.findall(r\"^Postal:[ \\t]*([^\\n]*)\", text, re.M)\nrule = None\nif len(country) == 1:\n    rule = postal_rules.get(country[0].strip().lower())\nvalid = bool(rule and len(postal) == 1 and re.fullmatch(rule, postal[0].strip(), re.I | re.ASCII))\nreview = True\nif len(name) == 1 and len(country) == 1 and wishes and valid:\n    review = not bool(name[0].strip() and country[0].strip())\n    for wish in wishes:\n        if not wish.strip():\n            review = True\nprint(name, wishes, country, postal, valid, review)"
+]

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect x="8" y="24" width="48" height="32" rx="4" fill="#f97316"/>
+  <rect x="8" y="24" width="48" height="8" rx="2" fill="#ea580c"/>
+  <rect x="20" y="12" width="24" height="14" rx="3" fill="#fb923c"/>
+  <rect x="28" y="8" width="8" height="6" rx="2" fill="#fdba74"/>
+  <circle cx="32" cy="40" r="6" fill="#fff7ed" opacity="0.6"/>
+  <text x="32" y="44" text-anchor="middle" font-size="8" fill="#ea580c">🍎</text>
+</svg>
+

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Radha’s First Password · Story Mode</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        RADHA’S FIRST PASSWORD <small>SECRET PROTOCOL · STORY MODE / 5.0</small>
+      </div>
+      <div class="hud">
+        <button id="story-replay">Story</button>
+      </div>
+    </header>
+    <main>
+      <nav id="map" aria-label="Sector navigation"></nav>
+      <div id="game"></div>
+    </main>
+    <footer>
+      RADHA’S FIRST PASSWORD
+      <span>OFFLINE · INTERACTIVE PYTHON SIMULATION</span>
+    </footer>
+    <div id="sector-transition" aria-hidden="true" hidden>
+      <div class="gate gate-left"></div>
+      <div class="gate gate-right"></div>
+      <div class="warp-core">
+        <div class="warp-ring"></div>
+        <small>SECRET PROTOCOL / ACCESS GRANTED</small
+        ><strong id="warp-number"></strong><span id="warp-name"></span>
+      </div>
+    </div>
+    <div
+      id="grand-vault"
+      hidden
+      role="dialog"
+      aria-label="Vault opening celebration"
+    >
+      <div class="vault-celebration">
+        <div class="vault-stars" aria-hidden="true">
+          <i style="--i: 0; --a: 0deg"></i><i style="--i: 1; --a: 30deg"></i
+          ><i style="--i: 2; --a: 60deg"></i><i style="--i: 3; --a: 90deg"></i
+          ><i style="--i: 4; --a: 120deg"></i><i style="--i: 5; --a: 150deg"></i
+          ><i style="--i: 6; --a: 180deg"></i><i style="--i: 7; --a: 210deg"></i
+          ><i style="--i: 8; --a: 240deg"></i><i style="--i: 9; --a: 270deg"></i
+          ><i style="--i: 10; --a: 300deg"></i
+          ><i style="--i: 11; --a: 330deg"></i>
+        </div>
+        <div class="grand-door" aria-hidden="true">
+          <div class="vault-light"></div>
+          <div class="door-half left"></div>
+          <div class="door-half right"></div>
+          <div class="door-wheel"><span>◆</span></div>
+        </div>
+        <div class="grand-title">
+          <small>ALL FIVE DEVICES ONLINE</small><strong>VAULT UNLOCKED</strong
+          ><span>SECRET KEEPER</span>
+        </div>
+      </div>
+      <button id="skip-vault">Skip animation →</button>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

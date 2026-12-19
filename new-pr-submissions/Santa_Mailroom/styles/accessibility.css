@@ -1,0 +1,6 @@
+/* Visible focus, keyboard navigation and nonvisual feedback. */
+.skip-link{position:fixed;left:12px;top:12px;z-index:10000;background:#fff;color:#173c33;border:3px solid #173c33;padding:10px 16px;border-radius:5px;transform:translateY(-180%)}
+.skip-link:focus{transform:none}
+:where(button,a,input,textarea,select,summary,[tabindex]):focus-visible{outline:3px solid #225a87!important;outline-offset:3px!important}
+:where(button,a,input,textarea,select,summary,[tabindex]){scroll-margin-top:110px}
+#mainContent:focus,#welcome:focus{outline:none}

@@ -1,0 +1,168 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap');
+@import "tailwindcss";
+
+:root {
+  --bg-charcoal: #080809;
+  --bg-slate-dark: #101012;
+  --amber-light: #e5b869;
+  --gold-accent: #c89d54;
+  --burgundy: #7f1d1d;
+  --success-green: #22c55e;
+  --danger-red: #ef4444;
+  --nova-cyan: #22d3ee;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: #080809;
+  color: #ece7df;
+  overflow-x: hidden;
+}
+
+.font-display,
+.font-museum {
+  font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+}
+
+.font-editorial {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.font-mono-code {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Dark realistic translucent game panels (not bright SaaS or cream boxes) */
+.game-hud-panel {
+  background: linear-gradient(165deg, rgba(16, 15, 16, 0.86), rgba(9, 9, 10, 0.92));
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+}
+
+.museum-terminal {
+  background: linear-gradient(180deg, rgba(13, 14, 16, 0.94), rgba(7, 8, 9, 0.97));
+  border: 1px solid rgba(200, 157, 84, 0.28);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+}
+
+.nova-holo-panel {
+  background: linear-gradient(135deg, rgba(8, 22, 28, 0.88), rgba(10, 13, 16, 0.92));
+  border: 1px solid rgba(34, 211, 238, 0.28);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65), inset 0 0 24px rgba(34, 211, 238, 0.05);
+  backdrop-filter: blur(10px);
+}
+
+.evidence-plate {
+  background: linear-gradient(155deg, rgba(24, 21, 19, 0.94), rgba(14, 12, 11, 0.97));
+  border: 1px solid rgba(200, 157, 84, 0.3);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6);
+}
+
+/* Subtle cinematic animations */
+@keyframes kenBurnsSlow {
+  0% { transform: scale(1) translate3d(0, 0, 0); }
+  50% { transform: scale(1.06) translate3d(-1%, -0.8%, 0); }
+  100% { transform: scale(1) translate3d(0, 0, 0); }
+}
+
+@keyframes scanSweep {
+  0% { transform: translateY(-100%); opacity: 0.1; }
+  50% { opacity: 0.35; }
+  100% { transform: translateY(420%); opacity: 0.1; }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.88; filter: drop-shadow(0 0 10px rgba(229, 184, 105, 0.4)); }
+  50% { opacity: 1; filter: drop-shadow(0 0 24px rgba(186, 230, 253, 0.65)); }
+}
+
+@keyframes dustFloat {
+  0% { transform: translateY(0px) translateX(0px); opacity: 0; }
+  25% { opacity: 0.4; }
+  75% { opacity: 0.25; }
+  100% { transform: translateY(-56px) translateX(14px); opacity: 0; }
+}
+
+@keyframes holoPulse {
+  0%, 100% { opacity: 0.82; box-shadow: 0 0 14px rgba(34, 211, 238, 0.22); }
+  50% { opacity: 1; box-shadow: 0 0 24px rgba(34, 211, 238, 0.42); }
+}
+
+@keyframes laserBlink {
+  0%, 100% { opacity: 0.88; box-shadow: 0 0 12px rgba(239, 68, 68, 0.85); }
+  50% { opacity: 0.42; box-shadow: 0 0 4px rgba(239, 68, 68, 0.35); }
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes lockdownPulse {
+  0%, 100% { box-shadow: inset 0 0 42px rgba(153, 27, 27, 0.25); }
+  50% { box-shadow: inset 0 0 80px rgba(220, 38, 38, 0.45); }
+}
+
+.animate-kenburns {
+  animation: kenBurnsSlow 28s ease-in-out infinite;
+}
+
+.animate-scan {
+  animation: scanSweep 3.2s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: floatSlow 4.2s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 3s ease-in-out infinite;
+}
+
+.animate-dust {
+  animation: dustFloat 8s ease-in-out infinite;
+}
+
+.animate-holo {
+  animation: holoPulse 3s ease-in-out infinite;
+}
+
+.animate-laser {
+  animation: laserBlink 1.3s ease-in-out infinite;
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.35s ease-out forwards;
+}
+
+.animate-lockdown {
+  animation: lockdownPulse 1.8s ease-in-out infinite;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #080809;
+}
+::-webkit-scrollbar-thumb {
+  background: #2b2927;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #44403c;
+}
