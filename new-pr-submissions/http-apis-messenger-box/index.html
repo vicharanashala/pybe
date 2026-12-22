@@ -1,0 +1,1746 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Messenger Box · Lumi and the Sky Book</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#141033;--panel:#1f1a47;--line:#3a3270;--ink:#f3efff;--dim:#b9b0e0;
+  --gold:#f5c542;--sky:#9fd8ff;--ok:#8be0a4;--soft:#ffd0dc;--bad:#ff9fb0;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 system-ui,"Segoe UI",Arial,sans-serif}
+[hidden]{display:none!important}
+
+.top{max-width:1100px;margin:0 auto;padding:14px 16px 6px}
+.top-row{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px}
+.brand{margin:0;font-size:21px;font-weight:800;color:var(--gold)}
+.sub{margin:0;font-size:14px;color:var(--dim)}
+
+/* scene stepper */
+.stepper{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.step-btn{
+  font:700 12.5px system-ui,"Segoe UI",Arial,sans-serif;
+  background:#1c1740;color:var(--dim);border:1px solid var(--line);
+  border-radius:999px;padding:5px 12px;margin:0;cursor:pointer;transition:.2s;
+}
+.step-btn:hover{border-color:var(--gold);color:var(--ink)}
+.step-btn.active{background:var(--gold);color:#2a1f00;border-color:var(--gold)}
+.step-btn.done:not(.active){border-color:var(--ok);color:var(--ok)}
+
+/* stage */
+.stage{position:relative;max-width:1068px;margin:6px auto;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+#map{display:block;width:100%;height:auto}
+.name{fill:#fff;font-size:12px;font-weight:700;text-anchor:middle}
+.tiny{fill:#f7e9b0;font-size:8.5px;text-anchor:middle;font-weight:700}
+.lbl{fill:#1b1640;font-size:13px;font-weight:800;text-anchor:middle}
+#labels,#goPath,#backPath,#crow,#apiWindow,#valleyRain,#sprouts,#cracks,#seal{transition:opacity .5s}
+#valleyGround{transition:fill 1.2s}
+.book rect{transition:fill .3s}
+.book.open rect{fill:#fff7cf;filter:url(#glow)}
+.api-win.glow rect{filter:url(#glow);fill:#1c254a}
+.bolt{opacity:0;animation:flash 4s infinite}
+.bolt.b2{animation-delay:2s}
+@keyframes flash{0%,88%,100%{opacity:0}90%,94%{opacity:1}}
+.drops line{animation:rainFall 1.1s linear infinite}
+@keyframes rainFall{0%{transform:translateY(-6px);opacity:.3}50%{opacity:1}100%{transform:translateY(18px);opacity:0}}
+#lumi{transition:opacity .5s}
+.lumi-body{animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.wing{animation:flap .35s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes flap{to{transform:scaleY(.45)}}
+#lumi.spin .lumi-body{animation:spin .9s ease-in-out}
+@keyframes spin{to{transform:rotate(360deg)}}
+.note{transition:opacity .3s}
+
+#bubbles{position:absolute;inset:0;pointer-events:none}
+.bubble{position:absolute;max-width:min(280px,42%);background:#fffaf0;color:#2a1f4a;border-radius:14px;padding:8px 12px;font-size:14px;line-height:1.4;box-shadow:0 4px 16px rgba(0,0,0,.35);animation:pop .25s ease-out}
+.bubble small{display:block;font-size:10.5px;letter-spacing:.08em;font-weight:800;color:#8a5ad0;text-transform:uppercase}
+.bubble.tara{left:3%;top:6%}
+.bubble.arun{right:3%;top:6%;background:#eef6ff}
+/* positioned beside Lumi so it never overlaps the "request →" label */
+.bubble.lumi{left:14%;top:42%;background:#fff6cc}
+.bubble.crow{left:50%;top:8%;transform:translateX(-50%);background:#2b1f38;color:#ffdde5;border:1px solid #ff8fa3}
+.bubble.crow small{color:#ff8fa3}
+@keyframes pop{from{opacity:0;margin-top:8px}to{opacity:1;margin-top:0}}
+
+/* panels */
+.wrap{max-width:1100px;margin:0 auto;padding:8px 16px 36px;display:grid;grid-template-columns:1.52fr 1fr;gap:16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+.side-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.side-head h4{margin:0}
+h2{margin:0 0 8px;font-size:24px}
+h4{margin:0 0 10px;color:var(--dim);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
+.kicker{margin:0;color:var(--gold);font-size:12px;font-weight:800;letter-spacing:.1em}
+p{margin:0 0 10px}
+.dim{color:var(--dim)}
+.hint{color:var(--dim);font-size:14.5px}
+
+button{font:700 14.5px system-ui,"Segoe UI",Arial,sans-serif;border:0;border-radius:12px;padding:10px 18px;cursor:pointer;margin:6px 8px 0 0;background:var(--gold);color:#2a1f00}
+button.soft{background:transparent;color:var(--gold);border:1.5px solid var(--gold)}
+button.card{display:block;width:100%;text-align:left;background:#2a2360;color:var(--ink);border:1.5px solid var(--line);font-weight:600;margin:8px 0 0}
+button.card:hover:not(:disabled){border-color:var(--gold)}
+button.card.used{opacity:.65}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.pill-toggle{font-size:11.5px;padding:4px 10px;margin:0;border-radius:999px;background:#15112f;color:var(--sky);border:1px solid var(--line)}
+.pill-toggle:hover{border-color:var(--sky)}
+
+.said{background:#15112f;border-left:3px solid var(--gold);padding:9px 12px;margin:8px 0;font-size:15.5px;border-radius:0 8px 8px 0}
+.said.wrong{border-left-color:var(--soft)}
+.said.good{border-left-color:var(--ok)}
+.waiting{color:var(--dim);font-style:italic}
+.dots::after{content:"";animation:dots 1.2s steps(4) infinite}
+@keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+
+.reveal{background:#2a2156;border:1.5px solid var(--gold);border-radius:16px;padding:14px 16px;margin:12px 0}
+.reveal .tag{font-size:11.5px;font-weight:800;letter-spacing:.1em;color:var(--gold);text-transform:uppercase}
+.word{color:var(--gold);font-weight:800}
+.word.resp{color:var(--sky)}
+.word.ok{color:var(--ok)}
+.word.bad{color:var(--bad)}
+
+/* URL anatomy chips */
+.url-parts{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px;align-items:stretch}
+.url-part{background:#0e0b24;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;font-size:13px}
+.url-part b{display:block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
+.url-part span{display:block;font-size:11px;color:var(--dim)}
+.url-part.p-scheme{border-color:var(--ok)}.url-part.p-scheme b{color:var(--ok)}
+.url-part.p-host{border-color:var(--gold)}.url-part.p-host b{color:var(--gold)}
+.url-part.p-path{border-color:var(--sky)}.url-part.p-path b{color:var(--sky)}
+
+/* python step */
+code{font:13.5px ui-monospace,Menlo,Consolas,monospace;background:#15112f;color:#ffe9a8;padding:1px 5px;border-radius:4px}
+.map-list{display:grid;gap:6px;margin:10px 0 12px}
+.map-list div{display:flex;gap:10px;align-items:center;background:#15112f;border-radius:10px;padding:8px 12px;font-size:15px}
+.map-list .from{min-width:155px;font-weight:700;color:var(--soft)}
+.map-list .from::after{content:"  →";color:var(--dim);font-weight:400}
+
+#lineIn{width:100%;display:block;background:#0e0b24;color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:10px;margin:4px 0;font:14.5px ui-monospace,Menlo,Consolas,monospace}
+#lineIn:focus-visible{outline:2px solid var(--sky)}
+#lineIn:disabled{opacity:.6}
+textarea#lineIn{resize:vertical;tab-size:4;white-space:pre;overflow-x:auto;line-height:1.6}
+
+.codebox{background:#0e0b24;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin:6px 0 10px;font:13.5px/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;color:#f3efff;overflow-x:auto}
+.codebox .cm{color:#8f86b8}
+.codebox .slot{color:var(--gold);background:rgba(245,197,66,.12);border-radius:4px;padding:0 6px;animation:blink 1.4s ease-in-out infinite}
+@keyframes blink{50%{opacity:.45}}
+
+.stepbox{border-top:1px solid var(--line);margin-top:10px;padding-top:12px}
+.steplabel{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--sky);margin-bottom:6px}
+.tagcard{display:inline-grid;gap:4px;background:#fffaf0;color:#2a1f4a;border-radius:10px;padding:10px 14px;margin:4px 0 12px;border:2px dashed #c9a54a;font-size:14.5px}
+.tagcard div{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.tagcard span{color:#7a6a9a;font-size:13px}
+.tagcard b{font-family:ui-monospace,Menlo,Consolas,monospace}
+.example{background:#15112f;border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:6px 0 10px;font-size:14.5px}
+.hintline{background:#2a2356;border-radius:10px;padding:8px 12px;margin:8px 0 0;font-size:14.5px}
+.console{background:#070516;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;margin-top:10px;min-height:2.2em;white-space:pre-wrap;font:13.5px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#d8ffe0;overflow-x:auto}
+.console .e{color:#ff9fb0}
+
+/* comparison & summary */
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.compare-card{background:#15112f;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}
+.compare-card h5{margin:0 0 6px;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.compare-card pre{margin:0;white-space:pre-wrap;font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--ink)}
+.cheat-table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+.cheat-table th,.cheat-table td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+.cheat-table th{color:var(--dim);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em}
+.path-row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+
+/* notes panel */
+.trip{background:#15112f;border-radius:12px;padding:10px 12px;margin:0 0 10px;font-size:14px}
+.trip .row{display:flex;gap:8px;align-items:baseline;margin:2px 0;word-break:break-word}
+.trip .who{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;min-width:78px;flex-shrink:0}
+.trip .q .who{color:var(--gold)}
+.trip .a .who{color:var(--sky)}
+.trip .arrow{color:var(--dim);font-size:12px;margin-left:78px}
+.http-line{font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;background:#0b081e;border-radius:8px;padding:6px 8px;margin-top:6px;word-break:break-all}
+.badge{display:inline-block;padding:1px 6px;border-radius:4px;font:800 10.5px ui-monospace,Menlo,Consolas,monospace;margin-right:4px;vertical-align:middle}
+.method-get{background:#233d63;color:#9fd8ff}
+.method-post{background:#4f2e63;color:#e7b8ff}
+.badge-200,.badge-201{background:#1c4430;color:#8be0a4}
+.badge-404,.badge-400{background:#4d2331;color:#ff9fb0}
+.badge-lock{background:#2a3c29;color:#b4f0b8}
+.badge-open{background:#4a2b2b;color:#ffccd5}
+.body-preview{color:#d8ffe0;margin-top:3px;white-space:pre-wrap;font-size:11.5px}
+
+@media (max-width:860px){.wrap{grid-template-columns:1fr}.compare-grid{grid-template-columns:1fr}}
+@media (max-width:600px){
+  #bubbles{position:static;display:flex;flex-direction:column;gap:6px;padding:6px 8px;min-height:40px;background:#1b1640}
+  .bubble,.bubble.tara,.bubble.arun,.bubble.lumi,.bubble.crow{position:static;transform:none;max-width:none}
+  .map-list div{flex-direction:column;align-items:flex-start;gap:2px}
+  .map-list .from::after{content:""}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-row">
+    <p class="brand">The Messenger Box</p>
+    <p class="sub" id="sceneLabel">Scene 1 of 5 · Asking and answering</p>
+  </div>
+  <nav class="stepper" id="sceneNav" aria-label="Story scenes"></nav>
+</header>
+
+<section class="stage" aria-label="The Valley, the storm wall and the Mountain">
+  <svg id="map" viewBox="0 0 900 260" role="img" aria-label="Tara in the dry Valley on the left, a storm wall in the middle, Arun with the Sky Book on the mountain on the right">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1640"/><stop offset="1" stop-color="#3a2f63"/></linearGradient>
+      <radialGradient id="lumiG" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#fff1a8"/><stop offset="1" stop-color="#f5c542"/></radialGradient>
+      <filter id="glow" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+    <rect width="900" height="260" fill="url(#sky)"/>
+    <g fill="#fff" opacity=".55">
+      <circle cx="70" cy="30" r="1.3"/><circle cx="190" cy="60" r="1"/><circle cx="300" cy="24" r="1.4"/>
+      <circle cx="620" cy="34" r="1.2"/><circle cx="720" cy="16" r="1"/><circle cx="870" cy="46" r="1.3"/>
+    </g>
+
+    <!-- finale rain clouds over the Valley (Scene 5) -->
+    <g id="valleyRain" opacity="0">
+      <g fill="#5b6fa6" opacity=".9">
+        <circle cx="165" cy="52" r="22"/><circle cx="192" cy="44" r="26"/><circle cx="222" cy="52" r="22"/><circle cx="246" cy="58" r="18"/>
+        <rect x="164" y="52" width="84" height="20" rx="10"/>
+      </g>
+      <g stroke="#9fd8ff" stroke-width="2" stroke-linecap="round" class="drops">
+        <line x1="175" y1="80" x2="170" y2="96"/><line x1="196" y1="84" x2="191" y2="100"/>
+        <line x1="216" y1="78" x2="211" y2="94"/><line x1="236" y1="84" x2="231" y2="100"/>
+        <line x1="184" y1="112" x2="179" y2="128"/><line x1="208" y1="116" x2="203" y2="132"/>
+        <line x1="228" y1="110" x2="223" y2="126"/>
+      </g>
+    </g>
+
+    <!-- the Mountain -->
+    <polygon points="560,260 700,70 840,260" fill="#4b3f80"/>
+    <polygon points="660,260 800,40 900,170 900,260" fill="#5a4c95"/>
+    <polygon points="700,70 684,94 700,90 716,98" fill="#efeaff" opacity=".8"/>
+    <polygon points="800,40 782,66 800,60 818,70" fill="#efeaff" opacity=".8"/>
+
+    <!-- the Valley: dry and cracked (turns greener in Scene 5 finale) -->
+    <path id="valleyGround" d="M0 210 Q150 186 300 206 T440 214 L440 260 L0 260Z" fill="#8a6a3c"/>
+    <g id="cracks" stroke="#5e4523" stroke-width="1.4" fill="none" opacity=".8">
+      <path d="M40 232 l12 6 l-4 8 l14 4"/><path d="M180 226 l10 8 l12 -2 l6 10"/><path d="M300 236 l-8 8 l10 6"/>
+    </g>
+    <g fill="#6b7d3a"><path d="M250 214 l3 -12 l3 12z"/><path d="M262 216 l2 -8 l2 8z"/></g>
+    <g id="sprouts" opacity="0" fill="#7bd88f">
+      <path d="M170 218 q-5 -12 -10 -14 q8 0 11 10 q4 -10 11 -12 q-6 5 -9 16z"/>
+      <path d="M210 222 q-5 -14 -10 -16 q8 0 11 12 q4 -12 11 -14 q-6 6 -9 18z"/>
+      <path d="M285 216 q-4 -10 -9 -12 q7 0 10 9 q4 -9 10 -11 q-5 4 -8 14z"/>
+      <path d="M330 224 q-5 -11 -10 -13 q7 0 10 10 q4 -10 10 -11 q-5 4 -8 14z"/>
+      <path d="M20 224 q-4 -10 -8 -12 q6 0 9 9 q3 -9 9 -10 q-4 4 -7 13z"/>
+    </g>
+
+    <!-- Tara's house -->
+    <rect x="44" y="166" width="54" height="40" fill="#e9b4a0"/>
+    <polygon points="38,168 71,138 104,168" fill="#c0566e"/>
+    <rect x="64" y="182" width="13" height="24" fill="#7a3b4a"/>
+
+    <!-- Arun's house, the Sky Book, and the API Window -->
+    <rect x="800" y="138" width="80" height="58" fill="#c9b8ff"/>
+    <polygon points="792,140 840,104 888,140" fill="#7b5cd6"/>
+    <rect x="814" y="160" width="20" height="36" fill="#4b3a8a"/>
+    <g id="book" class="book">
+      <rect x="846" y="158" width="26" height="20" rx="2" fill="#f7e9b0" stroke="#d9a63a" stroke-width="1.5"/>
+      <line x1="859" y1="158" x2="859" y2="178" stroke="#d9a63a" stroke-width="1.2"/>
+      <text x="859" y="153" class="tiny">Sky Book</text>
+    </g>
+    <g id="apiWindow" class="api-win" opacity="0">
+      <rect x="804" y="142" width="32" height="14" rx="2" fill="#0e0b24" stroke="#f5c542" stroke-width="1.4"/>
+      <text x="820" y="152" class="tiny" style="fill:#9fd8ff;font-size:7.5px">API {}</text>
+    </g>
+
+    <!-- the storm wall -->
+    <g id="storm">
+      <g fill="#6f6a8f">
+        <circle cx="440" cy="60" r="34"/><circle cx="470" cy="100" r="38"/><circle cx="436" cy="140" r="36"/>
+        <circle cx="474" cy="182" r="40"/><circle cx="440" cy="222" r="38"/><circle cx="462" cy="30" r="26"/>
+      </g>
+      <g fill="#8e89ad">
+        <circle cx="456" cy="80" r="22"/><circle cx="448" cy="164" r="24"/><circle cx="462" cy="236" r="22"/><circle cx="430" cy="104" r="16"/><circle cx="480" cy="146" r="18"/>
+      </g>
+      <g fill="#a9a4c6" opacity=".8">
+        <circle cx="448" cy="72" r="10"/><circle cx="470" cy="196" r="12"/>
+      </g>
+      <text x="455" y="254" class="tiny" style="fill:#e8e4ff;font-size:10px">the storm wall</text>
+      <path class="bolt" d="M455 92 l-10 22 h10 l-8 20" stroke="#ffe66b" stroke-width="2.5" fill="none"/>
+      <path class="bolt b2" d="M462 178 l-9 18 h9 l-7 16" stroke="#ffe66b" stroke-width="2.5" fill="none"/>
+    </g>
+
+    <!-- the Storm Crow (appears in Scene 3 for http vs https) -->
+    <g id="crow" opacity="0" transform="translate(454,126)">
+      <ellipse cx="0" cy="0" rx="14" ry="9" fill="#171329"/>
+      <circle cx="-10" cy="-7" r="6" fill="#171329"/>
+      <polygon points="-16,-7 -24,-4 -16,-2" fill="#f5c542"/>
+      <circle cx="-12" cy="-8" r="1.6" fill="#ff8fa3"/>
+      <path d="M12 -2 L22 -7 L20 2 Z" fill="#171329"/>
+      <text x="0" y="22" class="tiny" style="fill:#ffccd5;font-size:8.5px">Storm Crow</text>
+    </g>
+
+    <!-- the two roads Lumi takes -->
+    <path id="goPath" d="M150 172 C 300 70, 600 70, 772 156" fill="none" stroke="#f5c542" stroke-width="2" stroke-dasharray="5 7" opacity="0"/>
+    <path id="backPath" d="M772 172 C 600 250, 300 250, 150 186" fill="none" stroke="#9fd8ff" stroke-width="2" stroke-dasharray="5 7" opacity="0"/>
+    <g id="labels" opacity="0">
+      <rect x="380" y="58" width="140" height="22" rx="11" fill="#f5c542"/>
+      <text x="450" y="73" class="lbl" id="goLabel">request →</text>
+      <rect x="380" y="218" width="140" height="22" rx="11" fill="#9fd8ff"/>
+      <text x="450" y="233" class="lbl" id="backLabel">← response</text>
+    </g>
+
+    <!-- Tara and Arun -->
+    <g id="tara" class="person">
+      <circle cx="128" cy="172" r="8" fill="#f3c9a6"/>
+      <path d="M118 174 q10 -14 20 0" fill="#4a2a2a"/>
+      <path d="M128 180 L116 210 L140 210 Z" fill="#e0607e"/>
+      <text x="128" y="226" class="name">Tara</text>
+    </g>
+    <g id="arun" class="person">
+      <circle cx="782" cy="170" r="8" fill="#d9a77c"/>
+      <path d="M782 178 L770 208 L794 208 Z" fill="#4f8fd9"/>
+      <text x="782" y="224" class="name">Arun</text>
+    </g>
+
+    <!-- Lumi (hidden inside Tara's window until Intro page 4) -->
+    <g id="lumi" transform="translate(72,176)" style="opacity:0">
+      <g class="lumi-body">
+        <ellipse class="wing" cx="-11" cy="-4" rx="8" ry="5" fill="#ffffff" opacity=".7"/>
+        <ellipse class="wing" cx="11" cy="-4" rx="8" ry="5" fill="#ffffff" opacity=".7"/>
+        <circle r="10" fill="url(#lumiG)" filter="url(#glow)"/>
+        <circle cx="-3.5" cy="-1" r="1.6" fill="#3b2a00"/><circle cx="3.5" cy="-1" r="1.6" fill="#3b2a00"/>
+        <path d="M-3 3 q3 3 6 0" stroke="#3b2a00" stroke-width="1.2" fill="none"/>
+        <g id="note" class="note" opacity="0">
+          <rect x="-7" y="10" width="14" height="10" rx="1.5" fill="#fffdf2" stroke="#c9a54a"/>
+          <line x1="-4" y1="14" x2="4" y2="14" stroke="#c9a54a"/>
+          <line x1="-4" y1="17" x2="2" y2="17" stroke="#c9a54a"/>
+          <circle id="seal" cx="0" cy="15" r="2.6" fill="#e0607e" opacity="0"/>
+        </g>
+      </g>
+    </g>
+  </svg>
+  <div id="bubbles"></div>
+</section>
+
+<main class="wrap">
+  <section class="panel" id="story" aria-live="polite"></section>
+  <aside class="panel side">
+    <div class="side-head">
+      <h4 id="notesTitle">Notes Lumi carried</h4>
+      <button class="pill-toggle" id="httpToggle" type="button" hidden>Show HTTP view</button>
+    </div>
+    <div id="notes"><p class="dim">No notes yet.</p></div>
+  </aside>
+</main>
+
+<script>
+'use strict';
+
+/* ---------- tiny helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep = ms => new Promise(r => setTimeout(r, REDUCE ? Math.min(ms, 120) : ms));
+const ok = msg => ({ ok: true, msg });
+const no = (msg, err = '') => ({ ok: false, msg, err });
+const errText = r => r.error ? `${r.error.type}: ${r.error.msg}` : '';
+
+/* ---------- stage elements & animation ---------- */
+const lumi = $('#lumi'), note = $('#note'), seal = $('#seal'), book = $('#book');
+const apiWindow = $('#apiWindow'), crow = $('#crow');
+const valleyRain = $('#valleyRain'), sprouts = $('#sprouts'), cracks = $('#cracks'), valleyGround = $('#valleyGround');
+const goPath = $('#goPath'), backPath = $('#backPath'), labels = $('#labels');
+const taraFig = $('#tara');
+const HOME = goPath.getPointAtLength(0);
+
+function putLumi(x, y) { lumi.setAttribute('transform', `translate(${x},${y})`); }
+function showLumi(atHome = true) { lumi.style.opacity = '1'; if (atHome) putLumi(HOME.x, HOME.y); }
+function hideLumi() { lumi.style.opacity = '0'; putLumi(72, 176); }
+function spinLumi() {
+  lumi.classList.remove('spin');
+  void lumi.offsetWidth;
+  lumi.classList.add('spin');
+  setTimeout(() => lumi.classList.remove('spin'), 900);
+}
+function setStage({ crowOn = false, apiOn = false, roadsOn = false, rainOn = false, goLbl = 'request →', backLbl = '← response' } = {}) {
+  crow.style.opacity = crowOn ? '1' : '0';
+  apiWindow.style.opacity = apiOn ? '1' : '0';
+  const op = roadsOn ? '.9' : '0';
+  goPath.style.opacity = op;
+  backPath.style.opacity = op;
+  labels.style.opacity = roadsOn ? '1' : '0';
+  $('#goLabel').textContent = goLbl;
+  $('#backLabel').textContent = backLbl;
+  valleyRain.style.opacity = rainOn ? '1' : '0';
+  sprouts.style.opacity = rainOn ? '1' : '0';
+  cracks.style.opacity = rainOn ? '0.15' : '0.8';
+  valleyGround.setAttribute('fill', rainOn ? '#5d7a42' : '#8a6a3c');
+}
+function fly(path, ms, { sealed = false } = {}) {
+  seal.style.opacity = sealed ? '1' : '0';
+  const len = path.getTotalLength();
+  return new Promise(done => {
+    if (REDUCE) { const p = path.getPointAtLength(len); putLumi(p.x, p.y); return done(); }
+    const t0 = performance.now();
+    (function step(t) {
+      const k = Math.min(1, (t - t0) / ms);
+      const e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      const p = path.getPointAtLength(len * e);
+      const inStorm = p.x > 405 && p.x < 505;
+      const j = inStorm ? Math.sin(t / 35) * 4 : 0;
+      putLumi(p.x + j, p.y + (inStorm ? Math.cos(t / 47) * 3 : 0));
+      if (k < 1) requestAnimationFrame(step); else done();
+    })(t0);
+  });
+}
+function moveLumi(x0, y0, x1, y1, ms) {
+  return new Promise(done => {
+    if (REDUCE) { putLumi(x1, y1); return done(); }
+    const t0 = performance.now();
+    (function step(t) {
+      const k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 3);
+      putLumi(x0 + (x1 - x0) * e, y0 + (y1 - y0) * e - Math.sin(k * Math.PI) * 30);
+      if (k < 1) requestAnimationFrame(step); else done();
+    })(t0);
+  });
+}
+function bubble(who, html) {
+  const old = document.querySelector('.bubble.' + who);
+  if (old) old.remove();
+  const el = document.createElement('div');
+  el.className = 'bubble ' + who;
+  const label = { tara: 'Tara', arun: 'Arun', lumi: 'Lumi', crow: 'Storm Crow' }[who] || who;
+  el.innerHTML = `<small>${label}</small>${html}`;
+  $('#bubbles').appendChild(el);
+}
+const clearBubbles = () => { $('#bubbles').innerHTML = ''; };
+
+async function flyRoundTrip({ arunSays, arunDone, sealed = false, api = false, openBook = true, speed = 1350 }) {
+  clearBubbles();
+  note.setAttribute('opacity', 1);
+  if (api) apiWindow.classList.add('glow');
+  await fly(goPath, speed, { sealed });
+  if (openBook) book.classList.add('open');
+  if (arunSays) bubble('arun', arunSays);
+  await sleep(REDUCE ? 100 : 800);
+  if (openBook) book.classList.remove('open');
+  if (arunDone) bubble('arun', arunDone);
+  await sleep(REDUCE ? 80 : 350);
+  await fly(backPath, speed, { sealed });
+  if (api) apiWindow.classList.remove('glow');
+  putLumi(HOME.x, HOME.y);
+  note.setAttribute('opacity', 0);
+  seal.style.opacity = '0';
+}
+
+/* ---------- simulated Sky Book server ---------- */
+const PLAIN_PAGES = {
+  '/rain': 'In three days! Get your pots and buckets ready.',
+  '/seeds': 'Plant millet. It grows even with very little water.',
+  '/grain': 'Yes! I am sending ten bags down the mountain river.'
+};
+const ORDERS = [];
+
+class PyError extends Error {
+  constructor(type, msg) { super(msg); this.type = type; }
+}
+
+function skyServer(req) {
+  const raw = String(req.url || '');
+  const m = raw.match(/^(https?):\/\/([^\/\s?#]+)(\/[^\s?#]*)?$/);
+  if (!m || m[2] !== 'skybook.mountain') {
+    throw new PyError('ConnectionError', `Lumi could not find '${raw}'`);
+  }
+  const method = (req.method || 'GET').toUpperCase();
+  const path = m[3] || '/';
+  if (method === 'GET' && PLAIN_PAGES[path]) {
+    return { status_code: 200, text: PLAIN_PAGES[path], json: null };
+  }
+  if (method === 'GET' && path === '/api/rain') {
+    const data = { days: 3, advice: 'Get your pots and buckets ready.' };
+    return { status_code: 200, text: JSON.stringify(data), json: data };
+  }
+  if (method === 'GET' && path === '/api/orders') {
+    const data = { count: ORDERS.length, orders: ORDERS.slice() };
+    return { status_code: 200, text: JSON.stringify(data), json: data };
+  }
+  if (method === 'POST' && path === '/api/orders') {
+    if (!req.json || typeof req.json !== 'object' || !req.json.item || req.json.bags == null) {
+      const err = { error: 'missing_fields', need: ['item', 'bags'] };
+      return { status_code: 400, text: JSON.stringify(err), json: err };
+    }
+    const order = {
+      order_id: 'SKY-' + (ORDERS.length + 1),
+      item: req.json.item,
+      bags: req.json.bags,
+      status: 'confirmed'
+    };
+    ORDERS.push(order);
+    return { status_code: 201, text: JSON.stringify(order), json: order };
+  }
+  if (path.startsWith('/api/')) {
+    const data = { error: 'not_found', path };
+    return { status_code: 404, text: JSON.stringify(data), json: data };
+  }
+  return { status_code: 404, text: 'The Sky Book has no page like that.', json: null };
+}
+
+/* ---------- compact embedded Python runner (for Scenes 2–5) ---------- */
+function pyScan(s, fn) {
+  let q = null, d = 0;
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (q) { if (c === '\\') { i++; continue; } if (c === q) q = null; continue; }
+    if (c === '"' || c === "'") { q = c; continue; }
+    if ('([{'.includes(c)) d++; else if (')]}'.includes(c)) d--;
+    const r = fn(i, d, c);
+    if (r !== undefined) return r;
+  }
+  if (q) throw new PyError('SyntaxError', 'unterminated string: text needs a quote mark at both ends');
+}
+function pySplitTop(s, sep = ',') {
+  const parts = []; let last = 0;
+  pyScan(s, (i, d, c) => { if (c === sep && d === 0) { parts.push(s.slice(last, i)); last = i + 1; } });
+  parts.push(s.slice(last));
+  return parts.map(p => p.trim());
+}
+function pyClose(s, open) {
+  const want = { '(': ')', '[': ']', '{': '}' }[s[open]];
+  let q = null, d = 0;
+  for (let i = open; i < s.length; i++) {
+    const c = s[i];
+    if (q) { if (c === '\\') { i++; continue; } if (c === q) q = null; continue; }
+    if (c === '"' || c === "'") { q = c; continue; }
+    if (c === s[open]) d++; else if (c === want && --d === 0) return i;
+  }
+  throw new PyError('SyntaxError', `'${s[open]}' was never closed`);
+}
+function isPyDict(v) { return v && typeof v === 'object' && !Array.isArray(v) && !v.__resp && !v.__mod && !v.__fn; }
+function pyType(v) {
+  if (v === null) return 'NoneType';
+  if (typeof v === 'string') return 'str';
+  if (typeof v === 'number') return Number.isInteger(v) ? 'int' : 'float';
+  if (typeof v === 'boolean') return 'bool';
+  if (Array.isArray(v)) return 'list';
+  if (v.__resp) return 'Response';
+  if (v.__mod) return 'module';
+  return 'dict';
+}
+function pyRepr(v) { return typeof v === 'string' ? "'" + v.replace(/'/g, "\\'") + "'" : pyStr(v); }
+function pyStr(v) {
+  if (v === null) return 'None';
+  if (v === true) return 'True';
+  if (v === false) return 'False';
+  if (typeof v === 'string' || typeof v === 'number') return String(v);
+  if (Array.isArray(v)) return '[' + v.map(pyRepr).join(', ') + ']';
+  if (v.__resp) return `<Response [${v.status_code}]>`;
+  if (v.__mod) return `<module '${v.__mod}'>`;
+  return '{' + Object.keys(v).map(k => pyRepr(k) + ': ' + pyRepr(v[k])).join(', ') + '}';
+}
+
+function runPy(src, server) {
+  const out = [], reqs = [], env = Object.create(null);
+  let line = 0;
+  const toks = [];
+  src.replace(/\r\n/g, '\n').replace(/\t/g, '    ').split('\n').forEach((raw, i) => {
+    let s = raw.replace(/\s+$/, '');
+    try { const at = pyScan(s, (idx, d, c) => c === '#' ? idx : undefined); if (at !== undefined) s = s.slice(0, at).replace(/\s+$/, ''); } catch {}
+    const t = s.trim();
+    if (t) toks.push({ ind: s.length - s.trimStart().length, text: t, no: i + 1 });
+  });
+
+  function getattr(v, a) {
+    if (v && v.__mod === 'requests') {
+      if (a === 'get' || a === 'post') return { __fn: 'requests.' + a };
+      throw new PyError('AttributeError', `module 'requests' has no attribute '${a}'`);
+    }
+    if (v && v.__resp) {
+      if (a === 'status_code') return v.status_code;
+      if (a === 'ok') return v.status_code >= 200 && v.status_code < 400;
+      if (a === 'text') return v.text;
+      if (a === 'json') return { __fn: 'json', resp: v };
+      throw new PyError('AttributeError', `'Response' object has no attribute '${a}'`);
+    }
+    throw new PyError('AttributeError', `'${pyType(v)}' object has no attribute '${a}'`);
+  }
+
+  function call(f, args, kwargs) {
+    if (f && (f.__fn === 'requests.get' || f.__fn === 'requests.post')) {
+      const method = f.__fn === 'requests.post' ? 'POST' : 'GET';
+      const url = args.length ? args[0] : kwargs.url;
+      if (url === undefined) throw new PyError('TypeError', `${f.__fn}() missing 1 required argument: 'url'`);
+      if (typeof url !== 'string') throw new PyError('TypeError', 'the address must be text');
+      const body = kwargs.json !== undefined ? JSON.parse(JSON.stringify(kwargs.json)) : null;
+      const reqInfo = { method, url, json: body };
+      const r = server(reqInfo);
+      const res = { __resp: true, status_code: r.status_code, text: r.text, json: r.json };
+      reqs.push({ ...reqInfo, res });
+      return res;
+    }
+    if (f && f.__fn === 'json') {
+      if (f.resp.json == null) throw new PyError('JSONDecodeError', 'this response is plain text, not labelled JSON data');
+      return JSON.parse(JSON.stringify(f.resp.json));
+    }
+    throw new PyError('TypeError', `'${pyType(f)}' object is not callable`);
+  }
+
+  function ev(e) {
+    e = e.trim();
+    if (!e) throw new PyError('SyntaxError', 'invalid syntax');
+    const singleEq = pyScan(e, (i, d, c) => (c === '=' && d === 0 && e[i + 1] !== '=' && !'=!<>'.includes(e[i - 1])) ? i : undefined);
+    if (singleEq !== undefined) throw new PyError('SyntaxError', "invalid syntax. Maybe you meant '==' instead of '='?");
+    let cmp = null;
+    pyScan(e, (i, d) => {
+      if (d !== 0 || cmp) return;
+      for (const op of ['==', '!=', '<=', '>=']) if (e.startsWith(op, i)) { cmp = { i, op }; return true; }
+      if (e[i] === '<' || e[i] === '>') { cmp = { i, op: e[i] }; return true; }
+    });
+    if (cmp) {
+      const a = ev(e.slice(0, cmp.i)), b = ev(e.slice(cmp.i + cmp.op.length));
+      if (cmp.op === '==') return a === b;
+      if (cmp.op === '!=') return a !== b;
+      if (cmp.op === '<') return a < b;
+      if (cmp.op === '<=') return a <= b;
+      if (cmp.op === '>') return a > b;
+      if (cmp.op === '>=') return a >= b;
+    }
+    const sm = e.match(/^(["'])/);
+    if (sm) {
+      const q = sm[1]; let end = -1;
+      for (let i = 1; i < e.length; i++) { if (e[i] === '\\') { i++; continue; } if (e[i] === q) { end = i; break; } }
+      if (end === -1) throw new PyError('SyntaxError', 'unterminated string: text needs a quote mark at both ends');
+      if (end === e.length - 1) return e.slice(1, end).replace(/\\(["'\\n])/g, (_, ch) => ch === 'n' ? '\n' : ch);
+    }
+    if (e[0] === '{' && pyClose(e, 0) === e.length - 1) {
+      const inner = e.slice(1, -1).trim(), obj = {};
+      if (inner) for (const pair of pySplitTop(inner, ',')) {
+        if (!pair) continue;
+        const col = pyScan(pair, (i, d, c) => (c === ':' && d === 0) ? i : undefined);
+        if (col === undefined) throw new PyError('SyntaxError', 'dictionary items look like "label": value');
+        obj[String(ev(pair.slice(0, col)))] = ev(pair.slice(col + 1));
+      }
+      return obj;
+    }
+    if (e[0] === '[' && pyClose(e, 0) === e.length - 1) {
+      const inner = e.slice(1, -1).trim();
+      return inner ? pySplitTop(inner, ',').filter(Boolean).map(ev) : [];
+    }
+    if (/^-?\d+(\.\d+)?$/.test(e)) return Number(e);
+    if (e === 'True') return true;
+    if (e === 'False') return false;
+    if (e === 'None') return null;
+
+    const m = e.match(/^[A-Za-z_]\w*/);
+    if (!m) throw new PyError('SyntaxError', 'invalid syntax');
+    const name = m[0];
+    if (!(name in env)) throw new PyError('NameError', `name '${name}' is not defined`);
+    let v = env[name], p = name.length;
+    while (p < e.length) {
+      while (p < e.length && /\s/.test(e[p])) p++;
+      if (p >= e.length) break;
+      const c = e[p];
+      if (c === '.') {
+        const a = e.slice(p + 1).match(/^[A-Za-z_]\w*/);
+        if (!a) throw new PyError('SyntaxError', 'invalid syntax');
+        v = getattr(v, a[0]); p += 1 + a[0].length;
+      } else if (c === '(') {
+        const q = pyClose(e, p), inner = e.slice(p + 1, q).trim();
+        const args = [], kwargs = Object.create(null);
+        if (inner) for (const part of pySplitTop(inner, ',')) {
+          if (!part) continue;
+          const eq = pyScan(part, (i, d, ch) => (ch === '=' && d === 0 && part[i + 1] !== '=' && !'=!<>'.includes(part[i - 1])) ? i : undefined);
+          if (eq !== undefined) kwargs[part.slice(0, eq).trim()] = ev(part.slice(eq + 1));
+          else args.push(ev(part));
+        }
+        v = call(v, args, kwargs); p = q + 1;
+      } else if (c === '[') {
+        const q = pyClose(e, p), k = ev(e.slice(p + 1, q));
+        if (isPyDict(v)) {
+          if (!Object.prototype.hasOwnProperty.call(v, k)) throw new PyError('KeyError', pyRepr(k));
+          v = v[k];
+        } else if (Array.isArray(v)) {
+          if (typeof k !== 'number' || !Number.isInteger(k)) throw new PyError('TypeError', 'list indices must be integers');
+          const idx = k < 0 ? v.length + k : k;
+          if (idx < 0 || idx >= v.length) throw new PyError('IndexError', 'list index out of range');
+          v = v[idx];
+        } else throw new PyError('TypeError', `'${pyType(v)}' object is not subscriptable`);
+        p = q + 1;
+      } else throw new PyError('SyntaxError', 'invalid syntax');
+    }
+    return v;
+  }
+
+  function stmt(s) {
+    let m;
+    if ((m = s.match(/^import\s+(\w+)$/))) {
+      if (m[1] === 'requests') { env.requests = { __mod: 'requests' }; return; }
+      throw new PyError('ModuleNotFoundError', `No module named '${m[1]}'`);
+    }
+    if ((m = s.match(/^print\s*\((.*)\)$/))) {
+      out.push((m[1].trim() ? pySplitTop(m[1], ',').map(ev) : []).map(pyStr).join(' '));
+      return;
+    }
+    if ((m = s.match(/^([A-Za-z_]\w*)\s*=(?!=)\s*(.*)$/))) {
+      if (!m[2]) throw new PyError('SyntaxError', 'invalid syntax');
+      env[m[1]] = ev(m[2]); return;
+    }
+    ev(s);
+  }
+
+  function collectSub(start, end, parentInd, headerLine, kw) {
+    let j = start;
+    while (j < end && toks[j].ind > parentInd) j++;
+    if (j === start) { line = headerLine; throw new PyError('IndentationError', `expected an indented block after '${kw}' statement on line ${headerLine}`); }
+    return j;
+  }
+  function block(a, b, ind) {
+    let i = a;
+    while (i < b) {
+      const t = toks[i]; line = t.no;
+      if (t.ind !== ind) throw new PyError('IndentationError', t.ind > ind ? 'unexpected indent' : 'unindent does not match outer level');
+      let m;
+      if ((m = t.text.match(/^if\s+(.+):$/))) {
+        const branches = [];
+        let j = collectSub(i + 1, b, ind, t.no, 'if');
+        branches.push({ cond: m[1], start: i + 1, end: j });
+        while (j < b && toks[j].ind === ind) {
+          let em;
+          if ((em = toks[j].text.match(/^elif\s+(.+):$/))) {
+            const nj = collectSub(j + 1, b, ind, toks[j].no, 'elif');
+            branches.push({ cond: em[1], start: j + 1, end: nj }); j = nj;
+          } else if (/^else\s*:$/.test(toks[j].text)) {
+            const nj = collectSub(j + 1, b, ind, toks[j].no, 'else');
+            branches.push({ cond: null, start: j + 1, end: nj }); j = nj; break;
+          } else break;
+        }
+        for (const br of branches) {
+          if (br.cond === null || Boolean(ev(br.cond))) { block(br.start, br.end, toks[br.start].ind); break; }
+        }
+        i = j; continue;
+      }
+      if (/^try\s*:$/.test(t.text)) {
+        const j = collectSub(i + 1, b, ind, t.no, 'try');
+        const h = j < b && toks[j].ind === ind ? toks[j].text.match(/^except(?:\s+(\w+))?\s*:$/) : null;
+        if (!h) throw new PyError('SyntaxError', "expected 'except' block after 'try'");
+        const k = collectSub(j + 1, b, ind, toks[j].no, 'except');
+        try { block(i + 1, j, toks[i + 1].ind); }
+        catch (e) {
+          if (!(e instanceof PyError) || (h[1] && h[1] !== 'Exception' && h[1] !== e.type)) throw e;
+          block(j + 1, k, toks[j + 1].ind);
+        }
+        i = k; continue;
+      }
+      if (/^(if|else|elif|try|except)\b/.test(t.text)) throw new PyError('SyntaxError', "expected ':' at the end of the line");
+      stmt(t.text); i++;
+    }
+  }
+
+  try { block(0, toks.length, toks.length ? toks[0].ind : 0); }
+  catch (e) { if (!(e instanceof PyError)) throw e; return { out, reqs, env, error: { type: e.type, msg: e.message, line } }; }
+  return { out, reqs, env, error: null };
+}
+
+/* ---------- Scene 1 exact custom checkers ---------- */
+function checkImportLine(raw) {
+  const v = raw.trim().replace(/\s+/g, ' ');
+  if (v === 'import requests') return ok('Lumi wakes up and zooms down beside Tara! Your program now has the <code>requests</code> library.');
+  if (v === 'requests') return no('Just the name is not enough. Use the word that brings a library in: <code>import</code>.', 'SyntaxError: invalid syntax');
+  if (v === 'import') return no("Good start! Now add the library's name after <code>import</code>.", 'SyntaxError: invalid syntax');
+  let m;
+  if ((m = v.match(/^import (\w+)$/i)) && !/^import /.test(v)) return no('Python is picky: <code>import</code> is written in small letters.', 'SyntaxError: invalid syntax');
+  if ((m = v.match(/^import (\w+)$/))) {
+    const mod = m[1], e = `ModuleNotFoundError: No module named '${mod}'`;
+    if (mod === 'request') return no('Almost! Lumi carries many requests, so the name ends with an <b>s</b>.', e);
+    return no(`Python has no library called "${esc(mod)}". Lumi's library is called <code>requests</code>.`, e);
+  }
+  return no("Write <code>import</code>, a space, then the library's name.", 'SyntaxError: invalid syntax');
+}
+function checkAddressLine(raw) {
+  const v = raw.trim(), eq = v.match(/^([A-Za-z_]\w*)\s*=\s*(.*)$/);
+  if (!eq) return no('Save the address in a name like this: <code>sky_book = "..."</code>', 'SyntaxError: invalid syntax');
+  const name = eq[1], rhs = eq[2].trim();
+  if (name !== 'sky_book') return no(`Use the name <code>sky_book</code>, not <code>${esc(name)}</code>.`);
+  if (!rhs) return no('Put the address after the equals sign, inside quote marks.', 'SyntaxError: invalid syntax');
+  const hasQ = (rhs.startsWith('"') && rhs.endsWith('"')) || (rhs.startsWith("'") && rhs.endsWith("'"));
+  if (!hasQ || rhs.length < 2) return no('An address is text, so it goes inside quote marks.', 'SyntaxError: invalid syntax');
+  if (rhs.slice(1, -1).includes(rhs[0])) return no('Check your quote marks at the start and end of the address.', 'SyntaxError: invalid syntax');
+  const addr = rhs.slice(1, -1);
+  if (addr.startsWith('http://')) return no('Every address starts with <code>https://</code> (with the <b>s</b>).');
+  if (!addr.startsWith('https://')) return no('Every address starts with <code>https://</code>.');
+  const rest = addr.slice('https://'.length);
+  if (rest === 'skybook.mountain' || rest === 'skybook.mountain/') return no('Lumi knows the book, but not the page! Add <code>/rain</code>.');
+  if (!rest.startsWith('skybook.mountain')) return no("Check Arun's tag for where the Sky Book lives: <code>skybook.mountain</code>.");
+  if (addr !== 'https://skybook.mountain/rain') return no("Check Arun's tag: book is <code>skybook.mountain</code> and the rain page is <code>/rain</code>.");
+  return ok('Lumi reads the tag and nods. She knows exactly where to fly!');
+}
+function checkSendLine(raw) {
+  const v = raw.trim(), callOnly = v.match(/^requests\.(\w+)\s*\((.*)\)$/);
+  if (callOnly) {
+    if (callOnly[1] !== 'get') return no(`Lumi does not know how to '${esc(callOnly[1])}'. Use <code>get</code> to go and get an answer.`, `AttributeError: module 'requests' has no attribute '${callOnly[1]}'`);
+    return no('Catch what Lumi brings back! Start with <code>response = ...</code>');
+  }
+  const m = v.match(/^([A-Za-z_]\w*)\s*=\s*(.*)$/);
+  if (!m) return no('Send Lumi and catch the reply: <code>response = requests.get(sky_book)</code>', 'SyntaxError: invalid syntax');
+  const target = m[1], rcall = m[2].trim().match(/^(\w+)\.(\w+)\s*\((.*)\)$/);
+  if (!rcall) return no('Ask Lumi to get the answer with <code>requests.get(sky_book)</code>.', 'SyntaxError: invalid syntax');
+  const lib = rcall[1], meth = rcall[2], arg = rcall[3].trim();
+  if (lib === 'request') return no("Almost! Lumi's library has an <b>s</b> at the end: <code>requests</code>.", "NameError: name 'request' is not defined");
+  if (lib !== 'requests') return no(`Python doesn't know "${esc(lib)}". Lumi's library is <code>requests</code>.`, `NameError: name '${lib}' is not defined`);
+  if (meth !== 'get') return no(`Lumi does not know how to '${esc(meth)}'. Use <code>get</code> to go and get an answer.`, `AttributeError: module 'requests' has no attribute '${meth}'`);
+  if (!arg) return no('Tell Lumi where to fly by putting <code>sky_book</code> inside the brackets.', "TypeError: get() missing 1 required argument: 'url'");
+  if (arg === '"sky_book"' || arg === "'sky_book'") return no("Don't put quote marks around <code>sky_book</code> — it's the name holding the address!", "ConnectionError: Lumi could not find 'sky_book'");
+  if (arg !== 'sky_book') return no('Put the saved address name <code>sky_book</code> inside the brackets.');
+  if (target !== 'response') return no(`Save the reply in <code>response</code>, not <code>${esc(target)}</code>.`);
+  return ok('Whoosh! Lumi flew through the storm with your request and brought back the response.');
+}
+function checkPrintLine(raw) {
+  const v = raw.trim();
+  if (v === 'response.text' || v === 'response') return no('Lumi came back with the response, but nobody read it. Use <code>print( )</code> to show it on screen.');
+  const m = v.match(/^print\s*\((.*)\)$/);
+  if (!m) {
+    if (/^Print\s*\(/.test(v)) return no('Python is picky: <code>print</code> is written in small letters.', "NameError: name 'Print' is not defined");
+    return no('Lumi came back with the response, but nobody read it. Use <code>print(response.text)</code>.');
+  }
+  const arg = m[1].trim();
+  if (!arg) return no('Put <code>response.text</code> inside the brackets of <code>print( )</code>.');
+  if (arg === 'response') return no("That shows the outside of Lumi's note, not the words! Print <code>response.text</code>.");
+  if (arg === '"response.text"' || arg === "'response.text'") return no('Remove the quote marks so Python reads the words inside <code>response.text</code>.');
+  if (arg.startsWith('response.') && arg.slice(9) !== 'text') {
+    const a = arg.slice(9);
+    return no(`Arun's words live in <code>response.text</code>, not <code>response.${esc(a)}</code>.`, `AttributeError: 'Response' object has no attribute '${a}'`);
+  }
+  if (arg !== 'response.text') return no('Put <code>response.text</code> inside <code>print( )</code>.');
+  return ok("Tara reads Arun's answer on screen — your Python program sent a request and read the response!");
+}
+
+/* ---------- scene registry & state ---------- */
+const SCENES = [
+  { id: 1, short: '1. Ask', title: 'Asking and answering' },
+  { id: 2, short: '2. Status', title: 'When the Sky Book says no' },
+  { id: 3, short: '3. HTTPS', title: 'Secrets in the storm' },
+  { id: 4, short: '4. API & JSON', title: 'Too messy for code' },
+  { id: 5, short: '5. POST', title: 'Sending a message back' }
+];
+
+const S = {
+  scene: 1,
+  completed: {},
+  showHttp: false,
+  trips: [],
+  named: false,
+  busy: false,
+  // per-scene state
+  s1: { phase: 'intro', page: 0, meet: 0, walked: false, status: '' },
+  s2: { phase: 'story', tried: {} },
+  s3: { phase: 'story', triedOpen: false, triedSealed: false },
+  s4: { phase: 'story', sawHuman: false, sawJson: false },
+  s5: { phase: 'story', triedGet: false, triedPost: false, rainDone: false },
+  py: { i: 0, fails: 0, hints: 0, lastErr: '', lastMsg: '', lastKind: '' }
+};
+
+function renderNav() {
+  const cur = SCENES.find(sc => sc.id === S.scene);
+  $('#sceneLabel').textContent = `Scene ${S.scene} of 5 · ${cur.title}`;
+  $('#sceneNav').innerHTML = SCENES.map(sc =>
+    `<button type="button" class="step-btn ${S.scene === sc.id ? 'active' : ''} ${S.completed[sc.id] ? 'done' : ''}" data-sc="${sc.id}">${esc(sc.short)}</button>`
+  ).join('');
+  document.querySelectorAll('.step-btn').forEach(b => {
+    b.onclick = () => { if (!S.busy) goScene(+b.dataset.sc); };
+  });
+}
+
+function renderNotes() {
+  const canToggle = S.named || S.scene >= 2;
+  $('#httpToggle').hidden = !canToggle;
+  $('#httpToggle').textContent = S.showHttp ? 'Show story notes' : 'Show HTTP view';
+  $('#notesTitle').textContent = S.showHttp ? 'HTTP requests & responses' : 'Notes Lumi carried';
+
+  const box = $('#notes');
+  if (!S.trips.length) { box.innerHTML = '<p class="dim">No notes yet.</p>'; return; }
+
+  if (S.showHttp) {
+    box.innerHTML = S.trips.slice().reverse().map(t => {
+      const m = (t.method || 'GET').toUpperCase();
+      const mCls = m === 'POST' ? 'method-post' : 'method-get';
+      const urlStr = t.url || t.q;
+      const hasScheme = /^https?:\/\//.test(String(urlStr));
+      const isHttps = String(urlStr).startsWith('https://');
+      const lockBadge = hasScheme ? `<span class="badge ${isHttps ? 'badge-lock' : 'badge-open'}">${isHttps ? 'HTTPS sealed' : 'HTTP open'}</span>` : '';
+      const st = t.status;
+      const stBadge = st != null ? `<span class="badge badge-${st === 200 || st === 201 ? st : 404}">${st}</span>` : '';
+      const bodyStr = t.body ? `<div class="body-preview">Body: ${esc(t.body)}</div>` : '';
+      const respStr = t.a ? `<div class="body-preview">${esc(t.a)}</div>` : '<span class="waiting dots">waiting</span>';
+      return `<div class="trip">
+        <div class="http-line"><span class="badge ${mCls}">${m}</span>${lockBadge} ${esc(urlStr)}${bodyStr}</div>
+        <div class="http-line">${stBadge}${respStr}</div>
+      </div>`;
+    }).join('');
+    return;
+  }
+
+  const qLabel = S.named ? 'Request' : "Tara's note";
+  const aLabel = S.named ? 'Response' : "Arun's note";
+  box.innerHTML = S.trips.slice().reverse().map(t => `
+    <div class="trip">
+      <div class="row q"><span class="who">${qLabel}</span><span>${esc(t.q)}</span></div>
+      <div class="arrow">Lumi carried it over, and back ↓</div>
+      <div class="row a"><span class="who">${aLabel}</span><span>${t.a ? esc(t.a) : '<span class="waiting dots">waiting</span>'}</span></div>
+    </div>`).join('');
+}
+
+$('#httpToggle').onclick = () => { S.showHttp = !S.showHttp; renderNotes(); };
+
+function logTrip({ method = 'GET', url = '', q, a = null, status = null, body = null }) {
+  const t = { method, url, q, a, status, body };
+  S.trips.push(t);
+  renderNotes();
+  return t;
+}
+
+function resetPy() { S.py = { i: 0, fails: 0, hints: 0, lastErr: '', lastMsg: '', lastKind: '' }; }
+function markDone(id) { S.completed[id] = true; renderNav(); }
+
+function goScene(id) {
+  S.scene = id;
+  resetPy();
+  clearBubbles();
+  if (id >= 2) { S.named = true; S.showHttp = true; showLumi(true); }
+  if (id === 1) {
+    S.s1 = { phase: 'intro', page: 0, meet: 0, walked: false, status: '' };
+    setStage({ roadsOn: S.named });
+    if (S.named) showLumi(true); else hideLumi();
+  } else if (id === 2) {
+    S.s2 = { phase: 'story', tried: {} };
+    setStage({ roadsOn: true, goLbl: 'GET /... →', backLbl: '← 200 or 404' });
+  } else if (id === 3) {
+    S.s3 = { phase: 'story', triedOpen: false, triedSealed: false };
+    setStage({ crowOn: true, roadsOn: true, goLbl: 'GET (sealed?) →', backLbl: '← response' });
+  } else if (id === 4) {
+    S.s4 = { phase: 'story', sawHuman: false, sawJson: false };
+    setStage({ apiOn: true, roadsOn: true, goLbl: 'GET /api/rain →', backLbl: '← JSON' });
+  } else if (id === 5) {
+    S.s5.phase = 'story';
+    setStage({ apiOn: true, roadsOn: true, rainOn: S.s5.rainDone, goLbl: 'POST + JSON →', backLbl: '← 201 Created' });
+  }
+  renderNav(); renderNotes(); render();
+  window.scrollTo({ top: 0, behavior: REDUCE ? 'auto' : 'smooth' });
+}
+
+/* ---------- reusable line-by-line Python runner ---------- */
+function renderPyChallenge({ kicker, title, introHtml = '', prefix = '', steps, nextScene, nextLabel, endHtml, onDoneAll }) {
+  steps.forEach(st => { if (S.py.i === 0) st.written = null; });
+  const el = $('#story');
+  el.innerHTML = `<p class="kicker">${kicker}</p><h2>${title}</h2>${introHtml}
+    <pre class="codebox" id="codeSoFar"></pre>
+    <div id="lastOk"></div>
+    <div class="stepbox" id="stepBox"></div>
+    <div id="pyEnd"></div>`;
+
+  function drawCode() {
+    const i = S.py.i;
+    const pre = prefix ? `<span class="cm"># Already set up for you</span>\n${esc(prefix)}\n\n` : '';
+    const done = steps.slice(0, i).map(s => `<span class="cm">${esc(s.comment)}</span>\n${esc(s.written)}`);
+    const cur = i < steps.length ? [`<span class="cm">${esc(steps[i].comment)}</span>\n<span class="slot">▌ your line goes here</span>`] : [];
+    $('#codeSoFar').innerHTML = pre + done.concat(cur).join('\n\n');
+  }
+  function drawFeedback() {
+    const msgEl = $('#stepMsg');
+    if (!msgEl) return;
+    if (!S.py.lastMsg) { msgEl.innerHTML = ''; return; }
+    const errHtml = S.py.lastErr ? `<div class="console"><span class="e">${esc(S.py.lastErr)}</span></div>` : '';
+    msgEl.innerHTML = `${errHtml}<div class="${S.py.lastKind === 'good' ? 'said good' : 'said wrong'}">${S.py.lastMsg}</div>`;
+  }
+  function drawHints() {
+    const box = $('#hintBox');
+    if (!box || S.py.i >= steps.length) return;
+    box.innerHTML = steps[S.py.i].hints.slice(0, S.py.hints)
+      .map((h, k) => `<div class="hintline"><b>Hint ${k + 1}:</b> ${h}</div>`).join('');
+  }
+  function drawStep(finalOut = '') {
+    drawCode();
+    const box = $('#stepBox');
+    if (S.py.i >= steps.length) {
+      box.innerHTML = '';
+      markDone(S.scene);
+      $('#lastOk').innerHTML = (finalOut ? `<div class="console">${esc(finalOut)}</div>` : '') +
+        (S.py.lastMsg ? `<div class="said good">${S.py.lastMsg}</div>` : '');
+      $('#pyEnd').innerHTML = `${endHtml}
+        <div>
+          ${nextScene ? `<button id="nextSc">${esc(nextLabel)}</button>` : ''}
+          <button class="soft" id="replaySc">${nextScene ? 'Replay this scene' : 'Replay from Scene 1'}</button>
+        </div>`;
+      if (nextScene) $('#nextSc').onclick = () => goScene(nextScene);
+      $('#replaySc').onclick = () => {
+        if (!nextScene) {
+          S.completed = {}; S.trips = []; S.named = false; S.showHttp = false;
+          ORDERS.length = 0; S.s5.rainDone = false;
+          goScene(1);
+        } else goScene(S.scene);
+      };
+      if (onDoneAll) onDoneAll();
+      return;
+    }
+    const st = steps[S.py.i];
+    const editor = st.multi
+      ? `<textarea id="lineIn" rows="${st.rows || 4}" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="${esc(st.placeholder || 'write your Python lines here')}"></textarea>`
+      : `<input id="lineIn" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="${esc(st.placeholder || 'write your line here')}">`;
+    box.innerHTML = `<div class="steplabel">LINE ${S.py.i + 1} OF ${steps.length} · ${esc(st.title).toUpperCase()}</div>
+      ${st.teach}
+      <p><b>${st.ask}</b></p>
+      ${editor}
+      <div>
+        <button id="check">${esc(st.btn || 'Run')}</button>
+        <button class="soft" id="hint" ${S.py.fails >= 1 ? '' : 'hidden'}>Hint</button>
+        <button class="soft" id="fill" ${S.py.fails >= 2 ? '' : 'hidden'}>Fill it in for me</button>
+      </div>
+      <div id="stepMsg"></div>
+      <div id="hintBox"></div>`;
+    drawFeedback(); drawHints();
+
+    const inp = $('#lineIn');
+    inp.addEventListener('keydown', e => {
+      if (!st.multi && e.key === 'Enter') { e.preventDefault(); runStep(); }
+      if (st.multi && e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); runStep(); }
+      if (st.multi && e.key === 'Tab') {
+        e.preventDefault();
+        const a = inp.selectionStart, b = inp.selectionEnd;
+        inp.value = inp.value.slice(0, a) + '    ' + inp.value.slice(b);
+        inp.selectionStart = inp.selectionEnd = a + 4;
+      }
+    });
+    $('#check').onclick = runStep;
+    $('#hint').onclick = () => {
+      S.py.hints = Math.min(st.hints.length, S.py.hints + 1);
+      drawHints();
+      inp.focus({ preventScroll: true });
+    };
+    $('#fill').onclick = () => { inp.value = st.answer; inp.focus({ preventScroll: true }); };
+    inp.focus({ preventScroll: true });
+  }
+
+  async function runStep() {
+    if (S.busy) return;
+    const st = steps[S.py.i];
+    const v = st.multi ? $('#lineIn').value.trimEnd() : $('#lineIn').value.trim();
+    if (!v.trim()) {
+      S.py.lastErr = ''; S.py.lastMsg = 'Write your code first.'; S.py.lastKind = 'wrong';
+      drawFeedback(); return;
+    }
+    let res, pyRes = null;
+    if (st.customCheck) {
+      res = st.check(v);
+    } else {
+      const prior = steps.slice(0, S.py.i).map(s => s.comment + '\n' + s.written).join('\n\n');
+      const fullCode = [prefix, prior, v].filter(Boolean).join('\n\n');
+      pyRes = runPy(fullCode, skyServer);
+      res = st.check(v, pyRes);
+    }
+    if (!res.ok) {
+      S.py.fails++;
+      S.py.lastErr = res.err || ''; S.py.lastMsg = res.msg; S.py.lastKind = 'wrong';
+      drawFeedback();
+      $('#hint').hidden = S.py.fails < 1;
+      $('#fill').hidden = S.py.fails < 2;
+      if (st.onFail) await st.onFail(v, pyRes);
+      return;
+    }
+    S.busy = true;
+    st.written = v;
+    $('#check').disabled = true; $('#lineIn').disabled = true;
+    $('#hint').hidden = true; $('#fill').hidden = true;
+    S.py.lastErr = ''; S.py.lastMsg = res.msg; S.py.lastKind = 'good';
+    drawFeedback();
+    if (st.done) await st.done(pyRes);
+    S.busy = false;
+    S.py.i++; S.py.fails = 0; S.py.hints = 0;
+    $('#lastOk').innerHTML = `<div class="said good">${S.py.lastMsg}</div>`;
+    const finalOut = st.finalOutput ? st.finalOutput(pyRes) : (pyRes && pyRes.out.length ? pyRes.out.join('\n') : '');
+    if (S.py.i < steps.length) { S.py.lastMsg = ''; S.py.lastErr = ''; S.py.lastKind = ''; }
+    drawStep(finalOut);
+  }
+  drawStep();
+}
+
+/* ---------- SCENE 1: Asking and answering ---------- */
+const INTRO = [
+  { t: 'Two friends, two worlds', p: [
+    'Tara and Arun are best friends.',
+    'One night, a huge storm split their world in two. Now a wall of storm clouds stands between them. Nobody can cross it.'] },
+  { t: 'The dry Valley', p: [
+    'Tara lives in the Valley. It has not rained for months. The fields are dry and cracked.',
+    'The farmers keep asking: <i>When will the rain come? What can we plant? Is there any food?</i> Nobody in the Valley knows.'] },
+  { t: 'The Sky Book', p: [
+    'Arun lives on the Mountain, close to the sky. He keeps the <b>Sky Book</b>. It knows everything the sky knows: rain, seeds, rivers, grain.',
+    'Arun has the answers. But he is on the other side of the storm.'] },
+  { t: 'Lumi', p: [
+    'Tara is never alone. Her littlest friend is <b>Lumi</b>, a tiny glowing sky sprite who lives in her window.',
+    'Lumi is small and quick. Lumi can fly to places where people cannot go.'] }
+];
+const QUESTIONS = [
+  { q: 'When will the rain come?', path: '/rain', a: PLAIN_PAGES['/rain'], react: 'Three days! We can hold on until then.' },
+  { q: 'What should we plant?', path: '/seeds', a: PLAIN_PAGES['/seeds'], react: "Millet! I'll tell all the farmers." },
+  { q: 'Do you have any grain to spare?', path: '/grain', a: PLAIN_PAGES['/grain'], react: 'Ten bags! Thank you, Arun!' }
+];
+
+const S1_STEPS = [
+  {
+    title: 'Call Lumi', comment: '# Tara calls Lumi', answer: 'import requests', btn: 'Call Lumi',
+    placeholder: 'write your line here', customCheck: true,
+    teach: `<p>Tara did not fly through the storm herself. She asked Lumi for help.</p>
+      <p>Python programs do the same. Python has ready-made helpers written by other people, and a box of these helpers is called a <b>library</b>.</p>
+      <p>To bring a library into your program, you write the word <code>import</code>, then the library's name. Lumi's library is called <code>requests</code>, because it carries requests.</p>`,
+    ask: 'How would Tara call Lumi for help in Python?',
+    hints: ['The word that brings a library into your program is <code>import</code>.', 'Write <code>import</code>, a space, then <code>requests</code>.'],
+    check: checkImportLine,
+    done: async () => { spinLumi(); clearBubbles(); bubble('lumi', '✦ ready! ✦'); }
+  },
+  {
+    title: 'Tell Lumi where to fly', comment: '# Where Arun keeps the answer about rain', answer: 'sky_book = "https://skybook.mountain/rain"', btn: 'Save the address',
+    placeholder: 'sky_book = "..."', customCheck: true,
+    teach: `<p>Where should Lumi fly? Arun tied a little tag to Lumi's wing:</p>
+      <div class="tagcard">
+        <div><span>The Sky Book is at</span><b>skybook.mountain</b></div>
+        <div><span>The page about rain is</span><b>rain</b></div>
+      </div>
+      <p>An address starts with <code>https://</code>, then the place, then <code>/</code> and the page. Because an address is text, it goes inside quote marks.</p>
+      <div class="example"><b>Example:</b> a cat page at <code>storybook.home</code> would be written as:<br><code>book = "https://storybook.home/cats"</code></div>`,
+    ask: 'Write the line that saves the rain page address in <code>sky_book</code>.',
+    hints: ['Start with <code>sky_book = "https://</code>', 'Add the place and the page, then close the quotes: <code>sky_book = "https://skybook.mountain/rain"</code>'],
+    check: checkAddressLine,
+    done: async () => { clearBubbles(); bubble('lumi', 'skybook.mountain/rain... got it! ✦'); }
+  },
+  {
+    title: 'Send Lumi', comment: '# Lumi flies there with the request, and back with the response', answer: 'response = requests.get(sky_book)', btn: 'Send Lumi',
+    placeholder: 'response = ...', customCheck: true,
+    teach: `<p><code>requests</code> is Lumi, and <code>get</code> means <i>"go and get an answer"</i>.</p>
+      <p>Put the address name inside the brackets of <code>requests.get( )</code>, and catch what comes back in <code>response</code>.</p>`,
+    ask: 'Write the line that sends Lumi to <code>sky_book</code> and saves the reply in <code>response</code>.',
+    hints: ['<code>requests.get(sky_book)</code> tells Lumi where to go.', 'Catch what comes back: <code>response = requests.get(sky_book)</code>'],
+    check: checkSendLine,
+    done: async () => {
+      const answer = PLAIN_PAGES['/rain'];
+      const trip = logTrip({ method: 'GET', url: 'https://skybook.mountain/rain', q: 'requests.get(sky_book)', status: 200 });
+      await flyRoundTrip({ sealed: true, arunSays: 'A request from Python! Checking the Sky Book...', arunDone: `"${esc(answer)}"`, speed: 1500 });
+      trip.a = answer; renderNotes();
+    }
+  },
+  {
+    title: "Read Arun's answer", comment: "# Tara reads Arun's note", answer: 'print(response.text)', btn: 'Run',
+    placeholder: 'print(...)', customCheck: true,
+    teach: `<p>Lumi is back with Arun's response! The words inside the note live in <code>response.text</code>.</p>
+      <p>Use <code>print( )</code> to show them on screen.</p>`,
+    ask: "Write the line that prints Arun's answer.",
+    hints: ['<code>print( )</code> shows things on screen.', 'Put <code>response.text</code> inside the brackets: <code>print(response.text)</code>'],
+    check: checkPrintLine,
+    finalOutput: () => PLAIN_PAGES['/rain'],
+    done: async () => { clearBubbles(); bubble('tara', `"${esc(PLAIN_PAGES['/rain'])}" The farmers cheer!`); }
+  }
+];
+
+function renderScene1() {
+  const s = S.s1, el = $('#story');
+  if (s.phase === 'python') {
+    renderPyChallenge({
+      kicker: 'SCENE 1 · IN PYTHON', title: 'Python can be Tara',
+      introHtml: `<div class="map-list">
+        <div><span class="from">Tara</span><span>your Python program</span></div>
+        <div><span class="from">Lumi</span><span><code>requests</code>, a helper that carries messages</span></div>
+        <div><span class="from">the note going out</span><span>the request</span></div>
+        <div><span class="from">Arun's answer</span><span>the response</span></div>
+      </div>`,
+      steps: S1_STEPS,
+      nextScene: 2, nextLabel: 'Next: Scene 2 · When the Sky Book says no →',
+      endHtml: `<div class="reveal" style="border-color:var(--ok)">
+        <div class="tag" style="color:var(--ok)">Scene 1 complete</div>
+        <p style="margin:6px 0 0">Tara looks closely at the end of her address: <code>.../rain</code>.</p>
+        <p style="margin:6px 0 0"><i>"Wait... can I ask the Sky Book anything?"</i></p>
+      </div>`
+    });
+    return;
+  }
+  if (s.phase === 'name') {
+    el.innerHTML = `<p class="kicker">SCENE 1 · THE NAMES</p><h2>These notes have names</h2>
+      <div class="reveal">
+        <div class="tag">You just did this</div>
+        <p style="margin-top:6px">The note that goes out <b>to ask</b> is a <span class="word">request</span>. Tara is the <b>client</b> (the one who asks).</p>
+        <p>The note that comes back <b>with the answer</b> is a <span class="word resp">response</span>. Arun is the <b>server</b> (the one who answers).</p>
+        <p class="hint" style="margin:0">The right panel now has a <b>Show HTTP view</b> button if you want to peek inside the envelopes.</p>
+      </div>
+      <p>Every day when you open a weather app, your phone is Tara sending a <span class="word">request</span> across the internet, and a weather server is Arun sending back a <span class="word resp">response</span>.</p>
+      <button id="go">See it in Python</button>`;
+    $('#go').onclick = () => { s.phase = 'python'; resetPy(); clearBubbles(); render(); };
+    return;
+  }
+  if (s.phase === 'ask') {
+    const n = S.trips.filter(t => t.a).length;
+    el.innerHTML = `<p class="kicker">SCENE 1 · ASK</p><h2>Send a note with Lumi</h2>
+      <p>${n === 0 ? 'Pick a question for Lumi to carry to Arun.' : n === 1 ? 'It worked! Send one more note.' : 'Send another, or learn what these notes are called.'}</p>
+      ${QUESTIONS.map((q, k) => `<button class="card ${S.trips.some(t => t.q === q.q) ? 'used' : ''}" data-k="${k}" ${S.busy ? 'disabled' : ''}>“${esc(q.q)}”</button>`).join('')}
+      <p class="${S.busy ? 'waiting' : ''}" style="margin-top:12px">${s.status || ''}</p>
+      ${n >= 2 && !S.busy ? '<button id="go">What are these notes called?</button>' : ''}`;
+    el.querySelectorAll('[data-k]').forEach(b => b.onclick = () => askNote(+b.dataset.k));
+    if ($('#go')) $('#go').onclick = () => {
+      s.phase = 'name'; S.named = true; s.status = '';
+      setStage({ roadsOn: true }); renderNotes(); render();
+    };
+    return;
+  }
+  if (s.phase === 'meet') {
+    const m = s.meet;
+    el.innerHTML = `<p class="kicker">SCENE 1 · TRY IT</p><h2>Tara needs answers</h2>
+      <p>The farmers are waiting. How can Tara reach Arun?</p>
+      ${m === 0 ? '<button id="shout">Shout to Arun</button>' : ''}
+      ${m >= 2 ? '<div class="said wrong">Tara shouts: <i>"ARUN!"</i> Only thunder answers.</div>' : ''}
+      ${m === 2 ? `<p style="margin-top:10px"><b>Tara thinks hard. How can she reach Arun?</b></p>
+        ${s.walked ? '<div class="said wrong">Tara steps into the storm. <i>Whoosh!</i> The wind pushes her right back.</div>' : '<button class="soft" id="walk">Walk through the storm</button>'}
+        <button class="soft" id="send">Send Lumi</button>` : ''}
+      ${m >= 3 ? '<div class="said good">Tara\'s eyes light up: <i>"Lumi! You are small enough to fly through the storm! Go to Arun!"</i></div>' : ''}
+      ${m === 3 ? '<p class="waiting"><span class="dots">Lumi is flying through the storm</span></p>' : ''}
+      ${m >= 4 ? `<div class="said wrong">Arun scratched his head: <i>"Lumi! ...but what does she need?"</i> Lumi flew home empty-handed.</div>
+        <div class="said good">Tara laughs: <i>"I have to <b>write my question on a note</b>!"</i></div>
+        <button id="go">Write a note</button>` : ''}`;
+    if ($('#shout')) $('#shout').onclick = doShout;
+    if ($('#walk')) $('#walk').onclick = doWalk;
+    if ($('#send')) $('#send').onclick = doSendEmpty;
+    if ($('#go')) $('#go').onclick = () => { s.phase = 'ask'; clearBubbles(); render(); };
+    return;
+  }
+  const pg = INTRO[s.page];
+  el.innerHTML = `<p class="kicker">SCENE 1 · ${s.page + 1} / ${INTRO.length}</p><h2>${pg.t}</h2>
+    ${pg.p.map(x => `<p>${x}</p>`).join('')}
+    <button id="go">${s.page < INTRO.length - 1 ? 'Next' : 'Help Tara'}</button>`;
+  $('#go').onclick = () => { if (s.page < INTRO.length - 1) s.page++; else s.phase = 'meet'; render(); };
+  if (s.page === 2) { book.classList.add('open'); setTimeout(() => book.classList.remove('open'), 1400); }
+  if (s.page === 3 && lumi.style.opacity !== '1') {
+    lumi.style.opacity = '1'; moveLumi(72, 176, HOME.x, HOME.y, 1000).then(spinLumi);
+  }
+}
+async function doShout() {
+  if (S.s1.meet !== 0) return;
+  S.s1.meet = 1; render(); bubble('tara', '"ARUN! Can you hear me?"');
+  await sleep(900); bubble('arun', '<i>(hears only thunder)</i>');
+  await sleep(700); S.s1.meet = 2; render();
+}
+async function doWalk() {
+  if (S.s1.meet !== 2 || S.s1.walked) return;
+  clearBubbles(); taraFig.style.transition = 'transform .45s'; taraFig.style.transform = 'translateX(38px)';
+  await sleep(500); taraFig.style.transform = 'translateX(0)';
+  bubble('tara', '"Whoa! The wind pushed me back!"'); S.s1.walked = true; render();
+}
+async function doSendEmpty() {
+  if (S.s1.meet !== 2) return;
+  S.s1.meet = 3; render(); clearBubbles();
+  bubble('tara', '"Lumi! You are small enough to fly through the storm! Go to Arun!"');
+  await fly(goPath, 1600); bubble('arun', '"Lumi! Did Tara send you? ...but what does she need?"');
+  await sleep(1200); await fly(backPath, 1500); putLumi(HOME.x, HOME.y);
+  bubble('lumi', '(empty hands)'); S.s1.meet = 4; render();
+}
+async function askNote(k) {
+  if (S.busy) return;
+  const Q = QUESTIONS[k]; S.busy = true;
+  const trip = logTrip({ method: 'GET', url: 'https://skybook.mountain' + Q.path, q: Q.q, status: 200 });
+  S.s1.status = '<span class="dots">Lumi is carrying your note</span>'; render();
+  await flyRoundTrip({ sealed: true, arunSays: 'Let me check the Sky Book...', arunDone: `"${esc(Q.a)}"`, speed: 1500 });
+  trip.a = Q.a; bubble('tara', `"${esc(Q.react)}"`);
+  S.busy = false; S.s1.status = `<b>Lumi is back!</b> “${esc(Q.a)}”`; render(); renderNotes();
+}
+
+/* ---------- SCENE 2: Status codes (200 / 404 + if/else) ---------- */
+function renderScene2() {
+  const s = S.s2;
+  if (s.phase === 'python') {
+    const steps = [
+      {
+        title: 'Ask for a missing page', comment: '# Ask for /water (does the Sky Book have it?)',
+        answer: 'response = requests.get("https://skybook.mountain/water")', btn: 'Send Lumi',
+        placeholder: 'response = requests.get(...)',
+        teach: `<p>Ask Arun for the <code>/water</code> page and save the reply in <code>response</code>.</p>`,
+        ask: 'Send a GET request to <code>https://skybook.mountain/water</code>.',
+        hints: ['Use <code>response = requests.get("...")</code>', 'Write <code>response = requests.get("https://skybook.mountain/water")</code>'],
+        check: (v, r) => {
+          if (r.error) return no('Check your quotes and spelling.', errText(r));
+          if (!r.reqs.length) return no('Send the request with <code>requests.get(...)</code>.');
+          const last = r.reqs[r.reqs.length - 1];
+          if (!last.url.endsWith('/water')) return no('Ask for the <code>/water</code> page so we can see what happens when it is missing.');
+          if (!/^response\s*=/.test(v)) return no('Save the reply in <code>response = ...</code>');
+          return ok('Lumi made the trip safely — now let\'s check the stamp Arun put on the envelope!');
+        },
+        done: async r => {
+          const last = r.reqs[r.reqs.length - 1];
+          const trip = logTrip({ method: 'GET', url: last.url, q: 'GET /water', status: last.res.status_code });
+          await flyRoundTrip({ sealed: true, arunSays: 'Looking for /water...', arunDone: 'No page here! Stamping 404.', speed: 1200 });
+          trip.a = last.res.text; renderNotes();
+        }
+      },
+      {
+        title: 'Read the status stamp', comment: '# Print the 3-digit status code',
+        answer: 'print(response.status_code)', btn: 'Check stamp',
+        placeholder: 'print(...)',
+        teach: `<p>Every HTTP response carries a 3-digit stamp in <code>response.status_code</code>: <code>200</code> means OK, and <code>404</code> means Not Found.</p>`,
+        ask: 'Print <code>response.status_code</code> to see what Arun stamped.',
+        hints: ['Put <code>response.status_code</code> inside <code>print( )</code>.'],
+        check: (v, r) => {
+          if (r.error) return no('Check the spelling: <code>response.status_code</code>.', errText(r));
+          if (!r.out.includes('404')) return no('Print <code>response.status_code</code> to see <code>404</code>.');
+          return ok('It printed <b>404</b>! Lumi didn\'t crash — the Sky Book politely said "no such page."');
+        }
+      },
+      {
+        title: 'Handle both cases safely', comment: '# Check the status code before reading the note',
+        multi: true, rows: 4, btn: 'Run check',
+        placeholder: 'if response.status_code == 200:\n    print(response.text)\nelse:\n    print("Page not found!")',
+        answer: 'if response.status_code == 200:\n    print(response.text)\nelse:\n    print("Page not found!")',
+        teach: `<p>Before reading a note, real programs check if <code>status_code == 200</code>. Notice the <b>two</b> equals signs (<code>==</code>) for comparing, and the colon (<code>:</code>) + 4 spaces inside <code>if</code> and <code>else</code>.</p>`,
+        ask: 'Write an <code>if</code> / <code>else</code> that prints <code>response.text</code> if the status is <code>200</code>, or <code>"Page not found!"</code> otherwise.',
+        hints: [
+          'Start with <code>if response.status_code == 200:</code>',
+          'Indent 4 spaces: <code>print(response.text)</code>, then <code>else:</code> and <code>print("Page not found!")</code>.'
+        ],
+        check: (v, r) => {
+          if (r.error) return no('Check your colon <code>:</code>, <code>==</code>, and 4-space indentation.', errText(r));
+          if (!v.includes('if ') || !v.includes('else')) return no('Include both an <code>if</code> branch and an <code>else:</code> branch.');
+          if (!v.includes('200')) return no('Check <code>if response.status_code == 200:</code>');
+          const lastOut = r.out[r.out.length - 1];
+          if (!lastOut || lastOut === '404') return no('Inside <code>else:</code>, print a friendly message like <code>"Page not found!"</code>.');
+          return ok(`Because the code was 404, Python skipped the first line and ran <code>else:</code> → <b>${esc(lastOut)}</b>`);
+        },
+        finalOutput: r => r.out[r.out.length - 1] || ''
+      }
+    ];
+    renderPyChallenge({
+      kicker: 'SCENE 2 · IN PYTHON', title: 'Check the status code first',
+      prefix: 'import requests',
+      steps,
+      nextScene: 3, nextLabel: 'Next: Scene 3 · Secrets in the storm →',
+      endHtml: `<div class="reveal" style="border-color:var(--ok)">
+        <div class="tag" style="color:var(--ok)">Scene 2 complete</div>
+        <p style="margin:6px 0 0">Suddenly a dark shadow drops into the storm clouds ahead. <i>"CAW! Did someone just read Tara's note?"</i></p>
+      </div>`
+    });
+    return;
+  }
+
+  const tested = Object.keys(s.tried);
+  const el = $('#story');
+  const pages = [
+    { path: '/seeds', label: 'Ask for /seeds', status: 200 },
+    { path: '/water', label: 'Ask for /water', status: 404 },
+    { path: '/dragon', label: 'Ask for /dragon', status: 404 }
+  ];
+  el.innerHTML = `<p class="kicker">SCENE 2 · TRY IT</p><h2>Can Tara ask for anything?</h2>
+    <p>Tara got excited after seeing <code>.../rain</code> and tried asking the Sky Book for other pages. Try a few!</p>
+    <div class="path-row">
+      ${pages.map(p => `<button class="${p.status === 200 ? '' : 'soft'}" data-p="${p.path}" ${S.busy ? 'disabled' : ''}>${p.label}</button>`).join('')}
+    </div>
+    ${tested.map(path => {
+      const info = s.tried[path];
+      return info.status === 200
+        ? `<div class="said good"><span class="badge badge-200">200</span> <code>${path}</code> — "${esc(info.text)}"</div>`
+        : `<div class="said wrong"><span class="badge badge-404">404</span> <code>${path}</code> — "${esc(info.text)}"</div>`;
+    }).join('')}
+    ${s.tried['/seeds'] && (s.tried['/water'] || s.tried['/dragon']) ? `
+      <div class="reveal">
+        <div class="tag">Every reply gets a status stamp</div>
+        <p style="margin:6px 0">Lumi didn't disappear when a page was missing! Arun still sent an envelope back — stamped with a <span class="word">status code</span>:</p>
+        <p style="margin:0"><span class="badge badge-200">200</span> <b>OK</b> — found the page! &nbsp; <span class="badge badge-404">404</span> <b>Not Found</b> — no page with that name.</p>
+      </div>
+      <button id="toPy">Check it in Python</button>` : '<p class="hint" style="margin-top:8px">Try <code>/seeds</code> and at least one missing page.</p>'}`;
+
+  el.querySelectorAll('[data-p]').forEach(b => b.onclick = async () => {
+    if (S.busy) return;
+    const path = b.dataset.p; S.busy = true;
+    const res = skyServer({ method: 'GET', url: 'https://skybook.mountain' + path });
+    const trip = logTrip({ method: 'GET', url: 'https://skybook.mountain' + path, q: `GET ${path}`, status: res.status_code });
+    await flyRoundTrip({
+      sealed: true,
+      arunSays: `Checking ${path}...`,
+      arunDone: res.status_code === 200 ? 'Found it! Stamp: 200 OK.' : 'Not in the Sky Book! Stamp: 404.',
+      speed: 1200
+    });
+    trip.a = res.text; s.tried[path] = { status: res.status_code, text: res.text };
+    S.busy = false; renderNotes(); render();
+  });
+  if ($('#toPy')) $('#toPy').onclick = () => { s.phase = 'python'; resetPy(); render(); };
+}
+
+/* ---------- SCENE 3: HTTPS & URL anatomy ---------- */
+function renderScene3() {
+  const s = S.s3;
+  if (s.phase === 'python') {
+    const steps = [
+      {
+        title: 'Fix the leaking address', comment: '# The leaking address, now sealed',
+        answer: 'url = "https://skybook.mountain/seeds"', btn: 'Save URL',
+        placeholder: 'url = "https://..."',
+        teach: `<p>Someone wrote down this address for Arun's seeds page, and the Storm Crow is waiting for it:</p>
+          <pre class="codebox">url = "http://skybook.mountain/seeds"</pre>
+          <p>A sealed address has these three parts:</p>
+          <div class="url-parts">
+            <div class="url-part p-scheme"><b>https://</b><span>scheme (lock)</span></div>
+            <div class="url-part p-host"><b>skybook.mountain</b><span>host (server)</span></div>
+            <div class="url-part p-path"><b>/seeds</b><span>path (page)</span></div>
+          </div>`,
+        ask: 'Rewrite the leaking line so the Storm Crow cannot read the note.',
+        hints: ['Only the scheme is wrong. What letter seals <code>http</code>?', 'Write <code>url = "https://skybook.mountain/seeds"</code>'],
+        check: (v, r) => {
+          if (r.error || typeof r.env.url !== 'string') return no('Save the URL as text in quotes: <code>url = "https://..."</code>', errText(r));
+          const val = r.env.url;
+          if (val.startsWith('http://')) return no('CAW! The Storm Crow read that open <code>http://</code> note! Use <code>https://</code> to seal it.');
+          if (!val.startsWith('https://')) return no('Start with <code>https://</code>.');
+          if (!val.includes('skybook.mountain')) return no('Check the host: <code>skybook.mountain</code>.');
+          if (!val.endsWith('/seeds')) return no('Use the path <code>/seeds</code> at the end.');
+          return ok('Sealed with golden wax! The Storm Crow cannot read it.');
+        },
+        onFail: async (v, r) => {
+          if (r && r.env && typeof r.env.url === 'string' && r.env.url.startsWith('http://')) {
+            bubble('crow', 'CAW! I can read every word of that http:// note!');
+          }
+        },
+        done: async () => { clearBubbles(); bubble('lumi', 'Sealed and ready! ✦'); }
+      },
+      {
+        title: 'Fetch the sealed note', comment: '# Ask Arun safely through the storm',
+        answer: 'response = requests.get(url)', btn: 'Send Lumi',
+        placeholder: 'response = requests.get(url)',
+        teach: `<p>Now send Lumi to <code>url</code> using <code>requests.get(url)</code> and save what comes back in <code>response</code>.</p>`,
+        ask: 'Send the sealed request and catch the reply in <code>response</code>.',
+        hints: ['Write <code>response = requests.get(url)</code>'],
+        check: (v, r) => {
+          if (r.error) return no('Check your line: <code>response = requests.get(url)</code>', errText(r));
+          if (!r.reqs.length) return no('Call <code>requests.get(url)</code> to send Lumi.');
+          if (!/^response\s*=/.test(v)) return no('Save the reply in <code>response = ...</code>');
+          return ok('Lumi zipped right past the Storm Crow with the wax seal intact!');
+        },
+        done: async r => {
+          const last = r.reqs[r.reqs.length - 1];
+          const trip = logTrip({ method: 'GET', url: last.url, q: 'GET /seeds (sealed)', status: 200 });
+          bubble('crow', 'Drats! Just gibberish: x#9k!q@2');
+          await flyRoundTrip({ sealed: true, arunSays: 'Unsealing your HTTPS note...', arunDone: `"${esc(last.res.text)}"`, speed: 1200 });
+          trip.a = last.res.text; renderNotes();
+        }
+      },
+      {
+        title: 'Read the seeds advice', comment: "# Print Arun's answer",
+        answer: 'print(response.text)', btn: 'Run',
+        placeholder: 'print(response.text)',
+        teach: `<p>Print the words inside the sealed reply.</p>`,
+        ask: 'Print <code>response.text</code>.',
+        hints: ['Write <code>print(response.text)</code>'],
+        check: (v, r) => {
+          if (r.error) return no('Check your spelling.', errText(r));
+          if (!r.out.includes(PLAIN_PAGES['/seeds'])) return no('Print <code>response.text</code> to read the seeds advice.');
+          return ok('Safe and sound: the Valley now knows to plant millet!');
+        },
+        finalOutput: () => PLAIN_PAGES['/seeds']
+      }
+    ];
+    renderPyChallenge({
+      kicker: 'SCENE 3 · IN PYTHON', title: 'Keep secrets safe with HTTPS',
+      prefix: 'import requests',
+      steps,
+      nextScene: 4, nextLabel: 'Next: Scene 4 · Too messy for code →',
+      endHtml: `<div class="reveal" style="border-color:var(--ok)">
+        <div class="tag" style="color:var(--ok)">Scene 3 complete</div>
+        <p style="margin:6px 0 0">Now the farmers have a new problem: <i>"We don't want a whole story — just give us the exact number of days until rain!"</i></p>
+      </div>`
+    });
+    return;
+  }
+
+  const el = $('#story');
+  el.innerHTML = `<p class="kicker">SCENE 3 · TRY IT</p><h2>Someone is listening in the storm</h2>
+    <p>A nosy <b>Storm Crow</b> has perched in the clouds. Whenever Lumi carries an <b>open</b> note, the crow reads it aloud! Try sending Tara's secret.</p>
+    <div style="margin:8px 0">
+      <button class="soft" id="sendOpen" ${S.busy ? 'disabled' : ''}>Send open note (http://)</button>
+      <button id="sendSealed" ${S.busy ? 'disabled' : ''}>Send sealed note (https://)</button>
+    </div>
+    ${s.triedOpen ? '<div class="said wrong"><b>Storm Crow heard:</b> <i>"CAW! Only 3 bags of grain left in the Valley!"</i> Anyone could listen in!</div>' : ''}
+    ${s.triedSealed ? '<div class="said good"><b>Storm Crow heard:</b> <i>"x#9k!q@2m$..."</i> Only Arun has the key to open the wax seal.</div>' : ''}
+    ${s.triedOpen && s.triedSealed ? `
+      <div class="reveal">
+        <div class="tag">What the parts of a web address mean</div>
+        <p style="margin:6px 0">Adding an <b>s</b> turns <code>http://</code> (open) into <code>https://</code> (sealed/encrypted). Together, these parts make a <b>URL</b>:</p>
+        <div class="url-parts">
+          <div class="url-part p-scheme"><b>https://</b><span>Scheme (rules + lock)</span></div>
+          <div class="url-part p-host"><b>skybook.mountain</b><span>Host (which server)</span></div>
+          <div class="url-part p-path"><b>/seeds</b><span>Path (which page)</span></div>
+        </div>
+      </div>
+      <button id="toPy">Seal it in Python</button>` : '<p class="hint" style="margin-top:8px">Try <b>both</b> buttons to see the difference.</p>'}`;
+
+  $('#sendOpen').onclick = async () => {
+    if (S.busy) return; S.busy = true;
+    const trip = logTrip({ method: 'GET', url: 'http://skybook.mountain/grain', q: 'Only 3 bags left! (open)', status: 200 });
+    await flyRoundTrip({ sealed: false, arunSays: 'Got your open note...', arunDone: 'Wait — did the crow hear that?', speed: 1200 });
+    bubble('crow', 'CAW! "Only 3 bags of grain left!"');
+    trip.a = PLAIN_PAGES['/grain']; s.triedOpen = true; S.busy = false; renderNotes(); render();
+  };
+  $('#sendSealed').onclick = async () => {
+    if (S.busy) return; S.busy = true;
+    const trip = logTrip({ method: 'GET', url: 'https://skybook.mountain/grain', q: 'Only 3 bags left! (sealed)', status: 200 });
+    bubble('crow', 'CAW? Just scrambled symbols: x#9k!q@2');
+    await flyRoundTrip({ sealed: true, arunSays: 'Wax seal intact. Reading safely!', arunDone: 'Sending grain down the river!', speed: 1200 });
+    trip.a = PLAIN_PAGES['/grain']; s.triedSealed = true; S.busy = false; renderNotes(); render();
+  };
+  if ($('#toPy')) $('#toPy').onclick = () => { s.phase = 'python'; resetPy(); render(); };
+}
+
+/* ---------- SCENE 4: API & JSON ---------- */
+function renderScene4() {
+  const s = S.s4;
+  if (s.phase === 'python') {
+    const steps = [
+      {
+        title: 'Visit the API Window', comment: '# Ask the /api/rain window for labelled data',
+        answer: 'response = requests.get("https://skybook.mountain/api/rain")', btn: 'Send Lumi',
+        placeholder: 'response = requests.get(...)',
+        teach: `<p>Arun's API Window sits at <code>/api/rain</code> instead of <code>/rain</code>. Ask it for the rain data.</p>`,
+        ask: 'Send a GET request to <code>https://skybook.mountain/api/rain</code>.',
+        hints: ['Write <code>response = requests.get("https://skybook.mountain/api/rain")</code>'],
+        check: (v, r) => {
+          if (r.error) return no('Check your URL and quotes.', errText(r));
+          if (!r.reqs.length) return no('Call <code>requests.get(...)</code>.');
+          if (!r.reqs[r.reqs.length - 1].url.endsWith('/api/rain')) return no('Use the API path <code>/api/rain</code>, not <code>/rain</code>.');
+          if (!/^response\s*=/.test(v)) return no('Save the reply in <code>response = ...</code>');
+          return ok('Got labelled JSON back from the API Window!');
+        },
+        done: async r => {
+          const last = r.reqs[r.reqs.length - 1];
+          const trip = logTrip({ method: 'GET', url: last.url, q: 'GET /api/rain', status: 200 });
+          await flyRoundTrip({ sealed: true, api: true, openBook: false, arunSays: 'Handing JSON out the API Window...', arunDone: last.res.text, speed: 1200 });
+          trip.a = last.res.text; renderNotes();
+        }
+      },
+      {
+        title: 'Unpack the JSON', comment: '# Turn JSON text into a Python dictionary',
+        answer: 'data = response.json()', btn: 'Unpack',
+        placeholder: 'data = response.json()',
+        teach: `<p><code>response.text</code> is just a plain string. Calling <code>response.json()</code> (with brackets!) turns it into a Python dictionary with labels you can look up.</p>`,
+        ask: 'Save the unpacked data in <code>data</code>.',
+        hints: ['Include the brackets at the end: <code>response.json()</code>', 'Write <code>data = response.json()</code>'],
+        check: (v, r) => {
+          if (r.error) return no('Remember the brackets on <code>response.json()</code>.', errText(r));
+          if (!r.env.data || typeof r.env.data !== 'object' || r.env.data.__resp) {
+            return no('Call <code>data = response.json()</code> to unpack the dictionary.');
+          }
+          return ok('Unpacked! Now <code>data</code> holds <code>{"days": 3, "advice": "..."}</code>.');
+        }
+      },
+      {
+        title: 'Grab just the number', comment: '# Look up the "days" label',
+        answer: 'print(data["days"])', btn: 'Run',
+        placeholder: 'print(data["days"])',
+        teach: `<p>To read one value from a dictionary, put its label in square brackets and quotes: <code>data["days"]</code>.</p>`,
+        ask: 'Print just the number of days until rain.',
+        hints: ['The label is <code>"days"</code>.', 'Write <code>print(data["days"])</code>'],
+        check: (v, r) => {
+          if (r.error) return no('Check the label spelling inside <code>data["..."]</code>.', errText(r));
+          if (!r.out.includes('3')) return no('Look up <code>data["days"]</code> inside <code>print( )</code>.');
+          return ok('Clean and exact: Python printed just <b>3</b> — no messy sentence to pick apart!');
+        },
+        finalOutput: () => '3'
+      },
+      {
+        title: 'Catch a missing label', comment: '# Ask for a label safely',
+        multi: true, rows: 4, btn: 'Run safely',
+        placeholder: 'try:\n    print(data["river"])\nexcept KeyError:\n    print("...")',
+        answer: 'try:\n    print(data["river"])\nexcept KeyError:\n    print("The card has no river label.")',
+        teach: `<p>A farmer asks about the river, but Arun's card has no <code>"river"</code> label. Asking for a missing label raises a <code>KeyError</code> and stops the program.</p>
+          <p>Put the risky line under <code>try:</code>, and say what to do instead under <code>except KeyError:</code>.</p>`,
+        ask: 'Try to print <code>data["river"]</code>. If the label is missing, print a friendly message.',
+        hints: ['Both <code>try:</code> and <code>except KeyError:</code> end with a colon, and the line under each is indented 4 spaces.',
+          'Write:<br><code>try:</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;print(data["river"])</code><br><code>except KeyError:</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;print("The card has no river label.")</code>'],
+        check: (v, r) => {
+          if (r.error) return no('Check the colons, the indentation and the word <code>KeyError</code>.', errText(r));
+          if (!/^try\s*:/.test(v) || !/\nexcept\s+KeyError\s*:/.test(v)) return no('Use <code>try:</code> and <code>except KeyError:</code>.');
+          if (!/data\[\s*["']river["']\s*\]/.test(v)) return no('Ask for <code>data["river"]</code> under <code>try:</code>.');
+          if (r.out.length < 2) return no('Print a friendly message under <code>except KeyError:</code>.');
+          return ok('No crash! The label was missing, so Python ran the <code>except</code> lines.');
+        },
+        finalOutput: r => r.out[r.out.length - 1]
+      }
+    ];
+    renderPyChallenge({
+      kicker: 'SCENE 4 · IN PYTHON', title: 'Read structured data with .json()',
+      prefix: 'import requests',
+      steps,
+      nextScene: 5, nextLabel: 'Next: Scene 5 · Sending a message back →',
+      endHtml: `<div class="reveal" style="border-color:var(--ok)">
+        <div class="tag" style="color:var(--ok)">Scene 4 complete</div>
+        <p style="margin:6px 0 0">Tara knows rain is in 3 days! Now the Valley needs supplies: <i>"We've only been <b>reading</b> so far. How do I send an order to Arun?"</i></p>
+      </div>`
+    });
+    return;
+  }
+
+  const el = $('#story');
+  el.innerHTML = `<p class="kicker">SCENE 4 · TRY IT</p><h2>Too messy for code</h2>
+    <p>A human sentence is great for Tara, but tricky for Python when it just wants the number <code>3</code>. Arun built a tiny glowing <b>API Window</b> on his house that gives neatly labelled answers instead!</p>
+    <div style="margin:8px 0">
+      <button class="soft" id="askHuman" ${S.busy ? 'disabled' : ''}>Ask the normal page (/rain)</button>
+      <button id="askApi" ${S.busy ? 'disabled' : ''}>Ask the API Window (/api/rain)</button>
+    </div>
+    ${s.sawHuman || s.sawJson ? `<div class="compare-grid">
+      <div class="compare-card"><h5>Normal page (/rain)</h5><pre>${s.sawHuman ? esc(PLAIN_PAGES['/rain']) : '(not tried yet)'}</pre></div>
+      <div class="compare-card"><h5>API Window (/api/rain)</h5><pre>${s.sawJson ? esc('{\n  "days": 3,\n  "advice": "Get your pots and buckets ready."\n}') : '(not tried yet)'}</pre></div>
+    </div>` : ''}
+    ${s.sawHuman && s.sawJson ? `
+      <div class="reveal">
+        <div class="tag">Two new words</div>
+        <p style="margin:6px 0">An <span class="word">API</span> is a window on a server made specifically for programs to talk to.</p>
+        <p style="margin:0">The neat labelled format it returns is called <span class="word resp">JSON</span> — it looks just like a Python dictionary: <code>{"label": value}</code>.</p>
+      </div>
+      <button id="toPy">Unpack it in Python</button>` : '<p class="hint" style="margin-top:8px">Try <b>both</b> windows to compare.</p>'}`;
+
+  $('#askHuman').onclick = async () => {
+    if (S.busy) return; S.busy = true;
+    const trip = logTrip({ method: 'GET', url: 'https://skybook.mountain/rain', q: 'GET /rain (plain text)', status: 200 });
+    await flyRoundTrip({ sealed: true, arunSays: 'Reading the human page...', arunDone: `"${esc(PLAIN_PAGES['/rain'])}"`, speed: 1150 });
+    trip.a = PLAIN_PAGES['/rain']; s.sawHuman = true; S.busy = false; renderNotes(); render();
+  };
+  $('#askApi').onclick = async () => {
+    if (S.busy) return; S.busy = true;
+    const txt = JSON.stringify({ days: 3, advice: 'Get your pots and buckets ready.' });
+    const trip = logTrip({ method: 'GET', url: 'https://skybook.mountain/api/rain', q: 'GET /api/rain (JSON)', status: 200 });
+    await flyRoundTrip({ sealed: true, api: true, openBook: false, arunSays: 'Opening the API Window...', arunDone: txt, speed: 1150 });
+    trip.a = txt; s.sawJson = true; S.busy = false; renderNotes(); render();
+  };
+  if ($('#toPy')) $('#toPy').onclick = () => { s.phase = 'python'; resetPy(); render(); };
+}
+
+/* ---------- SCENE 5: POST & finale ---------- */
+function triggerFinale() {
+  S.s5.rainDone = true;
+  setStage({ apiOn: true, roadsOn: true, rainOn: true, goLbl: 'POST + JSON →', backLbl: '← 201 Created' });
+  bubble('tara', 'It\'s raining! Ten bags of grain are on the way!');
+}
+
+function renderScene5() {
+  const s = S.s5;
+  if (s.phase === 'python') {
+    const steps = [
+      {
+        title: 'Write the order slip', comment: '# Pack the order data as a dictionary',
+        answer: 'order = {"item": "grain", "bags": 10}', btn: 'Pack order',
+        placeholder: 'order = {"item": "grain", "bags": 10}',
+        teach: `<p>When you send data <i>to</i> a server, pack it in a dictionary first.</p>`,
+        ask: 'Create <code>order</code> with <code>"item": "grain"</code> and <code>"bags": 10</code>.',
+        hints: ['Use curly braces and a colon: <code>{"item": "grain", "bags": 10}</code>', 'Write <code>order = {"item": "grain", "bags": 10}</code>'],
+        check: (v, r) => {
+          if (r.error) return no('Check your quotes, colons, and comma.', errText(r));
+          const o = r.env.order;
+          if (!o || o.item !== 'grain' || Number(o.bags) !== 10) return no('Set <code>order = {"item": "grain", "bags": 10}</code>.');
+          return ok('Order slip packed and ready for Lumi!');
+        }
+      },
+      {
+        title: 'Send it with POST', comment: '# Send the order to create a new record',
+        answer: 'response = requests.post("https://skybook.mountain/api/orders", json=order)', btn: 'Send POST',
+        placeholder: 'response = requests.post(..., json=order)',
+        teach: `<p><code>requests.get</code> only asks and reads. To send new data to the server, use <code>requests.post(url, json=order)</code>.</p>`,
+        ask: 'POST your <code>order</code> to <code>https://skybook.mountain/api/orders</code>.',
+        hints: ['Start with <code>response = requests.post(</code>', 'Write <code>response = requests.post("https://skybook.mountain/api/orders", json=order)</code>'],
+        check: (v, r) => {
+          if (r.error) return no('Check your method, URL, and <code>json=order</code>.', errText(r));
+          if (!r.reqs.length) return no('Call <code>requests.post(...)</code> to send the order.');
+          const last = r.reqs[r.reqs.length - 1];
+          if (last.method !== 'POST') return no('Use <code>requests.post</code> (not <code>get</code>) to send a new order!');
+          if (!last.url.endsWith('/api/orders')) return no('Send the POST to <code>https://skybook.mountain/api/orders</code>.');
+          if (!last.json || last.json.item !== 'grain') return no('Pass your dictionary with <code>json=order</code>.');
+          return ok('Order saved! Arun stamped it <b>201 Created</b> — and look at the Valley!');
+        },
+        done: async r => {
+          const last = r.reqs[r.reqs.length - 1];
+          const trip = logTrip({ method: 'POST', url: last.url, q: 'POST /api/orders', status: last.res.status_code, body: JSON.stringify(last.json) });
+          await flyRoundTrip({ sealed: true, api: true, openBook: false, arunSays: 'Writing your order in the Sky Book...', arunDone: '201 Created! Sending grain and rain!', speed: 1300 });
+          trip.a = last.res.text; renderNotes();
+          triggerFinale();
+        }
+      },
+      {
+        title: 'Confirm it was created', comment: '# Check the status code for the new order',
+        answer: 'print(response.status_code)', btn: 'Finish story',
+        placeholder: 'print(response.status_code)',
+        teach: `<p>When a server creates something new, it usually replies with <code>201</code> (Created) instead of <code>200</code>.</p>`,
+        ask: 'Print <code>response.status_code</code> to confirm.',
+        hints: ['Write <code>print(response.status_code)</code>'],
+        check: (v, r) => {
+          if (r.error) return no('Check your spelling.', errText(r));
+          if (!r.out.includes('201')) return no('Print <code>response.status_code</code> to see <code>201</code>.');
+          return ok('201 Created! The Valley is saved — rain is falling and sprouts are popping up!');
+        },
+        finalOutput: () => '201'
+      }
+    ];
+    renderPyChallenge({
+      kicker: 'SCENE 5 · IN PYTHON', title: 'Send an order with POST',
+      prefix: 'import requests',
+      steps,
+      nextScene: null,
+      endHtml: `<div class="reveal" style="border-color:var(--ok)">
+        <div class="tag" style="color:var(--ok)">Story complete · What you learned</div>
+        <table class="cheat-table">
+          <thead><tr><th>Concept</th><th>Python</th><th>In the story</th></tr></thead>
+          <tbody>
+            <tr><td>Library</td><td><code>import requests</code></td><td>Calling Lumi for help</td></tr>
+            <tr><td>Request &amp; URL</td><td><code>requests.get("https://...")</code></td><td>Sending a sealed note to Arun</td></tr>
+            <tr><td>Status code</td><td><code>response.status_code</code></td><td>Stamp on Arun's reply (<code>200</code>, <code>404</code>, <code>201</code>)</td></tr>
+            <tr><td>API &amp; JSON</td><td><code>data = response.json()</code></td><td>Unpacking labelled cards into a dict</td></tr>
+            <tr><td>Missing label</td><td><code>except KeyError:</code></td><td>Asking a card for something it lacks</td></tr>
+            <tr><td>Create / Send</td><td><code>requests.post(url, json=order)</code></td><td>Sending a grain order back</td></tr>
+          </tbody>
+        </table>
+      </div>`
+    });
+    return;
+  }
+
+  const el = $('#story');
+  el.innerHTML = `<p class="kicker">SCENE 5 · TRY IT</p><h2>Sending a message back</h2>
+    <p>Until now, Tara only asked questions and read replies. Now she wants to <b>create an order</b> for 10 bags of grain!</p>
+    <div style="margin:8px 0">
+      <button class="soft" id="tryGet" ${S.busy ? 'disabled' : ''}>Send a GET (just read)</button>
+      <button id="tryPost" ${S.busy ? 'disabled' : ''}>Send a POST (place order)</button>
+    </div>
+    ${s.triedGet ? '<div class="said wrong"><span class="badge badge-200">200</span> <code>GET /api/orders</code> only checked the ledger: <i>"0 orders so far."</i> Nothing was added!</div>' : ''}
+    ${s.triedPost ? '<div class="said good"><span class="badge badge-201">201</span> <code>POST /api/orders</code> saved Tara\'s order: <i>"10 bags of grain confirmed!"</i></div>' : ''}
+    ${s.triedGet && s.triedPost ? `
+      <div class="reveal">
+        <div class="tag">GET vs POST</div>
+        <p style="margin:6px 0">Use <span class="word resp">GET</span> when you want to <b>read</b> data from a server.</p>
+        <p style="margin:0">Use <span class="word">POST</span> when you want to <b>send</b> new data so the server creates something (often replying with <span class="badge badge-201">201</span> Created).</p>
+      </div>
+      <button id="toPy">Write the POST in Python</button>` : '<p class="hint" style="margin-top:8px">Try <b>both</b> to see why reading isn\'t enough.</p>'}`;
+
+  $('#tryGet').onclick = async () => {
+    if (S.busy) return; S.busy = true;
+    const res = skyServer({ method: 'GET', url: 'https://skybook.mountain/api/orders' });
+    const trip = logTrip({ method: 'GET', url: 'https://skybook.mountain/api/orders', q: 'GET /api/orders', status: res.status_code });
+    await flyRoundTrip({ sealed: true, api: true, openBook: false, arunSays: 'Reading the order ledger...', arunDone: res.text, speed: 1150 });
+    trip.a = res.text; s.triedGet = true; S.busy = false; renderNotes(); render();
+  };
+  $('#tryPost').onclick = async () => {
+    if (S.busy) return; S.busy = true;
+    const payload = { item: 'grain', bags: 10 };
+    const res = skyServer({ method: 'POST', url: 'https://skybook.mountain/api/orders', json: payload });
+    const trip = logTrip({ method: 'POST', url: 'https://skybook.mountain/api/orders', q: 'POST /api/orders', status: res.status_code, body: JSON.stringify(payload) });
+    await flyRoundTrip({ sealed: true, api: true, openBook: false, arunSays: 'Saving your grain order...', arunDone: '201 Created! Saved!', speed: 1200 });
+    trip.a = res.text; s.triedPost = true; S.busy = false; renderNotes(); render();
+  };
+  if ($('#toPy')) $('#toPy').onclick = () => { s.phase = 'python'; resetPy(); render(); };
+}
+
+/* ---------- main dispatcher ---------- */
+function render() {
+  if (S.scene === 1) renderScene1();
+  else if (S.scene === 2) renderScene2();
+  else if (S.scene === 3) renderScene3();
+  else if (S.scene === 4) renderScene4();
+  else renderScene5();
+}
+
+renderNav();
+renderNotes();
+render();
+</script>
+</body>
+</html>
