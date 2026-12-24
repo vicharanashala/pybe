@@ -100,25 +100,141 @@ export async function translateCodeToEnglish(code) {
     .join("\n");
 }
 
-export async function localDebugGuide(challenge, userCode, message) {
+export const THINK_ALOUD_STEPS = [
+  { id: "goal", number: 1, title: "Restate the goal" },
+  { id: "symptom", number: 2, title: "Read the symptom" },
+  { id: "trace", number: 3, title: "Trace line by line" },
+  { id: "hypothesis", number: 4, title: "Form a hypothesis" },
+  { id: "experiment", number: 5, title: "Test one minimal change" },
+  { id: "verify", number: 6, title: "Verify & explain" },
+];
+
+function summarizeCodeStructure(code) {
+  const lines = String(code ?? "")
+    .split("\n")
+    .map((line) => line.trim())
+    .filter((line) => line && !line.startsWith("#"));
+  const cues = [];
+  if (lines.some((l) => /^(for|while)\b/.test(l))) cues.push("loop bounds and updates");
+  if (lines.some((l) => /^(if|elif|else)\b/.test(l))) cues.push("branch conditions");
+  if (lines.some((l) => l.includes("[") && l.includes("]"))) cues.push("0-based indices or dictionary keys");
+  if (lines.some((l) => /^return\b/.test(l))) cues.push("return vs print");
+  if (lines.some((l) => l.includes("def "))) cues.push("function inputs and outputs");
+  if (!cues.length) cues.push("each assignment and output statement");
+  return `Trace ${cues.join(", ")} across ${lines.length} active line${lines.length === 1 ? "" : "s"}.`;
+}
+
+function matchHypothesisText(text) {
+  const q = String(text || "").toLowerCase();
+  if (/loop|repeat|stop|while|for\b/.test(q)) {
+    return "Check the loop condition, the value that changes each round, and the condition that stops repetition.";
+  }
+  if (/index|list|range|dict|key/.test(q)) {
+    return "Check the collection length and remember that the first index is 0; the last valid index is length minus 1.";
+  }
+  if (/if|condition|branch|elif|else/.test(q)) {
+    return "Write down when each condition is True and check which branch will run for the test input.";
+  }
+  if (/return|function|print|def\b/.test(q)) {
+    return "A return sends a result to the caller; print displays it. Check which result the challenge expects.";
+  }
+  return "";
+}
+
+function hypothesisHint(challenge, userCode, message) {
+  return (
+    matchHypothesisText(message) ||
+    matchHypothesisText(`${challenge?.concepts?.join(" ") || ""} ${userCode || ""}`) ||
+    "Trace the values one line at a time, then run the provided tests and compare the actual result with the stated goal."
+  );
+}
+
+export function buildThinkAloudSteps(challenge, userCode = "", message = "", debugResult = null) {
   const title = challenge?.title || "this challenge";
+  const goalText = challenge?.expectedLogic
+    ? `State what "${title}" must do before editing. Target logic summary: ${String(challenge.expectedLogic).split("\n")[0]}`
+    : `In your own words, state what "${title}" should output for its sample input before touching the code.`;
+
+  let symptomText;
+  if (debugResult?.success) {
+    symptomText = "All verification tests currently pass. Confirm there are no edge-case surprises left.";
+  } else if (debugResult?.failedCase?.type === "crash") {
+    const explained = explainError(debugResult.failedCase.rawError || debugResult.failedCase.error);
+    symptomText = `Test #${debugResult.failedCase.index || 1} crashed: ${explained}`;
+  } else if (debugResult?.failedCase?.type === "logical") {
+    symptomText = `Test #${debugResult.failedCase.index || 1} produced ${JSON.stringify(debugResult.failedCase.actual ?? "")} instead of ${JSON.stringify(debugResult.failedCase.expected ?? "")}.`;
+  } else {
+    symptomText = "Run the code once to capture the exact error message or wrong output before changing anything.";
+  }
+
+  const traceText = summarizeCodeStructure(userCode);
+  const hypText = hypothesisHint(challenge, userCode, message);
+  const firstHint = Array.isArray(challenge?.hints) && challenge.hints[0]
+    ? ` First clue to test: ${challenge.hints[0]}`
+    : "";
+
+  return [
+    {
+      ...THINK_ALOUD_STEPS[0],
+      prompt: "What should the program do for the test input?",
+      guidance: goalText,
+    },
+    {
+      ...THINK_ALOUD_STEPS[1],
+      prompt: "What did Python actually do instead?",
+      guidance: symptomText,
+    },
+    {
+      ...THINK_ALOUD_STEPS[2],
+      prompt: "Which variables or control lines change along the path?",
+      guidance: `${traceText} Use Plain English view if helpful.`,
+    },
+    {
+      ...THINK_ALOUD_STEPS[3],
+      prompt: "What single assumption or line most likely caused the mismatch?",
+      guidance: `${hypText}${firstHint}`,
+    },
+    {
+      ...THINK_ALOUD_STEPS[4],
+      prompt: "What one minimal edit will test your hypothesis?",
+      guidance: "Change one line at a time, predict the new output, then click Run & Verify Code.",
+    },
+    {
+      ...THINK_ALOUD_STEPS[5],
+      prompt: "Did every test pass, and why did the fix work?",
+      guidance: debugResult?.success
+        ? "Verified! Write a 1-line explanation of the bug you caught so you spot it faster next time."
+        : "Re-run after your edit. If a test still fails, return to Step 2 with the new symptom.",
+    },
+  ];
+}
+
+function inferStepNumber(message, debugResult) {
   const q = String(message || "").toLowerCase();
-  let hint =
-    "Trace the values one line at a time, then run the provided tests and compare the actual result with the stated goal.";
-  if (/loop|repeat|stop/.test(q))
-    hint =
-      "Check the loop condition, the value that changes each round, and the condition that stops repetition.";
-  else if (/index|list|range/.test(q))
-    hint =
-      "Check the collection length and remember that the first index is 0; the last valid index is length minus 1.";
-  else if (/if|condition|branch/.test(q))
-    hint =
-      "Write down when each condition is True and check which branch will run for the test input.";
-  else if (/return|function|print/.test(q))
-    hint =
-      "A return sends a result to the caller; print displays it. Check which result the challenge expects.";
+  if (/verify|pass|explain|confirm/.test(q) || debugResult?.success) return 6;
+  if (/fix|change|edit|try/.test(q)) return 5;
+  if (/trace|line|walk|english/.test(q)) return 3;
+  if (/\bwhy\b|loop|repeat|stop|index|list|range|dict|key|condition|branch|return|function|print/.test(q)) return 4;
+  if (/error|crash|output|fail|wrong/.test(q)) return 2;
+  if (/goal|supposed|expect|problem/.test(q)) return 1;
+  if (q.trim()) return 4;
+  return debugResult?.failedCase ? 2 : 1;
+}
+
+export async function localDebugGuide(challenge, userCode, message, options = {}) {
+  const title = challenge?.title || "this challenge";
+  const steps = buildThinkAloudSteps(challenge, userCode, message, options.debugResult ?? null);
+  const requested = Number(options.step);
+  const activeStep =
+    Number.isInteger(requested) && requested >= 1 && requested <= 6
+      ? requested
+      : inferStepNumber(message, options.debugResult ?? null);
+  const current = steps[activeStep - 1];
+  const hint = hypothesisHint(challenge, userCode, message);
   return {
-    message: "Local debugging guide for " + title + ": " + hint,
+    message: `Local debugging guide for ${title} (Step ${current.number}/6 — ${current.title}): ${activeStep === 4 ? hint : current.guidance}`,
     solved: false,
+    activeStep,
+    steps,
   };
 }

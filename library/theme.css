@@ -7,3 +7,15 @@
 .search-field:focus-within{outline:3px solid #e9985e;outline-offset:2px}.bookmark svg{width:14px;height:18px;margin:auto;display:block;fill:none;stroke:currentColor;stroke-width:1.5}.bookmark.saved svg{fill:#f5bc8a}
 
 .immersive-study>.back-link{margin-top:14px}.immersive-study>.page-intro{padding:12px 0}.immersive-study>.page-intro h1{font-size:26px}.immersive-study>.page-intro>.eyebrow,.immersive-study>.page-intro>p{display:none}
+.productive-failure{margin:0 0 32px;padding:22px;background:#fff5ea;border:1px solid #e9cdb2;border-radius:12px}
+.productive-failure-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.productive-failure-head h2{font-size:19px;letter-spacing:-.2px;margin-top:5px}
+.productive-failure-head p{font-size:12px;color:#7a6250;margin-top:5px;max-width:620px}
+.productive-failure-head .button{white-space:nowrap;font-size:11px;padding:9px 14px}
+.pf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.pf-card{display:flex;flex-direction:column;gap:5px;padding:13px 14px;background:var(--card);border:1px solid var(--line);border-radius:9px;min-width:0;transition:border-color .15s,transform .15s}
+.pf-card:hover{border-color:var(--orange);transform:translateY(-1px)}
+.pf-diff{font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#a65529}
+.pf-card strong{font-size:13px;line-height:1.35;color:var(--ink)}
+.pf-card small{font-size:11px;color:#8a725e;margin-top:auto}
+@media(max-width:740px){.productive-failure{padding:16px}.pf-grid{grid-template-columns:minmax(0,1fr)}}

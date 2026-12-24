@@ -626,12 +626,12 @@
   "studies": {
     "story-4049523562c935ab": {
       "collection": "python-fundamentals",
-      "inspectVariables": false,
+      "inspectVariables": true,
       "reasoningDelay": 1000
     },
     "story-7617eda5b6c5d39c": {
       "collection": "sorting-searching",
-      "inspectVariables": false,
+      "inspectVariables": true,
       "reasoningDelay": 1000
     },
     "story-a6599cda779ad306": {

@@ -1,5 +1,6 @@
 import http from 'node:http';
 import {getLesson} from './lesson-registry.mjs';
+import {BUG_HUNTER_STUDY_ID, matchBugsForConcept, normalizeBugEntry} from './shared/bug-concept-map.mjs';
 import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -18,6 +19,17 @@ export function resolveRequest(url) {
   if (!mime[path.extname(target).toLowerCase()]) return null;
   return target;
 }
+let cachedBugBank=null;
+async function loadBugBank(){
+  if(cachedBugBank)return cachedBugBank;
+  const [rawDb,rawCorrections]=await Promise.all([
+    readFile(path.join(root,'case-studies/debugging-find-and-squash-the-bug/server/src/data/db.json'),'utf8'),
+    readFile(path.join(root,'case-studies/debugging-find-and-squash-the-bug/client/src/debug-corrections.json'),'utf8'),
+  ]);
+  const db=JSON.parse(rawDb),corrections=JSON.parse(rawCorrections);
+  cachedBugBank=db.debugChallenges.map((challenge,index)=>normalizeBugEntry({...challenge,...corrections[index]}));
+  return cachedBugBank;
+}
 export const server = http.createServer(async (req, res) => {
   try {
     const requestUrl=new URL(req.url,'http://localhost');
@@ -25,6 +37,13 @@ export const server = http.createServer(async (req, res) => {
       const lesson=await getLesson(decodeURIComponent(requestUrl.pathname.slice('/api/lessons/'.length)));
       res.writeHead(lesson?200:404,{'Content-Type':'application/json','Cache-Control':'no-store'});
       return res.end(JSON.stringify(lesson||{message:'Lesson not found.'}));
+    }
+    if(requestUrl.pathname==='/api/bugs'&&(req.method==='GET'||req.method==='HEAD')){
+      const conceptId=requestUrl.searchParams.get('concept');
+      const bank=await loadBugBank();
+      const bugs=conceptId?matchBugsForConcept(conceptId,bank):bank;
+      res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});
+      return res.end(req.method==='HEAD'?undefined:JSON.stringify({studyId:BUG_HUNTER_STUDY_ID,concept:conceptId||null,bugs}));
     }
     if(requestUrl.pathname==='/api/originals/launch'&&req.method==='POST'){
       const origin=req.headers.origin;

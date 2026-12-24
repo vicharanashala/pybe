@@ -49,8 +49,25 @@ function renderConcept(id){
  if(c.status==='pending'){
   main.innerHTML=`<a class="back-link" href="#bucket/${b.id}">← ${b.title}</a>${title('PENDING · PROPOSED',esc(c.title),esc(c.description))}<section class="pending-detail"><span class="pending-symbol">＋</span><h2>This idea is waiting for its story.</h2><p>No dedicated case study is cataloged for this topic yet. It’s part of the proposed backlog, ready for someone to design.</p><p class="backlog-note">${esc(catalog.backlogNote)}</p><a class="button primary" href="#bucket/${b.id}">Explore this chapter ↗</a></section>`;return;
  }
- main.innerHTML=`<a class="back-link" href="#bucket/${b.id}">← ${b.title}</a>${title('ONE CONCEPT. DIFFERENT STORY WORLDS.',esc(c.title),esc(c.description))}<div class="skill-list">${c.skills.map(s=>`<span>${esc(s)}</span>`).join('')}</div><div class="original-promise"><span>✳</span><div><b>Choose a story. Step into its original world.</b><p>Follow the story, explore its ideas, and put them into practice.</p></div></div><div class="section-heading"><div><h2>${c.storyIds.length} ways to explore this idea</h2><p>Some collections contain several stories and exercises to explore.</p></div></div><div class="story-list">${studies(id).map(storyCard).join('')}</div><div class="page-bottom"><a href="#home">← All concepts</a><a href="#path">View suggested path →</a></div>`;
+ const token=renderToken;
+ main.innerHTML=`<a class="back-link" href="#bucket/${b.id}">← ${b.title}</a>${title('ONE CONCEPT. DIFFERENT STORY WORLDS.',esc(c.title),esc(c.description))}<div class="skill-list">${c.skills.map(s=>`<span>${esc(s)}</span>`).join('')}</div><div class="original-promise"><span>✳</span><div><b>Choose a story. Step into its original world.</b><p>Follow the story, explore its ideas, and put them into practice.</p></div></div><div id="productive-failure-slot"></div><div class="section-heading"><div><h2>${c.storyIds.length} ways to explore this idea</h2><p>Some collections contain several stories and exercises to explore.</p></div></div><div class="story-list">${studies(id).map(storyCard).join('')}</div><div class="page-bottom"><a href="#home">← All concepts</a><a href="#path">View suggested path →</a></div>`;
  wireStories(main);
+ loadConceptBugs(id,token);
+}
+async function loadConceptBugs(conceptId,token){
+ try{
+  const response=await fetch(`/api/bugs?concept=${encodeURIComponent(conceptId)}`);
+  if(!response.ok||token!==renderToken)return;
+  const data=await response.json();
+  if(token!==renderToken||!Array.isArray(data.bugs)||!data.bugs.length)return;
+  const slot=document.getElementById('productive-failure-slot');
+  if(!slot)return;
+  const studyId=data.studyId;
+  const firstTag=data.bugs[0].concepts?.[0]||'';
+  slot.innerHTML=`<section class="productive-failure" aria-labelledby="pf-title"><div class="productive-failure-head"><div><div class="eyebrow">PRODUCTIVE FAILURE · TRY FIXING FIRST</div><h2 id="pf-title">Debug a real bug before reading the lesson</h2><p>Wrestle with a short failing program from the 54-bug bank, then come back to the story with sharper questions.</p></div><a class="button secondary" href="#study/${encodeURIComponent(studyId)}?debugConcept=${encodeURIComponent(firstTag)}">Open Bug Hunter ↗</a></div><div class="pf-grid">${data.bugs.map(bug=>{const tag=bug.concepts?.[0]||'';return `<a class="pf-card" href="#study/${encodeURIComponent(studyId)}?bug=${encodeURIComponent(bug.id)}&debugConcept=${encodeURIComponent(tag)}"><span class="pf-diff">${esc(bug.difficulty)}</span><strong>${esc(bug.title)}</strong><small>${esc(bug.concepts.join(' · '))} ↗</small></a>`;}).join('')}</div></section>`;
+ }catch{
+  // Productive Failure links are progressive enhancement; keep concept page usable offline/on error.
+ }
 }
 function renderSaved(){
  const stories=catalog.stories.filter(s=>state.saved.includes(s.id));
@@ -63,11 +80,11 @@ function renderPath(){
 function renderMissing(){main.innerHTML='<div class="empty"><h2>That page isn’t in the library.</h2><a class="button primary" href="#home">Back to concepts</a></div>';}
 function render(){
  internalStudy=null;renderToken++;unmountLesson?.();unmountLesson=null;main.classList.remove("immersive-study");
- const hash=decodeURIComponent(location.hash.slice(1));route=hash||'home';chapter=route.startsWith('bucket/')?route.split('/')[1]:'all';nav();
+ const hash=decodeURIComponent(location.hash.slice(1));const [routePath]=hash.split('?');route=routePath||'home';chapter=route.startsWith('bucket/')?route.split('/')[1]:'all';nav();
  if(['home','explore','concepts'].includes(route)||route.startsWith('bucket/'))renderHome();else if(route.startsWith('concept/'))renderConcept(route.split('/')[1]);else if(route.startsWith('study/'))renderIntegrated(route.split('/')[1],renderToken);else if(route==='saved')renderSaved();else if(route==='path')renderPath();else renderMissing();
 }
 function openStory(id){const story=catalog.stories.find(s=>s.id===id);if(story)location.hash=`study/${story.id}`;}
-window.addEventListener('hashchange',()=>{if(internalStudy&&location.hash.split('/')[0]==='#study'&&location.hash.split('/')[1]===internalStudy)return;query='';render();window.scrollTo({top:0,behavior:'instant'});});
+window.addEventListener('hashchange',()=>{if(internalStudy&&location.hash.split('/')[0]==='#study'&&location.hash.split('/')[1]?.split('?')[0]===internalStudy)return;query='';render();window.scrollTo({top:0,behavior:'instant'});});
 try{const response=await fetch('/catalog.json');if(!response.ok)throw new Error('Catalog unavailable');catalog=await response.json();render();}catch(error){main.innerHTML=`<div class="empty"><h2>The library couldn’t open.</h2><p>${esc(error.message)}. Run npm run catalog and reload.</p></div>`;}
 
 async function renderIntegrated(id,token){

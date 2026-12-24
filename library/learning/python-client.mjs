@@ -6,31 +6,49 @@ function destroy() {
   worker?.terminate();
   worker = null;
 }
+const DEFAULT_MAX_STEPS = 250;
+function normalizeMaxSteps(raw) {
+  if (raw === undefined || raw === null || typeof raw === "boolean") {
+    return DEFAULT_MAX_STEPS;
+  }
+  const value = Number(raw);
+  if (!Number.isFinite(value)) return DEFAULT_MAX_STEPS;
+  return Math.max(1, Math.min(2000, Math.trunc(value)));
+}
+function emptyResult(error) {
+  return {
+    output: "",
+    error,
+    variables: {},
+    trace: [],
+    truncated: false,
+  };
+}
 export function cancelPython() {
   if (pending) {
     clearTimeout(pending.timer);
-    pending.resolve({
-      output: "",
-      error: "Execution cancelled.",
-      variables: {},
-      trace: [],
-    });
+    pending.resolve(emptyResult("Execution cancelled."));
     pending = null;
   }
   destroy();
 }
 export function runPython(
   code,
-  { timeoutMs = 20000, input = [], inspect = false, fixtures = {} } = {},
+  {
+    timeoutMs = 20000,
+    input = [],
+    inspect = false,
+    fixtures = {},
+    maxSteps = DEFAULT_MAX_STEPS,
+  } = {},
 ) {
   if (pending)
-    return Promise.resolve({
-      output: "",
-      error:
+    return Promise.resolve(
+      emptyResult(
         "Another Python exercise is running. Cancel it before starting a new one.",
-      variables: {},
-      trace: [],
-    });
+      ),
+    );
+  const clampedMaxSteps = normalizeMaxSteps(maxSteps);
   return new Promise((resolve) => {
     try {
       if (!worker) {
@@ -52,20 +70,18 @@ export function runPython(
           clearTimeout(pending.timer);
           const done = pending.resolve;
           pending = null;
-          done(data.result);
+          done({ truncated: false, ...data.result });
         };
         worker.onerror = (event) => {
           if (pending) {
             clearTimeout(pending.timer);
             const done = pending.resolve;
             pending = null;
-            done({
-              output: "",
-              error:
+            done(
+              emptyResult(
                 event.message || "Python could not start. Please try again.",
-              variables: {},
-              trace: [],
-            });
+              ),
+            );
           }
           destroy();
         };
@@ -82,12 +98,19 @@ export function runPython(
           90000,
         ),
       };
-      worker.postMessage({ id, code, input, inspect, fixtures });
+      worker.postMessage({
+        id,
+        code,
+        input,
+        inspect,
+        fixtures,
+        maxSteps: clampedMaxSteps,
+      });
     } catch (error) {
       if (pending) clearTimeout(pending.timer);
       pending = null;
       destroy();
-      resolve({ output: "", error: error.message, variables: {}, trace: [] });
+      resolve(emptyResult(error.message));
     }
   });
 }
@@ -96,5 +119,5 @@ function finishTimeout(message) {
   const done = pending.resolve;
   pending = null;
   destroy();
-  done({ output: "", error: message, variables: {}, trace: [] });
+  done(emptyResult(message));
 }

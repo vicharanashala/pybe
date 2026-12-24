@@ -2,7 +2,6 @@ import React, { useState, useEffect, useMemo } from "react";
 import {
   assembleCode,
   correctOrder,
-  hintFor,
   parseTemplate,
   validateOutput,
 } from "../../../library/learning/core.mjs";
@@ -10,10 +9,25 @@ import {
   cancelPython,
   runPython,
 } from "../../../library/learning/python-client.mjs";
+import { resolveLadderHint } from "../../../shared/hint-ladder.mjs";
+import { recordHintEvidence } from "../../../shared/learning-evidence.mjs";
+import { ExecutionLab } from "./ExecutionLab.jsx";
 import { LessonText } from "./RichText.jsx";
-function Inspector({ result }) {
+function defaultStorage() {
+  try {
+    return typeof window !== "undefined" ? window.localStorage : null;
+  } catch {
+    return null;
+  }
+}
+function Inspector({ result, code, itemId }) {
+  const [open, setOpen] = useState(false);
   return (
-    <details className="lesson-inspector">
+    <details
+      className="lesson-inspector"
+      open={open}
+      onToggle={(e) => setOpen(e.currentTarget.open)}
+    >
       <summary>Inspect variables and execution</summary>
       <dl>
         {Object.entries(result.variables || {}).map(([name, value]) => (
@@ -27,17 +41,14 @@ function Inspector({ result }) {
           </div>
         ))}
       </dl>
-      {result.trace?.length > 0 && (
-        <>
-          <p>First {result.trace.length} execution steps</p>
-          <ol>
-            {result.trace.map((step, i) => (
-              <li key={i}>
-                Line {step.line}: <code>{JSON.stringify(step.variables)}</code>
-              </li>
-            ))}
-          </ol>
-        </>
+      {open && (
+        <ExecutionLab
+          code={code}
+          result={result}
+          itemId={itemId}
+          requirePrediction={false}
+          title="Step-by-step execution trace"
+        />
       )}
     </details>
   );
@@ -51,9 +62,11 @@ export function CodeStage({ caseStudy, onComplete, inspectVariables = false }) {
   const order = useMemo(() => correctOrder(stage), [stage]);
   const [values, setValues] = useState([]),
     [attempts, setAttempts] = useState(0),
-    [hint, setHint] = useState("");
+    [hint, setHint] = useState(""),
+    [hintMeta, setHintMeta] = useState(null);
   const [draft, setDraft] = useState(stage.codeTemplate),
-    [input, setInput] = useState("");
+    [input, setInput] = useState(""),
+    [lastCode, setLastCode] = useState("");
   const [result, setResult] = useState(null),
     [running, setRunning] = useState(false),
     [complete, setComplete] = useState(false);
@@ -64,13 +77,27 @@ export function CodeStage({ caseStudy, onComplete, inspectVariables = false }) {
       setValues([...values, token.value]);
       setAttempts(0);
       setHint("");
+      setHintMeta(null);
     } else {
       const count = attempts + 1;
       setAttempts(count);
       const correct = stage.tokens.find(
         (t) => t.value === order[values.length],
       );
-      setHint(token.hint || hintFor(correct, count));
+      const resolved = resolveLadderHint(correct, count, {
+        chosenToken: token,
+        conceptReveal: caseStudy.stage2?.conceptReveal,
+        codeTemplate: stage.codeTemplate,
+        blankIndex: values.length,
+        scenario: caseStudy.scenario,
+      });
+      setHint(resolved.text);
+      setHintMeta(resolved);
+      recordHintEvidence(
+        defaultStorage(),
+        `${caseStudy.id}:blank-${values.length}`,
+        { tier: resolved.level, revealed: resolved.revealed },
+      );
     }
   };
   const execute = async () => {
@@ -92,6 +119,7 @@ export function CodeStage({ caseStudy, onComplete, inspectVariables = false }) {
     setResult(null);
     setComplete(false);
     const code = freeform ? draft : assembleCode(parts, values);
+    setLastCode(code);
     const response = await runPython(code, {
       input: input ? input.split("\n") : [],
       inspect: inspectVariables,
@@ -160,6 +188,11 @@ export function CodeStage({ caseStudy, onComplete, inspectVariables = false }) {
       )}
       {hint && (
         <div className="lesson-feedback" role="status">
+          {hintMeta?.tier && (
+            <span className="lesson-hint-tier">
+              Hint {hintMeta.level}/4 · {hintMeta.tier}
+            </span>
+          )}
           <LessonText text={hint} />
         </div>
       )}
@@ -198,7 +231,9 @@ export function CodeStage({ caseStudy, onComplete, inspectVariables = false }) {
               setValues([]);
               setComplete(false);
               setResult(null);
+              setLastCode("");
               setHint("");
+              setHintMeta(null);
               setAttempts(0);
             }}
           >
@@ -220,7 +255,13 @@ export function CodeStage({ caseStudy, onComplete, inspectVariables = false }) {
                   `Compare the output with the expected result: ${result.validation.expected}`}
               </p>
             )}
-            {inspectVariables && <Inspector result={result} />}
+            {inspectVariables && (
+              <Inspector
+                result={result}
+                code={lastCode || (freeform ? draft : assembleCode(parts, values))}
+                itemId={caseStudy.id}
+              />
+            )}
           </>
         )}
       </div>

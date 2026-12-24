@@ -24,11 +24,34 @@ import {
   createDebugAPI,
   translateCodeToEnglish,
 } from "../../../case-studies/debugging-find-and-squash-the-bug/client/src/local-learning.mjs";
+import { buildThinkAloudSteps } from "../../../shared/story-debugging.mjs";
+import { recordDebugEvidence } from "../../../shared/learning-evidence.mjs";
 const useStoryPython = createStoryPythonHook(React);
 
-const api = async (path, options) => ({
-  english: await translateCodeToEnglish(JSON.parse(options.body).code),
-});
+function defaultStorage() {
+  try {
+    return typeof window !== "undefined" ? window.localStorage : null;
+  } catch {
+    return null;
+  }
+}
+
+function readBugRouteTarget() {
+  try {
+    const hash =
+      typeof window !== "undefined"
+        ? decodeURIComponent(window.location.hash.slice(1))
+        : "";
+    const [, queryString = ""] = hash.split("?");
+    const params = new URLSearchParams(queryString);
+    return {
+      bugId: params.get("bug") || "",
+      debugConcept: params.get("debugConcept") || "",
+    };
+  } catch {
+    return { bugId: "", debugConcept: "" };
+  }
+}
 
 export default function App({
   onComplete,
@@ -60,11 +83,15 @@ export default function App({
   );
   const [analytics, setAnalytics] = useState(null);
   const [roadmap, setRoadmap] = useState([]);
+  const initialBugTarget = useMemo(() => readBugRouteTarget(), []);
+  const requestedBugIdRef = useRef(
+    showDebug ? initialBugTarget.bugId : "",
+  );
   const [filters, setFilters] = useState({
     q: "",
     difficulty: "",
     concept: "",
-    debugConcept: "",
+    debugConcept: showDebug ? initialBugTarget.debugConcept : "",
   });
   const [form, setForm] = useState({
     learnerName: "Guest learner",
@@ -77,7 +104,11 @@ export default function App({
   const [submitting, setSubmitting] = useState(false);
 
   // Debug states
-  const [tab, setTab] = useState("scenarios");
+  const [tab, setTab] = useState(
+    showDebug && (initialBugTarget.bugId || initialBugTarget.debugConcept)
+      ? "debug-int"
+      : "scenarios",
+  );
   const [debugChallenges, setDebugChallenges] = useState([]);
   const [selectedChallenge, setSelectedChallenge] = useState(null);
   const [userCode, setUserCode] = useState("");
@@ -130,7 +161,16 @@ export default function App({
         ? current
         : scenarioData[0] || null,
     );
-    setSelectedChallenge((current) => current || debugData[0] || null);
+    setSelectedChallenge((current) => {
+      if (requestedBugIdRef.current) {
+        const target = debugData.find(
+          (c) => c._id === requestedBugIdRef.current,
+        );
+        requestedBugIdRef.current = "";
+        if (target) return target;
+      }
+      return current || debugData[0] || null;
+    });
     setLoading(false);
   }
 
@@ -761,6 +801,45 @@ function BugHunterPanel({
   const [viewMode, setViewMode] = useState("python");
   const [englishTranslation, setEnglishTranslation] = useState("");
   const [isTranslating, setIsTranslating] = useState(false);
+  const [thinkStep, setThinkStep] = useState(1);
+  const [thinkNotes, setThinkNotes] = useState({});
+
+  const lastUserMessage = useMemo(() => {
+    for (let i = chatMessages.length - 1; i >= 0; i--) {
+      if (chatMessages[i]?.role === "user") return chatMessages[i].content;
+    }
+    return "";
+  }, [chatMessages]);
+
+  const thinkAloudSteps = useMemo(
+    () =>
+      buildThinkAloudSteps(challenge, userCode, lastUserMessage, debugResult),
+    [challenge, userCode, lastUserMessage, debugResult],
+  );
+
+  useEffect(() => {
+    setThinkStep(1);
+    setThinkNotes({});
+  }, [challenge]);
+
+  useEffect(() => {
+    if (!challenge?._id) return;
+    if (debugResult?.success) {
+      setThinkStep(6);
+      recordDebugEvidence(defaultStorage(), challenge._id, {
+        stepReached: 6,
+        completed: true,
+        incrementAttempt: true,
+      });
+    } else if (debugResult?.failedCase) {
+      setThinkStep((prev) => (prev < 2 ? 2 : prev));
+      recordDebugEvidence(defaultStorage(), challenge._id, {
+        stepReached: Math.max(thinkStep, 2),
+        completed: false,
+        incrementAttempt: true,
+      });
+    }
+  }, [debugResult, challenge]);
 
   useEffect(() => {
     setViewMode("python");
@@ -786,12 +865,9 @@ function BugHunterPanel({
       !isTranslating
     ) {
       setIsTranslating(true);
-      api("/debug/translate", {
-        method: "POST",
-        body: JSON.stringify({ code: userCode }),
-      })
-        .then((data) => {
-          setEnglishTranslation(data.english);
+      translateCodeToEnglish(userCode)
+        .then((english) => {
+          setEnglishTranslation(english);
           setIsTranslating(false);
         })
         .catch((err) => {
@@ -1033,6 +1109,91 @@ function BugHunterPanel({
                 </div>
               </div>
             </div>
+          </div>
+        )}
+
+        {challenge && (
+          <div className="think-aloud-stepper" aria-label="Think-aloud debugging guide">
+            <div className="think-aloud-head">
+              <strong>Think-Aloud Debugging</strong>
+              <span>Step {thinkStep} of {thinkAloudSteps.length}</span>
+            </div>
+            <div className="think-aloud-steps" role="tablist" aria-label="Debugging steps">
+              {thinkAloudSteps.map((item) => {
+                const active = item.number === thinkStep;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    className={`think-aloud-chip${active ? " active" : ""}`}
+                    onClick={() => {
+                      setThinkStep(item.number);
+                      recordDebugEvidence(defaultStorage(), challenge._id, {
+                        stepReached: item.number,
+                        completed: Boolean(isResolved),
+                      });
+                    }}
+                  >
+                    {item.number}. {item.id}
+                  </button>
+                );
+              })}
+            </div>
+            {thinkAloudSteps[thinkStep - 1] && (
+              <div className="think-aloud-body">
+                <h4>
+                  {thinkAloudSteps[thinkStep - 1].number}.{" "}
+                  {thinkAloudSteps[thinkStep - 1].title}
+                </h4>
+                <p className="think-aloud-prompt">
+                  {thinkAloudSteps[thinkStep - 1].prompt}
+                </p>
+                <p className="think-aloud-guidance">
+                  {thinkAloudSteps[thinkStep - 1].guidance}
+                </p>
+                <label className="think-aloud-note">
+                  <span>Your quick note (optional)</span>
+                  <input
+                    type="text"
+                    value={thinkNotes[thinkStep] || ""}
+                    placeholder="Jot your thought in one line…"
+                    onChange={(e) =>
+                      setThinkNotes((prev) => ({
+                        ...prev,
+                        [thinkStep]: e.target.value,
+                      }))
+                    }
+                  />
+                </label>
+                <div className="think-aloud-nav">
+                  <button
+                    type="button"
+                    className="secondary"
+                    disabled={thinkStep <= 1}
+                    onClick={() => setThinkStep((prev) => Math.max(1, prev - 1))}
+                  >
+                    ‹ Previous
+                  </button>
+                  <button
+                    type="button"
+                    className="secondary"
+                    disabled={thinkStep >= thinkAloudSteps.length}
+                    onClick={() => {
+                      const next = Math.min(thinkAloudSteps.length, thinkStep + 1);
+                      setThinkStep(next);
+                      recordDebugEvidence(defaultStorage(), challenge._id, {
+                        stepReached: next,
+                        completed: Boolean(isResolved),
+                      });
+                    }}
+                  >
+                    Next step ›
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
         )}
 
