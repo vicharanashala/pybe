@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pie-Thon's Pizza Adventure</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="top"><button class="logo" data-go="home">🐍 Pie<span>Thon</span></button><div style="flex:1"></div><div class="xp">Chapters done: <b id="xp">0</b>/7</div></header>
+<main>
+<section id="home" class="view"><div class="hero"><div class="big-emoji">🐍🍕</div><h1>Pie-Thon's Pizza Adventure</h1>
+ <p class="tag">Help a tiny snake chef catch the runaway pizzas!</p><button class="btn xl" id="start">▶ Play</button></div>
+ <div class="wrap"><h2>Pie-Thon's trail</h2><div class="trail" id="trail"></div><p class="center">Tap a circle to play. Finish one to unlock the next!</p></div></section>
+<section id="game" class="view"><div class="wrap"><div id="stage"></div>
+ <div class="stepnav"><button class="btn ghost" id="sb">← Back</button><div id="dots"></div><button class="btn" id="sn">Next ➜</button></div></div></section>
+</main><script src="script.js"></script></body></html>
