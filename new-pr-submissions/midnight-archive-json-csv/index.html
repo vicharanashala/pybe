@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Midnight Archive — The Missing Records Mystery | PyBe</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar" role="banner">
+      <div class="topbar-left">
+        <button id="btn-sidebar-toggle" class="icon-btn mobile-only" type="button" aria-label="Toggle chapter menu" aria-expanded="false" aria-controls="sidebar">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+        <button id="btn-home" class="brand-btn" type="button" aria-label="Return to Midnight Archive overview">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="26" height="26" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="5" width="24" height="22" rx="3" stroke="currentColor" stroke-width="1.8" />
+              <line x1="9" y1="11" x2="23" y2="11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+              <line x1="9" y1="16" x2="18" y2="16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+              <circle cx="21" cy="20.5" r="3" stroke="currentColor" stroke-width="1.5" />
+              <line x1="23.2" y1="22.7" x2="25.5" y2="25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-title">Midnight Archive</span>
+            <span class="brand-subtitle">JSON &amp; CSV Serialization</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="topbar-right">
+        <div class="progress-summary" aria-label="Investigation progress">
+          <span id="progress-label" class="progress-label">0 / 7 chapters completed</span>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" id="progress-bar-wrap">
+            <div id="progress-fill" class="progress-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+        <button id="btn-reset-progress" class="btn btn-ghost btn-sm" type="button" title="Clear saved progress and drafts">Reset</button>
+      </div>
+    </header>
+
+    <!-- Landing / Opening View -->
+    <main id="landing-view" class="landing-view">
+      <section class="hero">
+        <div class="hero-content">
+          <p class="eyebrow">Case File #1924-B &middot; PyBe Interactive Case Study</p>
+          <h1 class="hero-title">Midnight Archive<span class="hero-title-sub">The Missing Records Mystery</span></h1>
+          <p class="hero-lead">
+            At 00:47, the Midnight Archive&rsquo;s digital vault went silent. Its catalogue entries vanished from memory, the night visitor register turned into raw comma-separated lines, and the emergency recovery dump came back partially corrupted. Across seven interactive chapters, use Python&rsquo;s <code>json</code> and <code>csv</code> modules to decode, preserve, repair, and reconstruct the missing records.
+          </p>
+          <div class="hero-actions">
+            <button id="btn-start" class="btn btn-primary btn-lg" type="button">Start Investigation</button>
+            <button id="btn-resume" class="btn btn-secondary btn-lg hidden" type="button">Resume Chapter</button>
+          </div>
+          <p class="runtime-note">
+            <strong>Offline validation notice:</strong> This standalone case study runs entirely locally with no external libraries or remote Python runtime. Code exercises use deterministic local rule-based checks rather than a live Python interpreter.
+          </p>
+        </div>
+
+        <div class="hero-artifact" aria-hidden="true">
+          <div class="artifact-card">
+            <div class="artifact-card-head">
+              <span class="artifact-dot"></span>
+              <span>ARCHIVE VAULT &middot; LOG 00:47</span>
+            </div>
+            <pre class="artifact-pre"><code>{
+  "case_id": "MA-1924-B",
+  "status": "PARTIAL_LOSS",
+  "vault_locked": true,
+  "recovered_files": [
+    "catalogue_backup.json",
+    "visitor_register.csv",
+    "corrupted_dump.txt"
+  ],
+  "missing_entries": 4
+}</code></pre>
+            <div class="artifact-card-foot">
+              <span>Format: JSON (UTF-8)</span>
+              <span>Integrity: Under Review</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="landing-section">
+        <div class="section-heading">
+          <p class="eyebrow">Briefing</p>
+          <h2>Learning Objectives</h2>
+        </div>
+        <div class="objectives-grid">
+          <div class="objective-card">
+            <span class="objective-num">01</span>
+            <h3>Explain Serialization</h3>
+            <p>Understand why in-memory Python objects must be converted into structured text such as JSON or CSV for storage and transfer.</p>
+          </div>
+          <div class="objective-card">
+            <span class="objective-num">02</span>
+            <h3>Encode &amp; Decode Strings</h3>
+            <p>Convert between JSON strings and Python dictionaries using <code>json.loads()</code> and <code>json.dumps()</code> with readable indentation.</p>
+          </div>
+          <div class="objective-card">
+            <span class="objective-num">03</span>
+            <h3>Read &amp; Write Files Safely</h3>
+            <p>Persist and load structured records using <code>json.dump()</code>, <code>json.load()</code>, file modes, and <code>with</code> context managers.</p>
+          </div>
+          <div class="objective-card">
+            <span class="objective-num">04</span>
+            <h3>Handle Tabular CSV Logs</h3>
+            <p>Read and write spreadsheet-style records using <code>csv.reader()</code>, <code>csv.writer()</code>, and <code>newline=""</code>.</p>
+          </div>
+          <div class="objective-card">
+            <span class="objective-num">05</span>
+            <h3>Catch Corrupted Records</h3>
+            <p>Recognize malformed JSON syntax and protect applications with <code>try</code> / <code>except json.JSONDecodeError</code>.</p>
+          </div>
+          <div class="objective-card">
+            <span class="objective-num">06</span>
+            <h3>Combine Everything</h3>
+            <p>Trace and write an end-to-end recovery pipeline that validates JSON, exports a CSV summary, and seals a manifest file.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="landing-section">
+        <div class="section-heading">
+          <p class="eyebrow">Case Dossier</p>
+          <h2>Investigation Chapters</h2>
+        </div>
+        <div id="landing-chapters" class="chapters-grid" role="list"></div>
+      </section>
+    </main>
+
+    <!-- Investigation Workspace -->
+    <div id="workspace-view" class="workspace-view hidden">
+      <div id="sidebar-backdrop" class="sidebar-backdrop hidden" aria-hidden="true"></div>
+      <aside id="sidebar" class="sidebar" aria-label="Chapter navigation">
+        <div class="sidebar-header">
+          <span class="sidebar-title">Case Chapters</span>
+          <button id="btn-sidebar-close" class="icon-btn mobile-only" type="button" aria-label="Close chapter menu">&times;</button>
+        </div>
+        <nav id="sidebar-nav" class="sidebar-nav"></nav>
+        <div class="sidebar-footer">
+          <button id="btn-back-overview" class="btn btn-ghost btn-block" type="button">&larr; Case Overview</button>
+        </div>
+      </aside>
+
+      <main id="chapter-main" class="chapter-main" tabindex="-1">
+        <article id="chapter-content" class="chapter-content"></article>
+      </main>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>Midnight Archive &mdash; PyBe Case Study Submission (<code>new-pr-submissions/midnight-archive-json-csv/</code>)</span>
+        <span>Local-only &middot; No external APIs or CDNs</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
