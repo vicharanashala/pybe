@@ -1,0 +1,64 @@
+{
+  "register": "Mattur village register of the six ritus",
+  "note": "A simplified teaching summary of one talk on ritucharya (seasonal regimen). Educational only, not medical advice. Month ranges are approximate and differ by region and tradition.",
+  "ritus": [
+    {
+      "name": "Shishira",
+      "name_sa": "शिशिर",
+      "english": "Late winter",
+      "months": [1, 2],
+      "tendency": "Kapha accumulates",
+      "ahara": { "favour": ["warm food"], "avoid": [] },
+      "vihara": { "favour": ["exercise"], "avoid": ["cold exposure"] },
+      "yoga": "Surya namaskara"
+    },
+    {
+      "name": "Vasanta",
+      "name_sa": "वसन्त",
+      "english": "Spring",
+      "months": [3, 4],
+      "tendency": "Kapha is aggravated",
+      "ahara": { "favour": ["light diet", "honey", "herbal teas"], "avoid": [] },
+      "vihara": { "favour": ["gentle detox practices (panchakarma)"], "avoid": [] },
+      "yoga": "Light yoga"
+    },
+    {
+      "name": "Grishma",
+      "name_sa": "ग्रीष्म",
+      "english": "Summer",
+      "months": [5, 6],
+      "tendency": "Vata increases",
+      "ahara": { "favour": ["cooling foods", "proper hydration"], "avoid": [] },
+      "vihara": { "favour": [], "avoid": ["excessive sun exposure"] },
+      "yoga": "Shitali pranayama"
+    },
+    {
+      "name": "Varsha",
+      "name_sa": "वर्षा",
+      "english": "Monsoon",
+      "months": [7, 8],
+      "tendency": "Agni (digestive fire) weakens",
+      "ahara": { "favour": ["warm, light meals"], "avoid": ["raw foods"] },
+      "vihara": { "favour": ["hygiene"], "avoid": [] },
+      "yoga": "Gentle meditation"
+    },
+    {
+      "name": "Sharad",
+      "name_sa": "शरद",
+      "english": "Autumn",
+      "months": [9, 10],
+      "tendency": "Pitta is aggravated",
+      "ahara": { "favour": ["bitter foods", "sweet foods"], "avoid": ["spicy meals", "oily meals"] },
+      "vihara": { "favour": [], "avoid": [] }
+    },
+    {
+      "name": "Hemanta",
+      "name_sa": "हेमन्त",
+      "english": "Early winter",
+      "months": [11, 12],
+      "tendency": "Agni (digestive fire) is strong",
+      "ahara": { "favour": ["heavy, nourishing foods"], "avoid": [] },
+      "vihara": { "favour": ["strength-building exercise"], "avoid": [] }
+    }
+  ]
+}
