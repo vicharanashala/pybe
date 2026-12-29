@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Pattern Detective — The Missing Pattern Mystery | PyBe</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar" role="banner">
+      <div class="topbar-left">
+        <button id="btn-sidebar-toggle" class="icon-btn mobile-only" type="button" aria-label="Toggle chapter menu" aria-expanded="false" aria-controls="sidebar">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+        <button id="btn-home" class="brand-btn" type="button" aria-label="Return to Pattern Detective overview">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="14" cy="14" r="8" stroke="currentColor" stroke-width="2" />
+              <line x1="20" y1="20" x2="27" y2="27" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+              <circle cx="14" cy="14" r="2.2" fill="currentColor" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-title">The Pattern Detective</span>
+            <span class="brand-subtitle">Python Regular Expressions</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="topbar-right">
+        <div class="progress-summary" aria-label="Investigation progress">
+          <span id="progress-label" class="progress-label">0 / 7 chapters completed</span>
+          <div id="progress-bar-wrap" class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0">
+            <div id="progress-fill" class="progress-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+        <button id="btn-reset-progress" class="btn btn-ghost btn-sm" type="button" title="Clear saved progress and drafts">Reset</button>
+      </div>
+    </header>
+
+    <!-- Landing View -->
+    <main id="landing-view" class="landing-view">
+      <section class="hero">
+        <div class="hero-content">
+          <p class="eyebrow">Metro Bureau Forensics Lab &middot; Case #407</p>
+          <h1 class="hero-title">The Pattern Detective<span class="hero-title-sub">The Missing Pattern Mystery</span></h1>
+          <p class="hero-lead">
+            A key evidence ledger at the Metro Bureau vanished during the night shift, leaving behind fragmented dispatch logs, locker codes, badge stamps, and tampered contact lists. Across seven progressive chapters, learn Python&rsquo;s <code>re</code> module to spot real signals, discard decoys, and solve Case #407.
+          </p>
+          <div class="hero-actions">
+            <button id="btn-start" class="btn btn-primary btn-lg" type="button">Start Investigation</button>
+            <button id="btn-resume" class="btn btn-secondary btn-lg hidden" type="button">Resume Chapter</button>
+          </div>
+          <p class="runtime-note">
+            <strong>Simulated validation notice:</strong> This standalone submission runs entirely offline without a live Python interpreter. Live pattern previews use JavaScript&rsquo;s <code>RegExp</code> engine to simulate compatible patterns, and code exercises use deterministic local rule-based checks&mdash;not actual Python execution.
+          </p>
+        </div>
+
+        <div class="hero-artifact" aria-hidden="true">
+          <div class="artifact-card">
+            <div class="artifact-card-head">
+              <span class="artifact-dot"></span>
+              <span>DISPATCH LOG &middot; NIGHT SHIFT</span>
+            </div>
+            <pre class="artifact-pre"><code>[02:14] SEAL-4821  BADGE: DET-09  OK
+[02:19] SEAL-12    BADGE: det-09  REJECT
+[02:27] ROOM-B04   k.rao@bureau.gov
+[02:33] STAMP: FILE.07 (raw match!)
+[02:41] PHONE: 555-0148-9921?</code></pre>
+            <div class="artifact-card-foot">
+              <span>Module: Python re</span>
+              <span>7 Interactive Chapters</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="landing-section">
+        <div class="section-heading">
+          <p class="eyebrow">Mission Briefing</p>
+          <h2>What You Will Master</h2>
+        </div>
+        <div class="objectives-grid">
+          <div class="objective-card">
+            <span class="objective-num">01</span>
+            <h3>Raw Strings &amp; Escaping</h3>
+            <p>Explain why <code>r"..."</code> protects backslashes in Python regex patterns and escape special metacharacters like <code>\.</code>.</p>
+          </div>
+          <div class="objective-card">
+            <span class="objective-num">02</span>
+            <h3>Character Classes</h3>
+            <p>Use ranges (<code>[A-Z]</code>, <code>[0-9]</code>), shorthands (<code>\d</code>, <code>\w</code>, <code>\s</code>), and negated sets (<code>[^...]</code>).</p>
+          </div>
+          <div class="objective-card">
+            <span class="objective-num">03</span>
+            <h3>Search vs. Match vs. Fullmatch</h3>
+            <p>Choose the right anchor behavior between <code>re.search()</code>, <code>re.match()</code>, and <code>re.fullmatch()</code>.</p>
+          </div>
+          <div class="objective-card">
+            <span class="objective-num">04</span>
+            <h3>Quantifiers</h3>
+            <p>Control repetition precisely with <code>*</code>, <code>+</code>, <code>?</code>, <code>{n}</code>, and <code>{n,m}</code>.</p>
+          </div>
+          <div class="objective-card">
+            <span class="objective-num">05</span>
+            <h3>Groups &amp; Iterators</h3>
+            <p>Extract structured fields with capturing groups <code>(...)</code>, <code>re.findall()</code>, and <code>re.finditer()</code>.</p>
+          </div>
+          <div class="objective-card">
+            <span class="objective-num">06</span>
+            <h3>Practical Validation</h3>
+            <p>Validate emails, phone numbers, and ID codes safely&mdash;and recognize the limits of simple regex checks.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="landing-section">
+        <div class="section-heading">
+          <p class="eyebrow">Case Files</p>
+          <h2>Seven Investigation Chapters</h2>
+        </div>
+        <div id="landing-chapters" class="chapters-grid" role="list"></div>
+      </section>
+    </main>
+
+    <!-- Investigation Workspace -->
+    <div id="workspace-view" class="workspace-view hidden">
+      <div id="sidebar-backdrop" class="sidebar-backdrop hidden" aria-hidden="true"></div>
+      <aside id="sidebar" class="sidebar" aria-label="Chapter navigation">
+        <div class="sidebar-header">
+          <span class="sidebar-title">Case Chapters</span>
+          <button id="btn-sidebar-close" class="icon-btn mobile-only" type="button" aria-label="Close chapter menu">&times;</button>
+        </div>
+        <nav id="sidebar-nav" class="sidebar-nav"></nav>
+        <div class="sidebar-footer">
+          <button id="btn-back-overview" class="btn btn-ghost btn-block" type="button">&larr; Case Overview</button>
+        </div>
+      </aside>
+
+      <main id="chapter-main" class="chapter-main" tabindex="-1">
+        <article id="chapter-content" class="chapter-content"></article>
+      </main>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>The Pattern Detective &mdash; PyBe Case Study Submission (<code>new-pr-submissions/regular-expressions-pattern-detective/</code>)</span>
+        <span>Local-only &middot; Zero external dependencies</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
