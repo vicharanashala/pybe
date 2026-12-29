@@ -984,6 +984,9 @@ def analyze_log(log_text):
   const progressBarWrap = document.getElementById("progress-bar-wrap");
   const btnStart = document.getElementById("btn-start");
   const btnResume = document.getElementById("btn-resume");
+  const btnHeroPlayground = document.getElementById("btn-hero-playground");
+  const btnNavPlayground = document.getElementById("btn-nav-playground");
+  const btnSidebarPlayground = document.getElementById("btn-sidebar-playground");
   const btnHome = document.getElementById("btn-home");
   const btnBackOverview = document.getElementById("btn-back-overview");
   const btnReset = document.getElementById("btn-reset-progress");
@@ -1340,7 +1343,339 @@ def analyze_log(log_text):
     if (finishBtn) finishBtn.addEventListener("click", showLanding);
   }
 
+  /* ── Regex Playground (JS RegExp Simulation) ─────────────────────────── */
+
+  const PLAYGROUND_EXAMPLE = {
+    pattern: "\\b(SEAL-\\d{3,5})\\b|\\b(DET-\\d{2})\\b|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}",
+    text:
+`[02:14] SEAL-4821 | DET-09 | k.rao@bureau.gov
+[02:19] SEAL-12   | det-09 | invalid@
+[02:27] SEAL-730  | DET-14 | m.chen@metro-lab.org
+[02:33] STAMP: FILE.07 (try toggling flags i or m!)
+[02:41] SEAL-991122 | NOTE: <b>safe escaped preview</b>`,
+    flags: { g: true, i: false, m: false }
+  };
+
+  let pgState = {
+    pattern: PLAYGROUND_EXAMPLE.pattern,
+    text: PLAYGROUND_EXAMPLE.text,
+    flags: { ...PLAYGROUND_EXAMPLE.flags }
+  };
+
+  /**
+   * Pure, safe JS RegExp evaluator for the Regex Playground.
+   * - Always escapes HTML in highlighted output (prevents XSS / HTML injection).
+   * - Safely advances lastIndex on zero-length matches to prevent infinite loops.
+   * - Caps iterations as an extra safeguard against runaway patterns.
+   */
+  function evaluatePlayground(text, pattern, flags) {
+    const flagStr = `${flags.g ? "g" : ""}${flags.i ? "i" : ""}${flags.m ? "m" : ""}`;
+    if (!pattern) {
+      return {
+        ok: true,
+        emptyPattern: true,
+        flagStr,
+        matches: [],
+        zeroLengthCount: 0,
+        highlightedHtml: escapeHtml(text),
+        error: null
+      };
+    }
+
+    let re;
+    try {
+      re = new RegExp(pattern, flagStr);
+    } catch (err) {
+      return {
+        ok: false,
+        emptyPattern: false,
+        flagStr,
+        matches: [],
+        zeroLengthCount: 0,
+        highlightedHtml: escapeHtml(text),
+        error: err.message
+      };
+    }
+
+    const matches = [];
+    let zeroLengthCount = 0;
+    const MAX_MATCHES = 500;
+
+    if (flags.g) {
+      let match;
+      while ((match = re.exec(text)) !== null) {
+        matches.push({
+          index: matches.length + 1,
+          value: match[0],
+          start: match.index,
+          end: match.index + match[0].length,
+          groups: match.slice(1)
+        });
+        if (match[0].length === 0) {
+          zeroLengthCount += 1;
+          if (re.lastIndex >= text.length) break;
+          re.lastIndex += 1;
+        }
+        if (matches.length >= MAX_MATCHES) break;
+      }
+    } else {
+      const match = re.exec(text);
+      if (match) {
+        matches.push({
+          index: 1,
+          value: match[0],
+          start: match.index,
+          end: match.index + match[0].length,
+          groups: match.slice(1)
+        });
+        if (match[0].length === 0) zeroLengthCount = 1;
+      }
+    }
+
+    let html = "";
+    let cursor = 0;
+    for (const m of matches) {
+      if (m.start < cursor) continue;
+      if (m.start > cursor) html += escapeHtml(text.slice(cursor, m.start));
+      if (m.value.length > 0) {
+        html += `<span class="rx-match" title="Match #${m.index} [${m.start}..${m.end}]">${escapeHtml(m.value)}</span>`;
+      }
+      cursor = m.end;
+    }
+    if (cursor < text.length) html += escapeHtml(text.slice(cursor));
+
+    return {
+      ok: true,
+      emptyPattern: false,
+      flagStr,
+      matches,
+      zeroLengthCount,
+      highlightedHtml: html,
+      error: null
+    };
+  }
+
+  function updatePlaygroundNavState(isActive) {
+    btnNavPlayground.classList.toggle("nav-active-tool", isActive);
+    btnSidebarPlayground.classList.toggle("nav-active-tool", isActive);
+  }
+
+  function renderPlayground() {
+    chapterContent.innerHTML = `
+      <header class="chapter-header">
+        <div class="chapter-meta-row">
+          <span class="chapter-kicker">Metro Bureau Forensics Lab &middot; Sandbox Tool</span>
+          <span class="validation-badge">JS RegExp Simulation &mdash; Not Python</span>
+        </div>
+        <h1 class="chapter-title">Regex Playground</h1>
+        <p class="chapter-topic">Test custom patterns against sample evidence logs with live highlighting, match positions, and flags.</p>
+      </header>
+
+      <section class="panel lab-panel">
+        <div class="panel-label">
+          <span>Interactive Pattern Workbench</span>
+          <span id="pg-flag-summary" class="validation-badge">Flags: /g</span>
+        </div>
+
+        <div class="pg-grid">
+          <div>
+            <label for="pg-pattern-input" class="pg-field-label">Regex Pattern</label>
+            <div class="pg-pattern-row">
+              <span class="pg-slash" aria-hidden="true">/</span>
+              <input id="pg-pattern-input" class="pg-pattern-input" type="text" value="${escapeHtml(pgState.pattern)}" placeholder="e.g. \\bSEAL-\\d{3,5}\\b" spellcheck="false" autocomplete="off" />
+              <span class="pg-slash" aria-hidden="true">/</span>
+              <span id="pg-flags-preview" class="pg-flags-preview" aria-hidden="true">g</span>
+            </div>
+            <div class="pg-flags-bar" role="group" aria-label="Regex flags">
+              <label class="pg-flag-chip">
+                <input id="pg-flag-g" type="checkbox" ${pgState.flags.g ? "checked" : ""} />
+                <span><code>g</code> Global (all matches)</span>
+              </label>
+              <label class="pg-flag-chip">
+                <input id="pg-flag-i" type="checkbox" ${pgState.flags.i ? "checked" : ""} />
+                <span><code>i</code> Case-insensitive</span>
+              </label>
+              <label class="pg-flag-chip">
+                <input id="pg-flag-m" type="checkbox" ${pgState.flags.m ? "checked" : ""} />
+                <span><code>m</code> Multiline (<code>^</code> / <code>$</code>)</span>
+              </label>
+            </div>
+            <div class="pg-actions">
+              <button id="pg-btn-example" class="btn btn-secondary btn-sm" type="button">Reset to Example</button>
+              <button id="pg-btn-clear-pattern" class="btn btn-ghost btn-sm" type="button">Clear Pattern</button>
+              <button id="pg-btn-clear-text" class="btn btn-ghost btn-sm" type="button">Clear Text</button>
+            </div>
+          </div>
+
+          <div>
+            <label for="pg-text-input" class="pg-field-label">Test Text</label>
+            <textarea id="pg-text-input" class="pg-textarea" placeholder="Paste or type sample evidence text here..." spellcheck="false">${escapeHtml(pgState.text)}</textarea>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="pg-stats-row">
+          <div class="panel-label" style="margin:0;"><span>Live Results</span></div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span id="pg-count-pill" class="pg-count-pill">0 matches</span>
+            <button id="pg-btn-copy" class="btn btn-secondary btn-sm" type="button">Copy Matches</button>
+          </div>
+        </div>
+
+        <div id="pg-error-banner" class="pg-error-banner hidden" role="alert"></div>
+        <div id="pg-highlight-box" class="lab-highlight-box" aria-live="polite"></div>
+        <p id="pg-zero-note" class="pg-zero-note hidden"></p>
+
+        <div id="pg-match-list" class="data-table-wrap pg-match-list"></div>
+
+        <div class="callout pg-compat-note">
+          <strong>Simulation note:</strong> This playground runs JavaScript&rsquo;s built-in <code>RegExp</code> engine in your browser to simulate Python regular expressions&mdash;it does <strong>not</strong> execute Python code. Most beginner patterns behave the same, but some Python-specific features (such as inline flags like <code>(?i)</code>, named groups <code>(?P&lt;name&gt;...)</code>, or Python&rsquo;s <code>\\A</code> / <code>\\Z</code> anchors) differ in JavaScript.
+        </div>
+      </section>
+    `;
+
+    const patternInput = document.getElementById("pg-pattern-input");
+    const textInput = document.getElementById("pg-text-input");
+    const flagG = document.getElementById("pg-flag-g");
+    const flagI = document.getElementById("pg-flag-i");
+    const flagM = document.getElementById("pg-flag-m");
+    const flagsPreview = document.getElementById("pg-flags-preview");
+    const flagSummary = document.getElementById("pg-flag-summary");
+    const countPill = document.getElementById("pg-count-pill");
+    const errorBanner = document.getElementById("pg-error-banner");
+    const highlightBox = document.getElementById("pg-highlight-box");
+    const zeroNote = document.getElementById("pg-zero-note");
+    const matchList = document.getElementById("pg-match-list");
+    const copyBtn = document.getElementById("pg-btn-copy");
+
+    let lastMatches = [];
+
+    const refresh = () => {
+      pgState.pattern = patternInput.value;
+      pgState.text = textInput.value;
+      pgState.flags = { g: flagG.checked, i: flagI.checked, m: flagM.checked };
+
+      const res = evaluatePlayground(pgState.text, pgState.pattern, pgState.flags);
+      flagsPreview.textContent = res.flagStr || "—";
+      flagSummary.textContent = `Flags: /${res.flagStr || "(none)"}`;
+      highlightBox.innerHTML = pgState.text.length ? res.highlightedHtml : '<span style="color:var(--text-muted);">(empty test text)</span>';
+
+      if (!res.ok) {
+        errorBanner.classList.remove("hidden");
+        errorBanner.innerHTML = `<strong>Invalid regex pattern:</strong> ${escapeHtml(res.error)}`;
+        countPill.textContent = "Error";
+        countPill.classList.add("empty");
+        zeroNote.classList.add("hidden");
+        matchList.innerHTML = "";
+        lastMatches = [];
+        return;
+      }
+
+      errorBanner.classList.add("hidden");
+      lastMatches = res.matches;
+      const count = res.matches.length;
+      countPill.textContent = `${count} match${count === 1 ? "" : "es"}`;
+      countPill.classList.toggle("empty", count === 0);
+
+      if (res.zeroLengthCount > 0) {
+        zeroNote.classList.remove("hidden");
+        zeroNote.textContent = `Note: ${res.zeroLengthCount} zero-length match${res.zeroLengthCount === 1 ? "" : "es"} detected. Cursor advanced safely to prevent an infinite loop.`;
+      } else {
+        zeroNote.classList.add("hidden");
+      }
+
+      if (res.emptyPattern) {
+        matchList.innerHTML = '<p style="color:var(--text-muted);margin:0;">Enter a regex pattern above to inspect matches and positions.</p>';
+      } else if (count === 0) {
+        matchList.innerHTML = '<p style="color:var(--text-muted);margin:0;">No matches found for this pattern and flag combination.</p>';
+      } else {
+        matchList.innerHTML = `
+          <table class="data-table">
+            <thead>
+              <tr><th>#</th><th>Matched Value</th><th>Position (start–end)</th><th>Length</th></tr>
+            </thead>
+            <tbody>
+              ${res.matches
+                .map(
+                  (m) => `
+                <tr>
+                  <td>${m.index}</td>
+                  <td><code>${m.value.length ? escapeHtml(m.value) : "(empty match)"}</code></td>
+                  <td><code>${m.start}–${m.end}</code></td>
+                  <td>${m.value.length}</td>
+                </tr>`
+                )
+                .join("")}
+            </tbody>
+          </table>
+        `;
+      }
+    };
+
+    patternInput.addEventListener("input", refresh);
+    textInput.addEventListener("input", refresh);
+    flagG.addEventListener("change", refresh);
+    flagI.addEventListener("change", refresh);
+    flagM.addEventListener("change", refresh);
+
+    document.getElementById("pg-btn-example").addEventListener("click", () => {
+      patternInput.value = PLAYGROUND_EXAMPLE.pattern;
+      textInput.value = PLAYGROUND_EXAMPLE.text;
+      flagG.checked = PLAYGROUND_EXAMPLE.flags.g;
+      flagI.checked = PLAYGROUND_EXAMPLE.flags.i;
+      flagM.checked = PLAYGROUND_EXAMPLE.flags.m;
+      refresh();
+    });
+
+    document.getElementById("pg-btn-clear-pattern").addEventListener("click", () => {
+      patternInput.value = "";
+      refresh();
+      patternInput.focus();
+    });
+
+    document.getElementById("pg-btn-clear-text").addEventListener("click", () => {
+      textInput.value = "";
+      refresh();
+      textInput.focus();
+    });
+
+    copyBtn.addEventListener("click", async () => {
+      if (!lastMatches.length) {
+        copyBtn.textContent = "No Matches";
+        window.setTimeout(() => { copyBtn.textContent = "Copy Matches"; }, 1200);
+        return;
+      }
+      const summary = lastMatches
+        .map((m) => `#${m.index} [${m.start}..${m.end}] ${m.value}`)
+        .join("\n");
+      try {
+        await navigator.clipboard.writeText(summary);
+        copyBtn.textContent = "Copied!";
+        window.setTimeout(() => { copyBtn.textContent = "Copy Matches"; }, 1400);
+      } catch {
+        copyBtn.textContent = "Copy unavailable";
+        window.setTimeout(() => { copyBtn.textContent = "Copy Matches"; }, 1400);
+      }
+    });
+
+    refresh();
+  }
+
   /* ── View Switching ──────────────────────────────────────────────────── */
+
+  function openPlayground() {
+    activeChapterId = "playground";
+    closeSidebar();
+    landingView.classList.add("hidden");
+    workspaceView.classList.remove("hidden");
+    renderSidebar();
+    updatePlaygroundNavState(true);
+    renderPlayground();
+    updateProgressUI();
+    window.scrollTo({ top: 0, behavior: "auto" });
+    chapterMain.focus({ preventScroll: true });
+  }
 
   function openChapter(id) {
     const ch = CHAPTERS.find((c) => c.id === id);
@@ -1352,6 +1687,7 @@ def analyze_log(log_text):
     landingView.classList.add("hidden");
     workspaceView.classList.remove("hidden");
     renderSidebar();
+    updatePlaygroundNavState(false);
     renderChapter(ch);
     updateProgressUI();
     window.scrollTo({ top: 0, behavior: "auto" });
@@ -1361,6 +1697,7 @@ def analyze_log(log_text):
   function showLanding() {
     activeChapterId = null;
     closeSidebar();
+    updatePlaygroundNavState(false);
     workspaceView.classList.add("hidden");
     landingView.classList.remove("hidden");
     renderLandingChapters();
@@ -1384,6 +1721,9 @@ def analyze_log(log_text):
 
   btnStart.addEventListener("click", () => openChapter(1));
   btnResume.addEventListener("click", () => openChapter(state.lastChapter || 1));
+  btnHeroPlayground.addEventListener("click", openPlayground);
+  btnNavPlayground.addEventListener("click", openPlayground);
+  btnSidebarPlayground.addEventListener("click", openPlayground);
   btnHome.addEventListener("click", showLanding);
   btnBackOverview.addEventListener("click", showLanding);
   btnSidebarToggle.addEventListener("click", () => {
@@ -1397,7 +1737,8 @@ def analyze_log(log_text):
     if (!window.confirm("Reset all chapter progress and saved code drafts?")) return;
     state = { completed: [], drafts: {}, lastChapter: 1 };
     saveState();
-    if (activeChapterId !== null) openChapter(activeChapterId);
+    if (activeChapterId === "playground") openPlayground();
+    else if (activeChapterId !== null) openChapter(activeChapterId);
     else showLanding();
   });
 

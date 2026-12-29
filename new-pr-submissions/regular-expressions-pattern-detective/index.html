@@ -34,6 +34,7 @@
       </div>
 
       <div class="topbar-right">
+        <button id="btn-nav-playground" class="btn btn-ghost btn-sm" type="button">Regex Playground</button>
         <div class="progress-summary" aria-label="Investigation progress">
           <span id="progress-label" class="progress-label">0 / 7 chapters completed</span>
           <div id="progress-bar-wrap" class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0">
@@ -56,6 +57,7 @@
           <div class="hero-actions">
             <button id="btn-start" class="btn btn-primary btn-lg" type="button">Start Investigation</button>
             <button id="btn-resume" class="btn btn-secondary btn-lg hidden" type="button">Resume Chapter</button>
+            <button id="btn-hero-playground" class="btn btn-ghost btn-lg" type="button">Open Regex Playground</button>
           </div>
           <p class="runtime-note">
             <strong>Simulated validation notice:</strong> This standalone submission runs entirely offline without a live Python interpreter. Live pattern previews use JavaScript&rsquo;s <code>RegExp</code> engine to simulate compatible patterns, and code exercises use deterministic local rule-based checks&mdash;not actual Python execution.
@@ -139,6 +141,7 @@
         </div>
         <nav id="sidebar-nav" class="sidebar-nav"></nav>
         <div class="sidebar-footer">
+          <button id="btn-sidebar-playground" class="btn btn-secondary btn-block sidebar-tool-btn" type="button">Regex Playground</button>
           <button id="btn-back-overview" class="btn btn-ghost btn-block" type="button">&larr; Case Overview</button>
         </div>
       </aside>

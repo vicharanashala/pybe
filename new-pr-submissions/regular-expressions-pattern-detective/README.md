@@ -28,7 +28,12 @@ Before building this submission, `new-pr-submissions/regex-akbar-birbal-royal-wo
 
 - Dark slate forensics desk theme with warm amber and teal accents (distinct from both *Akbar & Birbal* and *Midnight Archive*).
 - Responsive desktop/mobile layout with collapsible chapter sidebar.
-- Interactive **Simulated Regex Scanner** in every chapter using JavaScript's `RegExp` engine with live match highlighting.
+- Dedicated **Regex Playground** accessible from the header bar, landing hero, and workspace sidebar:
+  - Custom regex pattern input with optional `g` (global), `i` (case-insensitive), and `m` (multiline) flags.
+  - Multiline test text editor preloaded with a forensic log example (plus **Reset to Example**, **Clear Pattern**, and **Clear Text** controls).
+  - Live highlighted preview, total match count, match table showing values and `start–end` positions, **Copy Matches**, and graceful zero-match handling.
+  - Friendly invalid-regex error banner, strict HTML escaping to prevent HTML/XSS injection, and safe cursor advancement for zero-length matches.
+- Interactive **Simulated Regex Scanner** in Chapters 1–6 using JavaScript's `RegExp` engine with live match highlighting.
 - Sample input/expected output tables in every mission.
 - Code editor with `Tab` 4-space indentation, `Enter` auto-indent, `localStorage` draft autosave, starter reset, **two-stage progressive hints**, and reference solution drawer.
 - Progress bar and completion badges with zero gamified points/stars.
@@ -54,6 +59,6 @@ Then open `http://localhost:8081`.
 
 ## Honest Runtime & Known Limitations
 
-- **No live Python execution:** This standalone app does not bundle Pyodide or a Python server. Live regex previews run JavaScript's `RegExp` engine as a simulation for compatible patterns, and mission checking uses deterministic local rule inspection plus simulated test cases. It is **not** a Python interpreter, and the UI explicitly labels this limitation on the home screen, labs, and mission panels.
+- **No live Python execution:** This standalone app does not bundle Pyodide or a Python server. Both the **Regex Playground** and chapter live regex previews run JavaScript's `RegExp` engine as a simulation for compatible patterns, and mission checking uses deterministic local rule inspection plus simulated test cases. It is **not** a Python interpreter, and some Python-specific features (such as inline flags like `(?i)`, named groups `(?P<name>...)`, or `\A`/`\Z` anchors) behave differently in JavaScript. The UI explicitly labels this limitation on the home screen, playground, labs, and mission panels.
 - **Not yet integrated into PyBe's catalog:** `shared/lesson-registry.json`, `library/catalog.json`, and existing accepted case studies were left untouched per PyBe's submission guidelines.
 - **Validation scope:** Chapter 6's email regex is a practical introductory pattern, not a full RFC 5322 parser.

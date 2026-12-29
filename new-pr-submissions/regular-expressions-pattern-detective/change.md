@@ -21,6 +21,15 @@ Added the complete standalone interactive PyBe case study **The Pattern Detectiv
 - Automated Node verification harness testing all 7 chapter validators (starter code fails, reference solutions pass, and targeted common mistakes are rejected) plus `renderRegexHighlights()` behavior.
 - `git status` and `git diff --stat` checked to confirm no unrelated files were modified.
 
+## Change Log — Regex Playground Enhancement
+
+Added a dedicated, responsive **Regex Playground** workspace without altering any of the seven existing chapters or unrelated repository files:
+
+- `index.html`: Added navigation buttons for **Regex Playground** in the top bar (`#btn-nav-playground`), landing hero (`#btn-hero-playground`), and workspace sidebar (`#btn-sidebar-playground`).
+- `styles.css`: Added slate/amber/teal styling for the Regex Playground grid, flag chips, live highlight box, error banner, match table, and mobile single-column layout.
+- `app.js`: Added `PLAYGROUND_EXAMPLE`, `evaluatePlayground()` (safe HTML escaping, invalid-regex error handling, `g`/`i`/`m` flags, zero-length match loop guard), `renderPlayground()`, `openPlayground()`, and `Copy Matches` / `Reset to Example` / `Clear Pattern` / `Clear Text` controls.
+- `README.md`: Documented the new Regex Playground feature and JavaScript-vs-Python simulation differences.
+
 ## Known Limitations
 
 - Live previews and mission checks use JavaScript `RegExp` simulation and deterministic rule inspection—not a live Python interpreter.
