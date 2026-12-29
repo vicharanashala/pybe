@@ -1,6 +1,6 @@
-# The Messenger Box: Lumi and the Sky Book
+# Lumi and the Sky Book
 
-A story-based case study for **HTTP requests and APIs**. A storm separates two friends, and Tara uses a messenger, Lumi (the `requests` library), to ask Arun's Sky Book for help for her dry Valley.
+A story-based case study for **HTTP requests and APIs**. A prosperous valley has lost its rain, and a storm has cut it off from the Keeper of the Sky Book. Tara, a girl from the village, asks him for help through a messenger, Lumi (the `requests` library).
 
 ## Concepts
 
@@ -14,6 +14,10 @@ A story-based case study for **HTTP requests and APIs**. A storm separates two f
 
 HTTP is how Python programs get data from weather, payment, map and many other services. Every scene ends with the learner writing the Python.
 
+## How it plays
+
+One screen with no scrolling. Each step shows one thing: a line of story or a character's thought, then its Python parallel, then a tap-to-build code task. Each scene earns something for the Valley, and a summary closes the story.
+
 ## Entry point and how to run
 
 Open `index.html` in a modern browser.
@@ -25,9 +29,8 @@ None. It is a single HTML file and needs no installation or internet connection.
 ## Limitations
 
 - The Sky Book server is simulated in the page. No real network requests are made.
-- Python lines are checked by a small built-in interpreter that supports only what the story needs. It does not yet use PyBe's shared Pyodide runtime.
+- Learners build code from tiles. The page checks the order of the tiles and does not execute Python, so it does not use PyBe's shared Pyodide runtime.
 
-
-Author
+## Author
 
 Naveena Shivagourishetti (GitHub: noo-nine)

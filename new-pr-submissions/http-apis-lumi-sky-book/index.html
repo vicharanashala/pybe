@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lumi and the Sky Book</title>
+<meta name="claude:search" content="A story game that teaches HTTP requests and APIs in Python. Tara asks the Keeper of the Sky Book for help through a tiny sprite, Lumi, and the learner builds code from tiles. Speech bubbles and code cards sit inside an animated night scene.">
+<style>
+:root{color-scheme:dark;--bg:#141033;--panel:#1f1a47;--line:#3a3270;--ink:#f3efff;--dim:#b9b0e0;--gold:#f5c542;--sky:#9fd8ff;--ok:#8be0a4;--bad:#ff9fb0}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:clamp(15px,2.3vh,19px)/1.45 system-ui,"Segoe UI",Arial,sans-serif}
+.app{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr);gap:8px;padding:8px 12px 12px;max-width:1500px;margin:0 auto}
+header{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.brand{margin:0;font-weight:800;color:var(--gold)}
+.goal{display:flex;align-items:center;gap:6px}
+.goal small{color:var(--dim)}
+.goal button{font-size:1.1em;background:var(--panel);border:1.5px solid var(--line);border-radius:10px;padding:2px 8px;cursor:pointer;filter:grayscale(1);opacity:.5}
+.goal button.on{border-color:var(--gold)}
+.goal button.won{filter:none;opacity:1;border-color:var(--ok);background:#1c3a36}
+main{display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr);gap:12px;min-height:0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:2.2vh 20px;display:flex;flex-direction:column;min-height:0}
+#beat{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;justify-content:center;gap:1.4vh}
+nav{display:flex;justify-content:space-between;gap:8px;padding-top:1vh}
+.stage{min-height:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#1b1640;display:flex;align-items:center}
+#map{display:block;width:100%;height:100%;overflow:visible}
+button{font:700 1em system-ui,"Segoe UI",Arial,sans-serif;border:0;border-radius:12px;padding:1.1vh 18px;cursor:pointer;background:var(--gold);color:#2a1f00}
+button.soft{background:transparent;color:var(--gold);border:1.5px solid var(--gold)}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.kicker{margin:0;color:var(--gold);font-size:.75em;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+p{margin:0}
+.big{font-size:1.25em}
+.who{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--dim)}
+.who i{font-style:normal;font-size:2em}
+.say{background:#fffaf0;color:#2a1f4a;border-radius:18px;padding:2vh 18px;font-size:1.25em}
+.say.think{background:transparent;color:var(--ink);border:2px dashed var(--dim);border-radius:40px;font-style:italic}
+.say.crow{background:#2b1f38;color:#ffdde5;border:1px solid var(--bad)}
+.choices{display:grid;gap:1vh}
+.choices button{text-align:left}
+.reply{color:var(--bad)}
+.clue{font-size:.9em;color:var(--sky)}
+.pair{display:grid;gap:.6vh;text-align:center}
+.pair div{border-radius:14px;padding:1.4vh 14px;border:1.5px solid var(--line);background:#15112f}
+.pair small{display:block;color:var(--dim);font-size:.72em;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.pair .py{border-color:var(--gold)}
+code,.code{font-family:ui-monospace,Menlo,Consolas,monospace}
+code{color:#ffe9a8}
+.code{background:#0b081e;border:1.5px solid var(--line);border-radius:12px;padding:1.2vh 12px;font-size:.82em;white-space:pre-wrap;overflow-wrap:anywhere}
+.code .now{display:inline-block;min-width:60%;border-bottom:2px dashed var(--gold);min-height:1.5em}
+.tiles{display:flex;flex-wrap:wrap;gap:6px}
+.tiles button,.code button{font:700 1em ui-monospace,Menlo,Consolas,monospace;background:#2a2360;color:var(--ink);border:1.5px solid var(--line);border-radius:9px;padding:.7vh 9px}
+.code button{padding:0;margin:0;border:0;border-radius:0;white-space:pre;font:inherit;background:transparent;color:#ffe9a8;text-decoration:underline dotted var(--dim);text-underline-offset:4px}
+.tiles button:disabled{opacity:.2}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.out{background:#070516;border-radius:10px;padding:1vh 12px;font:.85em ui-monospace,Menlo,Consolas,monospace;color:#d8ffe0;overflow-wrap:anywhere}
+.win{text-align:center}
+.win i{font-style:normal;font-size:3.5em;display:block;animation:pop .5s ease-out}
+@keyframes pop{from{transform:scale(.2)}70%{transform:scale(1.25)}}
+table{width:100%;border-collapse:collapse;font-size:.82em}
+td,th{text-align:left;padding:.7vh 6px;border-bottom:1px solid var(--line)}
+th{color:var(--dim);font-size:.8em;text-transform:uppercase}
+.name{fill:#fff;font-size:12px;font-weight:700;text-anchor:middle}
+.tiny{fill:#f7e9b0;font-size:8.5px;text-anchor:middle;font-weight:700}
+.lbl{fill:#1b1640;font-size:13px;font-weight:800;text-anchor:middle}
+#labels,#goPath,#backPath,#crow,#apiWindow,#valleyRain,#sprouts,#cracks,#seal,#lumi{transition:opacity .5s}
+#valleyGround{transition:fill 1.2s}
+#elders{transition:opacity .6s}
+.elder{animation:shove 1.8s ease-in-out infinite}
+@keyframes shove{0%,100%{transform:translateX(0)}50%{transform:translateX(34px)}70%{transform:translateX(-16px)}}
+#storm,#stamp,#board,#grain{transition:opacity .9s}
+.book rect{transition:fill .3s}
+.book.open rect{fill:#fff7cf;filter:url(#glow)}
+.bolt{opacity:0;animation:flash 4s infinite}.bolt.b2{animation-delay:2s}
+@keyframes flash{0%,88%,100%{opacity:0}90%,94%{opacity:1}}
+.drops line{animation:rainFall 1.1s linear infinite}
+@keyframes rainFall{0%{transform:translateY(-6px);opacity:.3}50%{opacity:1}100%{transform:translateY(18px);opacity:0}}
+.lumi-body{animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.wing{animation:flap .35s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes flap{to{transform:scaleY(.45)}}
+.person{transition:transform .4s}
+@media (max-width:760px){
+  main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+  .stage{order:-1}
+  #map{height:auto}
+  .panel{padding:10px 12px}
+  .brand{display:none}
+}
+@media (min-width:761px){
+  body{font-size:clamp(15px,min(2.6vh,1.4vw),25px)}
+  .app{max-width:1800px}
+  main{position:relative;display:block}
+  .stage{position:absolute;inset:0;transition:filter .4s}
+  main.dim .stage{filter:brightness(.38)}
+  .panel{position:absolute;inset:0;z-index:1;background:none;border:0;padding:0;display:block;pointer-events:none}
+  #kicker{position:absolute;left:18px;top:12px}
+  nav{position:absolute;left:14px;right:14px;bottom:12px;pointer-events:none}
+  nav button{pointer-events:auto}
+  nav button.soft{background:var(--panel)}
+  #mark{display:none}
+  #beat{position:absolute;pointer-events:auto;overflow:auto;gap:1.1vh;justify-content:flex-start;flex:none}
+  main[data-mode=caption] #beat{top:7%;left:50%;transform:translateX(-50%);width:min(36em,80%);max-height:45%}
+  main[data-mode=caption] .who{justify-content:center}
+  main[data-mode=caption] .say{text-align:center}
+  main[data-mode=bubble] #beat{width:max-content;max-width:min(21em,44%);overflow:visible;gap:.4vh;filter:drop-shadow(0 8px 18px #0008)}
+  main[data-mode=bubble] .who{order:0;background:var(--panel);align-self:flex-start;border-radius:999px;padding:2px 12px;font-size:.8em}
+  main[data-mode=bubble] .who i{font-size:1.4em}
+  main[data-mode=bubble] .say{position:relative;font-size:1.1em}
+  main[data-mode=bubble] .say::after{content:"";position:absolute;top:100%;left:var(--tail,50%);margin-left:-10px;border:10px solid transparent;border-top-color:#fffaf0}
+  .say.think{background:#2a2356}
+  main[data-mode=bubble] .say.think::after{content:"● •";border:0;font-size:.6em;color:var(--dim);white-space:nowrap}
+  main[data-mode=bubble] .say.crow::after{border-top-color:#2b1f38}
+  main[data-mode=pick] #beat,main[data-mode=card] #beat,main[data-mode=result] #beat{left:50%;transform:translateX(-50%);background:var(--panel);border:1.5px solid var(--line);border-radius:18px;padding:1.8vh 24px;box-shadow:0 12px 40px #0009}
+  main[data-mode=pick] #beat{top:6%;width:max-content;max-width:88%;text-align:center}
+  main[data-mode=pick] .choices{display:flex;flex-wrap:wrap;justify-content:center}
+  main[data-mode=card] #beat{top:50%;transform:translate(-50%,-50%);width:min(34em,86%);max-height:calc(100% - 110px);font-size:1.15em}
+  main[data-mode=result] #beat{top:40px;width:min(34em,86%);max-height:calc(100% - 100px)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="goal"><small>Save the Valley</small><span id="goal" class="goal"></span></div>
+  </header>
+  <main>
+    <section class="panel">
+      <p class="kicker" id="kicker"></p>
+      <div id="beat" aria-live="polite"></div>
+      <nav><button class="soft" id="back">← Back</button><button id="next">Next →</button></nav>
+    </section>
+    <section class="stage"><svg id="map" viewBox="0 -60 900 340" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Tara in the dry Valley on the left, a storm wall in the middle, the Keeper with the Sky Book on the mountain on the right">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1640"/><stop offset="1" stop-color="#3a2f63"/></linearGradient>
+      <radialGradient id="lumiG" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#fff1a8"/><stop offset="1" stop-color="#f5c542"/></radialGradient>
+      <filter id="glow" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+    <rect width="900" height="260" fill="url(#sky)"/>
+    <g fill="#fff" opacity=".55">
+      <circle cx="70" cy="30" r="1.3"/><circle cx="190" cy="60" r="1"/><circle cx="300" cy="24" r="1.4"/>
+      <circle cx="620" cy="34" r="1.2"/><circle cx="720" cy="16" r="1"/><circle cx="870" cy="46" r="1.3"/>
+    </g>
+
+    <!-- finale rain clouds over the Valley (Scene 5) -->
+    <g id="valleyRain" opacity="0">
+      <g fill="#5b6fa6" opacity=".9">
+        <circle cx="165" cy="52" r="22"/><circle cx="192" cy="44" r="26"/><circle cx="222" cy="52" r="22"/><circle cx="246" cy="58" r="18"/>
+        <rect x="164" y="52" width="84" height="20" rx="10"/>
+      </g>
+      <g stroke="#9fd8ff" stroke-width="2" stroke-linecap="round" class="drops">
+        <line x1="175" y1="80" x2="170" y2="96"/><line x1="196" y1="84" x2="191" y2="100"/>
+        <line x1="216" y1="78" x2="211" y2="94"/><line x1="236" y1="84" x2="231" y2="100"/>
+        <line x1="184" y1="112" x2="179" y2="128"/><line x1="208" y1="116" x2="203" y2="132"/>
+        <line x1="228" y1="110" x2="223" y2="126"/>
+      </g>
+    </g>
+
+    <!-- the Mountain -->
+    <polygon points="560,260 700,70 840,260" fill="#4b3f80"/>
+    <polygon points="660,260 800,40 900,170 900,260" fill="#5a4c95"/>
+    <polygon points="700,70 684,94 700,90 716,98" fill="#efeaff" opacity=".8"/>
+    <polygon points="800,40 782,66 800,60 818,70" fill="#efeaff" opacity=".8"/>
+
+    <!-- the Valley: dry and cracked (turns greener in Scene 5 finale) -->
+    <path id="valleyGround" d="M0 210 Q150 186 300 206 T440 214 L440 260 L0 260Z" fill="#8a6a3c"/>
+    <g id="cracks" stroke="#5e4523" stroke-width="1.4" fill="none" opacity=".8">
+      <path d="M40 232 l12 6 l-4 8 l14 4"/><path d="M180 226 l10 8 l12 -2 l6 10"/><path d="M300 236 l-8 8 l10 6"/>
+    </g>
+    <g fill="#6b7d3a"><path d="M250 214 l3 -12 l3 12z"/><path d="M262 216 l2 -8 l2 8z"/></g>
+    <g id="sprouts" opacity="0" fill="#7bd88f">
+      <path d="M170 218 q-5 -12 -10 -14 q8 0 11 10 q4 -10 11 -12 q-6 5 -9 16z"/>
+      <path d="M210 222 q-5 -14 -10 -16 q8 0 11 12 q4 -12 11 -14 q-6 6 -9 18z"/>
+      <path d="M285 216 q-4 -10 -9 -12 q7 0 10 9 q4 -9 10 -11 q-5 4 -8 14z"/>
+      <path d="M330 224 q-5 -11 -10 -13 q7 0 10 10 q4 -10 10 -11 q-5 4 -8 14z"/>
+      <path d="M20 224 q-4 -10 -8 -12 q6 0 9 9 q3 -9 9 -10 q-4 4 -7 13z"/>
+    </g>
+
+    <!-- Tara's house -->
+    <rect x="44" y="166" width="54" height="40" fill="#e9b4a0"/>
+    <polygon points="38,168 71,138 104,168" fill="#c0566e"/>
+    <rect x="64" y="182" width="13" height="24" fill="#7a3b4a"/>
+
+    <!-- the Keeper's house, the Sky Book, and the API Window -->
+    <rect x="800" y="138" width="80" height="58" fill="#c9b8ff"/>
+    <polygon points="792,140 840,104 888,140" fill="#7b5cd6"/>
+    <rect x="814" y="160" width="20" height="36" fill="#4b3a8a"/>
+    <g id="book" class="book">
+      <rect x="846" y="158" width="26" height="20" rx="2" fill="#f7e9b0" stroke="#d9a63a" stroke-width="1.5"/>
+      <line x1="859" y1="158" x2="859" y2="178" stroke="#d9a63a" stroke-width="1.2"/>
+      <text x="859" y="153" class="tiny">Sky Book</text>
+    </g>
+    <g id="apiWindow" class="api-win" opacity="0">
+      <rect x="804" y="142" width="32" height="14" rx="2" fill="#0e0b24" stroke="#f5c542" stroke-width="1.4"/>
+      <text x="820" y="152" class="tiny" style="fill:#9fd8ff;font-size:7.5px">API {}</text>
+    </g>
+
+    <!-- the storm wall -->
+    <g id="storm">
+      <g fill="#6f6a8f">
+        <circle cx="440" cy="60" r="34"/><circle cx="470" cy="100" r="38"/><circle cx="436" cy="140" r="36"/>
+        <circle cx="474" cy="182" r="40"/><circle cx="440" cy="222" r="38"/><circle cx="462" cy="30" r="26"/>
+      </g>
+      <g fill="#8e89ad">
+        <circle cx="456" cy="80" r="22"/><circle cx="448" cy="164" r="24"/><circle cx="462" cy="236" r="22"/><circle cx="430" cy="104" r="16"/><circle cx="480" cy="146" r="18"/>
+      </g>
+      <g fill="#a9a4c6" opacity=".8">
+        <circle cx="448" cy="72" r="10"/><circle cx="470" cy="196" r="12"/>
+      </g>
+      <text x="455" y="254" class="tiny" style="fill:#e8e4ff;font-size:10px">the storm wall</text>
+      <path class="bolt" d="M455 92 l-10 22 h10 l-8 20" stroke="#ffe66b" stroke-width="2.5" fill="none"/>
+      <path class="bolt b2" d="M462 178 l-9 18 h9 l-7 16" stroke="#ffe66b" stroke-width="2.5" fill="none"/>
+    </g>
+
+    <!-- the Storm Crow (appears in Scene 3 for http vs https) -->
+    <g id="crow" opacity="0" transform="translate(454,126)">
+      <ellipse cx="0" cy="0" rx="14" ry="9" fill="#171329"/>
+      <circle cx="-10" cy="-7" r="6" fill="#171329"/>
+      <polygon points="-16,-7 -24,-4 -16,-2" fill="#f5c542"/>
+      <circle cx="-12" cy="-8" r="1.6" fill="#ff8fa3"/>
+      <path d="M12 -2 L22 -7 L20 2 Z" fill="#171329"/>
+      <text x="0" y="22" class="tiny" style="fill:#ffccd5;font-size:8.5px">Storm Crow</text>
+    </g>
+
+    <!-- the two roads Lumi takes -->
+    <path id="goPath" d="M150 172 C 300 70, 600 70, 772 156" fill="none" stroke="#f5c542" stroke-width="2" stroke-dasharray="5 7" opacity="0"/>
+    <path id="backPath" d="M772 172 C 600 250, 300 250, 150 186" fill="none" stroke="#9fd8ff" stroke-width="2" stroke-dasharray="5 7" opacity="0"/>
+    <g id="labels" opacity="0">
+      <rect x="380" y="58" width="140" height="22" rx="11" fill="#f5c542"/>
+      <text x="450" y="73" class="lbl" id="goLabel">request →</text>
+      <rect x="380" y="218" width="140" height="22" rx="11" fill="#9fd8ff"/>
+      <text x="450" y="233" class="lbl" id="backLabel">← response</text>
+    </g>
+
+    <!-- Tara and the Keeper -->
+    <g id="tara" class="person">
+      <circle cx="128" cy="172" r="8" fill="#f3c9a6"/>
+      <path d="M118 174 q10 -14 20 0" fill="#4a2a2a"/>
+      <path d="M128 180 L116 210 L140 210 Z" fill="#e0607e"/>
+      <text x="128" y="226" class="name">Tara</text>
+    </g>
+    <g id="arun" class="person">
+      <circle cx="782" cy="170" r="8" fill="#d9a77c"/>
+      <path d="M782 178 L770 208 L794 208 Z" fill="#4f8fd9"/><path d="M775 174 Q782 196 789 174 Q782 180 775 174Z" fill="#f4f1ff"/>
+      <text x="782" y="224" class="name">Keeper</text>
+    </g>
+
+    <!-- Lumi (hidden inside Tara's window until Intro page 4) -->
+    <g id="lumi" transform="translate(72,176)" style="opacity:0">
+      <g class="lumi-body">
+        <ellipse class="wing" cx="-11" cy="-4" rx="8" ry="5" fill="#ffffff" opacity=".7"/>
+        <ellipse class="wing" cx="11" cy="-4" rx="8" ry="5" fill="#ffffff" opacity=".7"/>
+        <circle r="10" fill="url(#lumiG)" filter="url(#glow)"/>
+        <circle cx="-3.5" cy="-1" r="1.6" fill="#3b2a00"/><circle cx="3.5" cy="-1" r="1.6" fill="#3b2a00"/>
+        <path d="M-3 3 q3 3 6 0" stroke="#3b2a00" stroke-width="1.2" fill="none"/>
+        <g id="note" class="note" opacity="0">
+          <rect x="-7" y="10" width="14" height="10" rx="1.5" fill="#fffdf2" stroke="#c9a54a"/>
+          <line x1="-4" y1="14" x2="4" y2="14" stroke="#c9a54a"/>
+          <line x1="-4" y1="17" x2="2" y2="17" stroke="#c9a54a"/>
+          <circle id="seal" cx="0" cy="15" r="2.6" fill="#e0607e" opacity="0"/>
+        </g>
+      </g>
+    </g>
+  </svg></section>
+  </main>
+</div>
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- story data: one small thing per screen ---------- */
+const say = (who, t, fx) => ({type:'say', who, t, fx});
+const think = (who, t, fx) => ({type:'say', who, t, fx, think:true});
+const pick = (q, opts) => ({type:'pick', q, opts});
+const concept = (story, py, t) => ({type:'concept', story, py, t});
+const code = (ask, lines, extra, out, fx) => ({type:'code', ask, lines, extra, out, fx});
+const L = (tok, ind = 0) => ({tok, ind});
+const unnamed = beat => Object.assign(beat, {name:'Little light'});
+const stamped = (beat, stamp) => Object.assign(beat, {stamp});
+
+const on = (beat, set) => Object.assign(beat, {set});
+const SCENES = [
+{ title:'Asking for help', icon:'🌧️', prize:'Rain is three days away!', bridge:'But which seed can live in such dry soil?', beats:[
+  on(say('story','There was once a valley where the rivers ran full and the fields never rested.'), {storm:false, dry:false, lumi:false, elders:false}),
+  say('story','Beside it stood a mountain, and on the mountain lay a gift: the Sky Book.'),
+  say('story','Only one person could read it, the Keeper. Whenever the valley was unsure what to do, its people climbed up and asked him.'),
+  on(say('story','Then the rains stopped. And just when they needed him most, a storm wrapped itself around the mountain.'), {storm:true, dry:true}),
+  on(say('story','One by one, the elders tried to get through. One by one, the storm sent them back.'), {elders:true}),
+  say('story','Tara, a little girl of the village, watched them return. “There must be another way,” she said.'),
+  on(say('story','That night, something tapped at her window: a tiny light with wings, shivering from the storm.'), {lumi:true, elders:false}),
+  unnamed(say('lumi','You let me in from the cold. How can I help you?')),
+  say('tara','You flew through that storm? Then you can reach the Keeper!'),
+  say('story','She called it Lumi, because it lit up her whole room.'),
+  say('story','The village had one last sack of seed. Sown too early, it would die. The elders argued: sow now, or wait?'),
+  say('tara','Lumi, ask the Keeper when the rain will come. Then we will know.'),
+  concept('Tara calls her messenger','<code>import requests</code>','Python has a messenger too: a <b>library</b> called <code>requests</code>.'),
+  code('Call your messenger.', [L(['import ','requests'])], ['call ','lumi'], ''),
+  say('lumi','I’m ready! But where do I fly, and what do I ask for?'),
+  say('tara','Fly to the Sky Book, on skybook.mountain. Open the page about rain.'),
+  concept('A place and a page','<code>"https://skybook.mountain/rain"</code>','This is a <b>URL</b>: <code>skybook.mountain</code> is the place, <code>/rain</code> is the page.'),
+  code('Write down the address.', [L(['url = ','"https://','skybook.mountain','/rain"'])], ['/seeds"','tara.home'], ''),
+  concept('Lumi flies there and brings something back','<code>response = requests.get(url)</code>','Going to ask is a <b>request</b>. What comes back is the <b>response</b>.'),
+  code('Send Lumi.', [L(['response = ','requests','.get','(url)'])], ['.shout','(tara)'], '', 'trip'),
+  say('lumi','I’m back! the Keeper put his answer in an envelope.'),
+  say('tara','The envelope won’t help the farmers. Let me read the words inside.'),
+  concept('Opening the envelope','<code>response.text</code>','The words inside live in <code>.text</code>.'),
+  code('Read the message aloud.', [L(['print','(','response','.text',')'])], ['.wing','url'], 'In three days! Get your pots ready.')
+]},
+{ title:'When the book says no', icon:'🌱', prize:'Millet is in the ground!', bridge:'But there is worse news: the grain is running out.', beats:[
+  say('tara','Rain is coming, but which seed can live in such dry soil? Lumi, ask the book what to plant.'),
+  pick('Which page should Lumi ask for?', [
+    {label:'🐉 /dragon', reply:'An empty slip comes back, stamped 404.', fx:'trip', stamp:'404'},
+    {label:'💧 /water', reply:'An empty slip comes back, stamped 404.', fx:'trip', stamp:'404'},
+    {label:'🌱 /seeds', ok:true, fx:'trip'}]),
+  stamped(say('keeper','Page found, so I stamp it 200. Plant millet!'), '200'),
+  say('tara','Millet it is! But rain is three days away, and the seeds are thirsty. Lumi, ask the book for water.'),
+  stamped(say('lumi','I asked for /water. The book has a rain page, but no water page. Just an empty slip, stamped 404.','trip'), '404'),
+  stamped(say('tara','200 came with an answer, 404 came empty. I should check the stamp before reading.'), '404'),
+  stamped(concept('The stamp on the slip','<code>response.status_code</code>','<b>200</b> means found. <b>404</b> means not found. This is the <b>status code</b>.'), '404'),
+  concept('“If the stamp says 200, read it.”','<code>if</code> … <code>else</code>','Your program makes the same choice Tara does.'),
+  code('Lumi asked for /water. Teach your program to check the stamp.', [
+    L(['if ','response','.status_code',' == ','200',':']),
+    L(['print(response.text)'],1),
+    L(['else',':']),
+    L(['print("No such page")'],1)], [' = ','404'], 'No such page')
+]},
+{ title:'Secrets in the storm', icon:'🔒', prize:'The secret is safe!', bridge:'The Keeper is sending help. But the sky keeps changing.', beats:[
+  say('story','The grain store was nearly empty. If word spread, the village would panic.'),
+  say('tara','Lumi, tell the Keeper: only 3 bags of grain are left.'),
+  on(say('crow','CAW! Only 3 bags left! I read your note!','openTrip'), {crow:true}),
+  think('tara','The crow will tell everyone. My secret is not safe.'),
+  pick('How should Lumi carry the next note?', [
+    {label:'🤫 Ask Lumi to whisper', reply:'The crow still reads the note.', fx:'openTrip'},
+    {label:'🕯️ Seal it with wax', ok:true, fx:'sealedTrip'}]),
+  say('crow','x#9k!q@2 … I can’t read a thing!'),
+  concept('The wax seal','<code>http<b>s</b>://</code>','<code>http://</code> is an open note. <code>https://</code> is sealed: others can’t read what’s inside.'),
+  code('This address leaks: "http://skybook.mountain/seeds". Fix it.', [L(['url = ','"https://','skybook.mountain','/seeds"'])], ['"http://','crow.sky'], '', 'sealedTrip')
+]},
+{ title:'Exact answers', icon:'📅', prize:'The board says 3 days!', bridge:'Rain is close, but millet takes months. What will they eat till harvest?', beats:[
+  on(say('story','The sky keeps changing. So every morning, the farmers want the days left on their board: just one number.'), {crow:false}),
+  stamped(say('keeper','In three days! Get your pots and buckets ready.','trip'), '200'),
+  say('tara','I only need the number, but it is hiding inside a sentence.'),
+  say('lumi','Shall I ask the Keeper for just the facts, each with a name on it?'),
+  on(say('keeper','Use my little window. It hands out labelled cards.','trip'), {api:true}),
+  say('story','The card says → days: 3 · advice: get your pots ready'),
+  concept('A window made for programs','<code>https://skybook.mountain/api/rain</code>','That window is an <b>API</b>. Its labelled card is written in <b>JSON</b>.'),
+  concept('Reading the labels','<code>data = response.json()</code>','The card becomes a Python <b>dictionary</b>. Ask for a value by its label.'),
+  code('Open the card and paint the number.', [
+    L(['data = ','response','.json','()']),
+    L(['print','(','data','["days"]',')'])], ['.text','["rain"]'], '3'),
+  say('tara','What about the river? Let me ask the card: print(data["river"])'),
+  say('story','💥 KeyError: \'river\'. The card has no such label, so the program stops.'),
+  say('tara','The program shouldn’t give up. It should just say the card doesn’t have it.'),
+  concept('“If it isn’t there, say so kindly.”','<code>try</code> … <code>except KeyError</code>','Catch the <b>KeyError</b>, and the program keeps going.'),
+  code('Ask safely.', [
+    L(['try',':']),
+    L(['print(data["river"])'],1),
+    L(['except ','KeyError',':']),
+    L(['print("Not on the card")'],1)], ['if ','404'], 'Not on the card')
+]},
+{ title:'Sending a message back', icon:'🌾', prize:'Grain is coming, and so is the rain!', bridge:'', beats:[
+  think('tara','Millet takes months, and there is no food till harvest. I must ask the Keeper to send grain.'),
+  pick('What kind of note should Lumi carry?', [
+    {label:'👀 “Show me your order list”', reply:'The Keeper shows the list: empty. Looking did not order anything.', fx:'trip'},
+    {label:'📝 “Add my order: 10 bags of grain”', ok:true, fx:'trip'}]),
+  stamped(say('keeper','Written in the Sky Book. I stamp it 201: created!'), '201'),
+  concept('Reading the book, or writing in it','<code>requests.get</code> reads<br><code>requests.post</code> sends something new','<b>201</b> means the server created it.'),
+  code('Pack the order, then post it.', [
+    L(['order = ','{"item": "grain", ','"bags": 10}']),
+    L(['response = ','requests','.post','(url, ','json=order)']),
+    L(['print','(response','.status_code',')'])], ['.get','.text'], '201', 'finale')
+]}
+];
+const SUMMARY = [
+  ['Tara calls Lumi','import requests'],['Where to go','a URL'],['Ask and bring back','requests.get(url)'],
+  ['The stamp','response.status_code'],['The wax seal','https://'],['The labelled card','response.json()'],
+  ['A missing label','except KeyError'],['Placing an order','requests.post(url, json=order)']];
+const FACE = {story:['📖','The story'],tara:['👧','Tara'],keeper:['🧙','The Keeper'],lumi:['✨','Lumi'],crow:['🐦‍⬛','Storm Crow']};
+
+/* a clue about the method, shown under each task */
+const CLUES = {
+  'Call your messenger.':'<code>import</code> brings in a library.',
+  'Write down the address.':'Order: <code>https://</code>, then the place, then the page.',
+  'Send Lumi.':'<code>requests</code> has a method called <code>get</code> that goes and fetches. Give it the <code>url</code>, and save what comes back in <code>response</code>.',
+  'Read the message aloud.':'<code>print()</code> shows things on screen. The words are inside <code>response</code>, under <code>.text</code>.',
+  'Lumi asked for /water. Teach your program to check the stamp.':'Use <code>if</code> and <code>else</code>, and compare with <code>==</code>.',
+  'This address leaks: "http://skybook.mountain/seeds". Fix it.':'Which one letter seals <code>http</code>?',
+  'Open the card and paint the number.':'<code>.json()</code> opens the card. Ask for a value by its label in <code>[ ]</code>.',
+  'Ask safely.':'<code>try</code> the risky line, and <code>except KeyError</code> if the label is missing.',
+  'Pack the order, then post it.':'<code>post</code> sends something new. Pass your order with <code>json=</code>.'
+};
+
+/* ---------- stage ---------- */
+const lumi = $('#lumi'), note = $('#note'), seal = $('#seal'), book = $('#book'), tara = $('#tara');
+const goPath = $('#goPath'), backPath = $('#backPath');
+const HOME = goPath.getPointAtLength(0);
+let gen = 0;
+const put = (x, y) => lumi.setAttribute('transform', `translate(${x},${y})`);
+const op = (id, on, v = 1) => $(id).style.opacity = on ? v : 0;
+function fly(path, g) {
+  const len = path.getTotalLength();
+  return new Promise(done => {
+    if (REDUCE) return done();
+    const t0 = performance.now();
+    (function step(t) {
+      if (g !== gen) return done();
+      const k = Math.min(1, Math.max(0, (t - t0) / 1000)), p = path.getPointAtLength(len * k);
+      put(p.x, p.y);
+      if (k < 1) requestAnimationFrame(step); else done();
+    })(t0);
+  });
+}
+async function trip(sealed, stampText) {
+  const g = ++gen;
+  stamp('');
+  note.setAttribute('opacity', 1); seal.style.opacity = sealed ? 1 : 0;
+  await fly(goPath, g);
+  if (g !== gen) return;
+  book.classList.add('open');
+  await fly(backPath, g);
+  if (g !== gen) return;
+  book.classList.remove('open'); put(HOME.x, HOME.y); note.setAttribute('opacity', 0); seal.style.opacity = 0;
+  if (stampText) stamp(stampText);
+}
+async function lost() {
+  const g = ++gen, len = goPath.getTotalLength();
+  for (let i = 0; i <= 90; i++) {
+    if (g !== gen || REDUCE) break;
+    const k = Math.sin(Math.PI * i / 90) * .5, p = goPath.getPointAtLength(len * k);
+    put(p.x + Math.sin(i / 3) * 10 * k, p.y + Math.cos(i / 4) * 16 * k);
+    await new Promise(requestAnimationFrame);
+  }
+  if (g === gen) put(HOME.x, HOME.y);
+}
+function stamp(t) {
+  $('#stampText').textContent = t;
+  op('#stamp', !!t);
+  $('#stamp circle').setAttribute('fill', t === '404' ? '#8d2f45' : '#2c7a4b');
+}
+function fx(name, stampText) {
+  if (name === 'walk') { tara.style.transform = 'translateX(250px)'; setTimeout(() => tara.style.transform = '', 600); }
+  if (name === 'lost') lost();
+  if (name === 'trip') trip(true, stampText);
+  if (name === 'openTrip') trip(false);
+  if (name === 'sealedTrip') trip(true);
+  if (name === 'finale') { rain(true); op('#grain', true); trip(true, '201'); }
+}
+function rain(v) { op('#valleyRain', v); }
+/* what the picture shows is the sum of every change up to this step */
+function world() {
+  const w = {};
+  SCENES.forEach((s, i) => s.beats.forEach((b, j) => { if (i < scene || (i === scene && j <= step)) Object.assign(w, b.set); }));
+  return w;
+}
+function valley(w) {
+  const green = !w.dry || won.size === 5;
+  $('#valleyGround').setAttribute('fill', green ? '#5d7a42' : ['#8a6a3c','#83703e','#7a753f','#6f7840','#667941'][won.size]);
+  $('#plain').setAttribute('fill', $('#valleyGround').getAttribute('fill'));
+  $('#cracks').style.opacity = green ? 0 : .8 - won.size * .14;
+  op('#sprouts', green); op('#river', green);
+}
+/* a speech or thought mark over whoever is talking */
+function mark(b) {
+  const w = world(), m = $('#mark');
+  const at = {tara:[128,156], keeper:[782,154], lumi:[HOME.x + 18, HOME.y - 16], crow:[454,104]}[b && b.who];
+  op('#mark', !!at);
+  if (at) { m.setAttribute('x', at[0]); m.setAttribute('y', at[1]); m.textContent = b.think ? '💭' : '💬'; }
+}
+function resetStage() {
+  gen++;
+  const w = world(), b = end ? null : S()[step];
+  op('#lumi', w.lumi); put(HOME.x, HOME.y); note.setAttribute('opacity', 0); seal.style.opacity = 0;
+  book.classList.remove('open'); tara.style.transform = '';
+  $('#elders').style.opacity = w.elders ? 1 : 0;
+  op('#storm', w.storm);
+  op('#crow', w.crow); op('#apiWindow', w.api);
+  op('#goPath', w.lumi, .7); op('#backPath', w.lumi, .7); op('#labels', false);
+  rain(won.size === 5); op('#grain', won.has(4));
+  op('#board', scene === 3);
+  const painted = SCENES[3].beats.findIndex(x => x.type === 'code');
+  $('#boardText').textContent = solved.has('3:' + painted) ? '3' : '?';
+  stamp(b && b.stamp || '');
+}
+
+/* ---------- flow ---------- */
+let scene = 0, step = 0, end = null;   // end: null | 'prize' | 'summary'
+const won = new Set(), solved = new Set();
+const S = () => SCENES[scene].beats;
+const key = () => scene + ':' + step;
+let line = 0, placed = [], tiles = [], misses = 0;
+
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function newLine(b) { placed = []; misses = 0; tiles = shuffle(b.lines[line].tok.concat(b.extra)); }
+const pad = l => '    '.repeat(l.ind);
+
+function goal() {
+  $('#goal').innerHTML = SCENES.map((s, i) => `<button class="${won.has(i) ? 'won' : ''} ${i === scene && end !== 'summary' ? 'on' : ''}" data-i="${i}" title="${i + 1}. ${s.title}" aria-label="Scene ${i + 1}: ${s.title}">${s.icon}</button>`).join('');
+  $('#goal').querySelectorAll('button').forEach(x => x.onclick = () => go(+x.dataset.i, 0));
+}
+function go(sc, st, ending = null) {
+  scene = sc; step = st; end = ending; line = 0;
+  resetStage(); render();
+  if (!end && S()[step].type === 'code' && !solved.has(key())) { newLine(S()[step]); render(); }
+  if (!end) fx(S()[step].fx && !['code','pick'].includes(S()[step].type) ? S()[step].fx : '', S()[step].stamp);
+}
+function render() {
+  const el = $('#beat'), next = $('#next');
+  goal(); valley(world()); mark(end ? null : S()[step]);
+  $('#kicker').textContent = end === 'summary' ? 'Summary' : `Scene ${scene + 1} of 5 · ${SCENES[scene].title}`;
+  $('#back').disabled = !end && scene === 0 && step === 0;
+  next.hidden = false; next.textContent = 'Next →';
+  if (end === 'prize') {
+    el.innerHTML = `<div class="win"><i>${SCENES[scene].icon}</i><p class="big">${SCENES[scene].prize}</p><p>${SCENES[scene].bridge}</p></div>`;
+    next.textContent = scene < 4 ? 'Next scene →' : 'See what you learned →';
+    return;
+  }
+  if (end === 'summary') {
+    el.innerHTML = `<p class="big">${won.size === 5 ? 'It’s raining. The Valley is saved! 🎉' : 'What you learned'}</p><table><tr><th>In the story</th><th>In Python</th></tr>${SUMMARY.map(r => `<tr><td>${r[0]}</td><td><code>${esc(r[1])}</code></td></tr>`).join('')}</table>`;
+    next.textContent = 'Play again';
+    return;
+  }
+  const b = S()[step];
+  if (b.type === 'say') {
+    const [face, known] = FACE[b.who], name = b.name || known;
+    el.innerHTML = `<div class="who"><i>${face}</i>${name}${b.think ? ' thinks' : b.who === 'story' ? '' : ' says'}</div><div class="say ${b.think ? 'think' : ''} ${b.who === 'crow' ? 'crow' : ''}">${b.t}</div>`;
+  } else if (b.type === 'concept') {
+    el.innerHTML = `<div class="pair"><div><small>In the story</small>${b.story}</div>↓<div class="py"><small>In Python</small><span class="big">${b.py}</span></div></div><p>${b.t}</p>`;
+  } else if (b.type === 'pick') {
+    el.innerHTML = `<p class="big">${b.q}</p><div class="choices">${b.opts.map((o, i) => `<button class="soft" data-i="${i}">${o.label}</button>`).join('')}</div><p class="reply" id="reply"></p>`;
+    next.hidden = !solved.has(key());
+    el.querySelectorAll('[data-i]').forEach(x => x.onclick = () => {
+      const o = b.opts[+x.dataset.i];
+      stamp(b.stamp || '');
+      if (o.fx) fx(o.fx, o.stamp);
+      if (o.ok) { solved.add(key()); advance(); } else $('#reply').textContent = o.reply;
+    });
+  } else renderCode(b, el, next);
+}
+function renderCode(b, el, next) {
+  const done = solved.has(key());
+  const written = b.lines.slice(0, done ? b.lines.length : line).map(l => esc(pad(l) + l.tok.join(''))).join('\n');
+  next.hidden = !done;
+  const cur = done ? '' : `${written ? '\n' : ''}${pad(b.lines[line])}<span class="now">${placed.map((i, k) => `<button data-k="${k}">${esc(tiles[i])}</button>`).join('')}</span>`;
+  el.innerHTML = `<p class="big">${esc(b.ask)}</p>${done ? '' : `<p class="clue">💡 ${CLUES[b.ask]}</p>`}<div class="code">${written}${cur}</div>` + (done
+    ? (b.out ? `<div class="out">${esc(b.out)}</div>` : '') + `<p style="color:var(--ok)">✓ It works!</p>`
+    : `<div class="tiles">${tiles.map((t, i) => `<button data-i="${i}" ${placed.includes(i) ? 'disabled' : ''}>${esc(t.trim())}</button>`).join('')}</div>
+       <div class="row"><button id="run" ${placed.length ? '' : 'disabled'}>▶ Run</button><button class="soft" id="hint" ${misses ? '' : 'hidden'}>Hint</button><span class="reply" id="reply">Tap the pieces in order.</span></div>`);
+  if (done) return;
+  $('#reply').style.color = 'var(--dim)';
+  el.querySelectorAll('[data-i]').forEach(x => x.onclick = () => { placed.push(+x.dataset.i); renderCode(b, el, next); });
+  el.querySelectorAll('[data-k]').forEach(x => x.onclick = () => { placed.splice(+x.dataset.k, 1); renderCode(b, el, next); });
+  const want = b.lines[line].tok;
+  $('#run').onclick = () => {
+    if (placed.map(i => tiles[i]).join('') === want.join('')) {
+      if (++line < b.lines.length) newLine(b); else { solved.add(key()); if (b.fx) fx(b.fx); if (scene === 3 && $('#boardText').textContent === '?' && b.out === '3') $('#boardText').textContent = '3'; }
+      renderCode(b, el, next);
+    } else {
+      misses++; $('#hint').hidden = false;
+      $('#reply').style.color = 'var(--bad)'; $('#reply').textContent = 'Not yet. Check the order.';
+    }
+  };
+  $('#hint').onclick = () => {
+    let n = 0;
+    while (n < placed.length && tiles[placed[n]] === want[n]) n++;
+    placed = placed.slice(0, n);
+    placed.push(tiles.findIndex((t, i) => t === want[n] && !placed.includes(i)));
+    renderCode(b, el, next);
+  };
+}
+function advance() {
+  if (end === 'summary') { won.clear(); solved.clear(); return go(0, 0); }
+  if (end === 'prize') return scene < 4 ? go(scene + 1, 0) : go(4, 0, 'summary');
+  if (step < S().length - 1) return go(scene, step + 1);
+  // the prize is earned only when every task in the scene is done
+  const todo = S().findIndex((b, i) => (b.type === 'code' || b.type === 'pick') && !solved.has(scene + ':' + i));
+  if (todo >= 0) return go(scene, todo);
+  won.add(scene); go(scene, step, 'prize');
+}
+$('#next').onclick = advance;
+$('#back').onclick = () => {
+  if (end === 'summary') return go(4, S().length - 1);
+  if (end === 'prize') return go(scene, S().length - 1);
+  if (step > 0) return go(scene, step - 1);
+  go(scene - 1, SCENES[scene - 1].beats.length - 1);
+};
+$('#map').insertAdjacentHTML('beforeend', '<g id="board" opacity="0"><rect x="226" y="196" width="5" height="22" fill="#6b4a2a"/><rect x="204" y="158" width="50" height="40" rx="5" fill="#fffaf0" stroke="#6b4a2a" stroke-width="3"/><text id="boardText" x="229" y="187" text-anchor="middle" font-size="28" font-weight="800" fill="#2a1f4a">?</text></g><g id="stamp" opacity="0"><circle cx="186" cy="142" r="21" fill="#2c7a4b" stroke="#fff" stroke-width="2"/><text id="stampText" x="186" y="148" text-anchor="middle" font-size="16" font-weight="800" fill="#fff"></text></g><text id="grain" x="150" y="248" font-size="26" opacity="0">🌾🌾🌾</text><text id="mark" font-size="30" text-anchor="middle" opacity="0"></text>');
+$('#map').insertAdjacentHTML('beforeend', '<rect x="-900" y="259" width="2700" height="900" fill="#2a2356"/>');
+$('#valleyGround').insertAdjacentHTML('beforebegin', '<path id="plain" d="M400 213 Q520 196 660 224 L660 260 L400 260Z" fill="#5d7a42" style="transition:fill 1.2s"/>');
+/* on wide screens the words sit inside the picture, beside whoever is talking */
+function layout() {
+  const main = $('main'), el = $('#beat'), b = end ? null : S()[step];
+  const wide = matchMedia('(min-width:761px)').matches;
+  let mode = 'card';
+  if (b && b.type === 'say') mode = b.who === 'story' ? 'caption' : 'bubble';
+  else if (b && b.type === 'pick') mode = 'pick';
+  else if (b && b.type === 'code' && b.fx && solved.has(key())) mode = 'result';
+  $('#map').setAttribute('viewBox', wide ? '0 -60 900 340' : '0 0 900 260');
+  main.dataset.mode = mode;
+  main.classList.toggle('dim', mode === 'card');
+  el.style.left = el.style.top = '';
+  if (!wide || mode !== 'bubble') return;
+  const w = world(), svg = $('#map');
+  const [x, y] = {tara:[128,152], keeper:[782,150], lumi:[HOME.x + 14, HOME.y - 16], crow:[454,108]}[b.who];
+  const p = new DOMPoint(x, y).matrixTransform(svg.getScreenCTM()), box = main.getBoundingClientRect();
+  el.style.left = '0px';
+  const wd = el.offsetWidth, ht = el.offsetHeight;
+  const left = Math.max(12, Math.min(box.width - wd - 12, p.x - box.left - wd / 2));
+  el.style.left = left + 'px';
+  el.style.top = Math.max(40, p.y - box.top - ht - 16) + 'px';
+  el.style.setProperty('--tail', Math.max(24, Math.min(wd - 24, p.x - box.left - left)) + 'px');
+}
+new MutationObserver(layout).observe($('#beat'), {childList:true, subtree:true});
+addEventListener('resize', layout);
+$('#cracks').insertAdjacentHTML('beforebegin', '<path id="river" d="M0 244 Q110 230 220 244 T440 242 T660 250" fill="none" stroke="#5db7f0" stroke-width="9" stroke-linecap="round" style="transition:opacity 1s"/>');
+$('#storm').insertAdjacentHTML('afterend', '<g id="elders" opacity="0">' + [[322,188],[352,194],[382,187]].map(([x,y]) => `<g transform="translate(${x},${y})"><g class="elder"><circle r="7" fill="#d9a77c"/><path d="M0 8 L-10 34 L10 34 Z" fill="#8c86b8"/><path d="M-6 3 Q0 15 6 3 Z" fill="#eee"/></g></g>`).join('') + '</g>');
+go(0, 0);
+</script>
+</body>
+</html>
