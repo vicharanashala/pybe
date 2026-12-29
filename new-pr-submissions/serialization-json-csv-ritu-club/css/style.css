@@ -1,0 +1,17 @@
+/* Theme: #1D356D navy, #52366F purple, #86396E plum, #C23E73 pink. Surfaces are tints of pink. */
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(160deg,#1D356D,#52366F,#86396E,#C23E73) fixed;color:#1D356D;font:17px/1.6 system-ui,sans-serif}
+header{background:#1D356D;color:#fbe3ee;padding:14px 20px;display:flex;gap:16px;flex-wrap:wrap}header a{color:#fbe3ee;font-weight:700}
+main{max-width:860px;margin:auto;padding:16px}main>h1,main>h2,main>p{color:#fbe3ee}h2,h3{color:#86396E;margin:0 0 8px}
+.card{background:#fbe3ee;border-radius:16px;border-top:8px solid #C23E73;padding:18px;margin:0 0 18px;box-shadow:0 6px 18px #1d356d66}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-bottom:18px}.grid .card{margin:0;color:inherit;text-decoration:none}
+svg{width:64px;height:64px;fill:none;stroke:#C23E73;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;margin-right:12px}
+button,select,textarea,.btn{font:inherit;border:2px solid #86396E;background:#f6cfe0;color:#1D356D;border-radius:20px;padding:8px 16px;margin:4px;cursor:pointer;text-decoration:none;display:inline-block}
+textarea,select{display:block;width:100%;margin:6px 0;border-radius:10px}button[disabled]{cursor:default;opacity:.6}
+.btn,.right{background:#C23E73;color:#fff;opacity:1!important}.flip{min-width:150px;min-height:90px}
+mark{background:#f1b3ce;color:#1D356D;font-weight:700;border-radius:4px;padding:0 4px}li{margin-bottom:8px}
+.why{background:#f6cfe0;border-left:6px solid #52366F;border-radius:8px;padding:10px 14px}.why:empty{display:none}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px;border-bottom:2px solid #f1b3ce;vertical-align:top}
+pre,.code{background:#1D356D;color:#fbe3ee;border-radius:10px;padding:12px;font:14px/2 ui-monospace,monospace;white-space:pre-wrap;overflow:auto}pre:empty{display:none}
+.slot{font:inherit;min-width:90px;background:#52366F;color:#fbe3ee;border:2px dashed #fbe3ee;padding:0 8px;margin:0 2px}
+.bank button{font:14px ui-monospace,monospace}
