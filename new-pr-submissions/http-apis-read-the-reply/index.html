@@ -1,0 +1,2026 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Read the Reply · The neighbourhood reading room</title>
+<style>
+:root{--page:#faf8f2;--ink:#262724;--soft:#656560;--line:#dedbd1;--accent:#b54017;--wash:#ffead8;--good:#23634c;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--page);font:17px/1.58 system-ui,sans-serif}
+button,input,textarea{font:inherit;color:inherit}
+button,summary{cursor:pointer}
+button{border:1px solid var(--line);background:#fffef9;padding:10px 16px;border-radius:8px;font-size:15px;font-weight:600;line-height:1.45}
+button:hover{border-color:var(--accent);color:var(--accent)}
+button:focus-visible,summary:focus-visible,input:focus,textarea:focus{outline:3px solid #df8335;outline-offset:2px}
+:disabled{cursor:default;opacity:.55;pointer-events:none}
+h1,h2,h3,p{margin:0 0 16px}
+h1,h2{font-family:Georgia,serif;font-weight:normal;letter-spacing:-.035em;line-height:1.09}
+h1:focus{outline:none}h1{text-wrap:balance;font-size:clamp(37px,4.6vw,64px);max-width:22ch;margin:14px 0 26px}
+h2{font-size:clamp(28px,3vw,38px)}
+h3{font-size:20px;line-height:1.36}
+code,pre,.label,.number,kbd{font-family:var(--mono)}
+code{font-size:.91em;background:#eeeae0;border-radius:4px;padding:.1em .25em;overflow-wrap:anywhere}
+.label{font-size:12px;letter-spacing:.09em;font-weight:700;text-transform:uppercase;color:var(--accent)}
+header{background:#fffef9;border-bottom:1px solid var(--line)}
+.bar,.layout{width:min(1320px,94%);margin:auto;display:flex;gap:4%}
+.bar{align-items:center;min-height:78px;justify-content:space-between}
+.brand{display:flex;gap:14px;align-items:center}
+.brand svg{width:44px}
+.brand strong{font:bold 26px Georgia;letter-spacing:-.045em;display:block}
+#board{display:flex;gap:12px;align-items:center}
+#board b{color:var(--accent);font:600 14px var(--mono)}
+aside{width:23%;padding:38px 2.2% 30px 0;border-right:1px solid var(--line)}
+nav{position:sticky;top:18px;max-height:calc(100vh - 36px);overflow:auto}
+nav .label{display:block;margin:20px 0 6px 9px;color:var(--soft);font-size:11px}
+nav .label:first-child{margin-top:0}
+nav button{border:1px solid transparent;display:flex;align-items:center;text-align:left;width:100%;gap:11px;background:none;padding:11px 8px;font-size:14px;font-weight:550}
+nav button[aria-current]{background:var(--wash);color:#96340d}
+nav button:disabled{opacity:.74}
+nav .locked{margin-left:auto;font:11px var(--mono);color:var(--soft)}
+.number{font-size:13px;color:var(--soft)}
+nav button[aria-current] .number{color:inherit}
+nav i{margin-left:auto;font-style:normal;color:var(--good)}
+main{padding:36px 2% 64px 0;width:73%;min-width:0}
+#toggle{display:none}
+.steps{display:flex;gap:24px;border-bottom:1px solid var(--line);margin-bottom:32px}
+.steps button{background:none;border:0;border-radius:0;padding:10px 0 13px;color:var(--soft);font-size:14px}
+.steps [aria-current]{border-bottom:3px solid var(--accent);color:var(--accent)}
+.steps button:disabled{opacity:.7}
+.scene{display:grid;grid-template-columns:1fr 42%;align-items:center;gap:5%;margin-bottom:24px}
+.scene p{font:22px/1.51 Georgia,serif}
+.scene p:last-child{margin:0}
+.art{border-radius:16px;display:block;width:100%;height:auto;border:1px solid #3b392c36;box-shadow:0 5px 14px #3d2d181c}
+.box{border:1px solid var(--line);background:#fffefa;padding:clamp(16px,2.5vw,30px);border-radius:14px;margin:22px 0}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.choice{display:flex;align-items:center;text-align:left;width:100%;margin-top:9px;gap:13px;font-weight:500;font-size:16px}
+.choice b{color:var(--accent);font:600 14px var(--mono)}
+.choice[aria-pressed=true]{background:var(--wash);border-color:#cd7543}
+.choice.correct[aria-pressed=true]{background:#e4f2e9;border-color:var(--good)}
+.note{border-left:4px solid #cc632d;background:#fff0df;margin-top:16px;padding:14px 16px;font-size:16px}
+.good{background:#e5f0e9;color:#194f3e;border-color:var(--good)}
+.primary{background:var(--accent);color:white;border:1px solid var(--accent)}
+.primary:hover{background:#872b0a;color:white}
+.forward{margin-top:18px}
+.layout main:has(.book) h1{font-size:clamp(32px,3.65vw,50px);max-width:none;margin-bottom:16px}
+.layout main:has(.book) .steps{margin-bottom:22px}
+.book{max-width:790px}
+.book .intro{font:clamp(20px,1.85vw,24px)/1.4 Georgia,serif;max-width:62ch}
+.book .insight{margin:16px 0 0;max-width:68ch}
+.diagram{
+ --pine:#174e44;--rust:#a53c18;
+ background-color:#eef4ef;
+ background-image:linear-gradient(#2867550a 1px,transparent 1px),linear-gradient(90deg,#2867550a 1px,transparent 1px);
+ background-size:18px 18px;border:1px solid #c8dacf;border-radius:12px;color:var(--pine);
+ margin:0;padding:clamp(14px,2vw,24px);overflow-wrap:anywhere
+}
+.diagram samp,.diagram .comparison,.urlParts,.arrows strong{font:600 clamp(14px,1.32vw,17px)/1.5 var(--mono)}
+.diagram b{color:#77300f;background:#ffe1a2;border-radius:3px;padding:1px 2px}
+.diagram small{font:600 14px/1.4 system-ui;color:#425d54}
+.exchange{display:grid;grid-template-columns:1fr 2.3fr 1fr;align-items:center;text-align:center;gap:12px;font-weight:650}
+.exchange svg{display:block;margin:0 auto 6px;width:min(100%,76px);fill:#fffdf5;stroke:currentColor;stroke-width:3;stroke-linecap:round}
+.arrows{font-size:13px}
+.arrows div{position:relative;border-bottom:2px solid currentColor;padding-bottom:6px}
+.arrows div+div{margin-top:14px;color:var(--rust)}
+.arrows strong{display:block}
+.arrows div:after{content:"";position:absolute;right:0;bottom:-6px;width:8px;height:8px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}
+.arrows div+div:after{left:0;right:auto;transform:rotate(225deg)}
+.loss>div{display:grid;grid-template-columns:auto 1fr 30%;align-items:center;gap:14px;font-size:16px}
+.loss>div+div{margin-top:18px}
+.loss span{display:flex;align-items:center;gap:8px;text-align:center}
+.loss span:before,.loss span:after{content:"";flex:1;border-top:2px dashed #74988b}
+.loss strong:last-child{background:#fffdf8;border:1px solid #c1d4c9;padding:8px 3px;border-radius:6px;text-align:center}
+.loss>div:first-child span,.loss>div:last-child strong:last-child{color:var(--rust)}
+.urlParts{display:flex;flex-wrap:wrap;justify-content:center;text-align:center;row-gap:18px;padding:10px 0}
+.urlParts>div{display:flex;max-width:100%}
+.urlParts span{min-width:0;display:flex;flex-direction:column}
+.urlParts span:nth-child(even){color:var(--rust)}
+.urlParts small{border-top:3px solid currentColor;margin:6px 2px 0;padding-top:5px;color:inherit}
+.packet>div{display:grid;grid-template-columns:25% 1fr;gap:12px;align-items:baseline}
+.packet>div+div{border-top:1px solid #bfd3c9;padding-top:10px;margin-top:10px}
+.permitOption{display:grid;text-align:center;gap:4px}
+.diagram .permitOption small{font-size:12px;font-weight:500}
+.statusExample{font-size:15px;color:#454b45;margin:-4px 0 16px}
+.statusExample .label{margin-right:8px}
+.statusExample code{white-space:nowrap}
+.statusExample mark{padding:0;background:#ffe094}
+#study h3{margin:0 0 6px}
+#studyPrompt{font-size:16px;margin:0 0 14px}
+#floor{background:repeating-linear-gradient(90deg,#eee8db 0 23px,#e6decf 23px 24px);box-shadow:inset 0 0 0 1px #cfc4b0;border-radius:12px;padding:14px;margin:0 0 14px}
+.roomInfo{display:flex;justify-content:space-between;gap:6px;font:600 13px/1.4 var(--mono);color:#4a415e}
+.plan{position:relative;height:222px;max-width:360px;margin:4px auto 0}
+.plan .spot{position:absolute;transform:translate(-50%,-50%);width:min(39%,104px);height:49px;border:2px dashed #726489;background:#fffcf6;color:#51416c;padding:0;border-radius:12px;font:600 15px system-ui}
+.spot:nth-of-type(odd){left:25%}
+.spot:nth-of-type(even){left:75%}
+.spot:nth-of-type(-n+2){top:15%}
+.spot:nth-of-type(n+3){top:85%}
+.plan .spot:hover{background:#fff1ce;border-color:#965f1f}
+.plan .spot[aria-pressed=true]{background:#413756;color:white;border:2px solid #5f5374;box-shadow:inset 0 5px #837394,0 2px #332942}
+.plan .spot[aria-pressed=true]:nth-of-type(n+3),.plan.split .spot[aria-pressed=true]{box-shadow:inset 0 -5px #837394,0 2px #332942}
+.desk{position:absolute;top:50%;transform:translateY(-50%);width:44%;height:74px;display:grid;place-items:center;background:linear-gradient(#dfac70,#ce9054);border:2px solid #925a32;box-shadow:0 4px #8b542e}
+.desk:first-child{left:6%;border-radius:12px 0 0 12px;border-right:0}
+.desk:nth-child(2){right:6%;border-radius:0 12px 12px 0;border-left:0}
+.desk svg{width:57px;transform:rotate(-9deg)}
+.desk:nth-child(2) svg{transform:rotate(11deg)}
+.plan.split .desk{width:42%;border:2px solid #925a32;border-radius:12px;top:36%}
+.plan.split .desk:first-child{left:4%}
+.plan.split .desk:nth-child(2){right:4%}
+.plan.split .spot[aria-pressed=true]{top:72%}
+.plan.split .spot[data-name=Asha]{left:25%}
+.plan.split .spot[data-name=Sam]{left:75%}
+.plan .spot[aria-disabled=true]{cursor:default}
+@media(prefers-reduced-motion:no-preference){
+ .desk,.plan .spot{transition:top .45s,left .45s,right .45s,width .45s,border-radius .45s}
+}
+#study .row{gap:8px}
+#study .row button{padding:9px 12px}
+.switches{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:15px}
+.switches button{font-size:14px;padding:6px 12px;border-color:#a0baad}
+.switches button[aria-pressed=true]{background:var(--pine);color:white;border-color:var(--pine)}
+.diagram .comparison{display:block}
+.diagram .comparison div+div{border-top:1px dashed #85aa9a;margin-top:10px;padding-top:10px}
+.diagram .comparison strong{display:inline-block;margin-right:1em;color:var(--rust)}
+.diagram .comparison span{display:inline-block;max-width:100%;font-weight:500}
+.diagram .comparison .reading{font:16px/1.5 system-ui}
+.book .codex{padding:8px 14px;margin:6px 0;border-radius:7px;background:#fffefa;border:1px solid var(--line)}
+.book .codex summary{color:#215348}
+.book .codex summary b{color:var(--accent);font-family:var(--mono);margin-right:10px}
+@media(max-width:620px){
+ .layout main:has(.book) h1{font-size:clamp(26px,7.4vw,32px);margin:8px 0}
+ .layout main:has(.book) .steps{margin-bottom:14px}
+ .book .intro{font-size:19px;line-height:1.32;margin-bottom:12px}
+ .book .insight{font-size:16px;line-height:1.45;margin-top:12px}
+ .book .forward{margin-top:14px}
+ .diagram{padding:12px}
+ .exchange{gap:8px;font-size:14px;grid-template-columns:1fr 2.4fr 1fr}
+ .loss>div{gap:6px;font-size:14px}
+ .loss span{gap:3px;max-width:100%}
+ .loss span:before,.loss span:after{min-width:6px}
+ .urlParts{font-size:13px}
+ .packet>div{grid-template-columns:1fr;gap:4px}
+ .switches button{font-size:13px;padding:6px 8px}
+}
+pre{font-size:15px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.example{background:#f0ede3;padding:20px;border-radius:10px;margin:20px 0}
+details{margin:16px 0;font-size:16px}
+summary{font-weight:650;color:var(--accent)}
+details[open] summary{margin-bottom:10px}
+.terminal{background:#20252b;color:#faf6e9;border-radius:13px;overflow:hidden;margin:18px 0;box-shadow:0 7px 18px #38261710}
+.strip{background:#313841;display:flex;justify-content:space-between;padding:12px 20px;font:12px/1.5 var(--mono);gap:12px;color:#e2e8e6}
+.editor{display:flex;padding:18px 18px 8px;gap:12px;color:#ffd193;font:16px/1.6 var(--mono)}
+textarea{background:none;resize:vertical;border:0;width:100%;padding:0;min-width:0;min-height:72px;overflow-wrap:anywhere;caret-color:white;border-radius:3px}
+.controls{padding:6px 18px 16px}
+.terminal button{background:transparent;color:white;border-color:#6d7276;padding:7px 13px;font-size:14px}
+.terminal button:hover{border-color:white}
+.terminal .run{background:#ffb479;border-color:#ffb479;color:#29211d}
+.terminal .run:hover{background:#ffd1a9}
+.output{padding:16px 20px 20px;border-top:1px solid #4b5055;max-height:370px;overflow:auto}
+.output small{display:block;margin-bottom:8px;color:#98dbbf;font:12px/1.6 var(--mono);letter-spacing:.05em}
+.labhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.labhead .label{flex-shrink:0}
+.muted{color:var(--soft);font-size:14px}
+#tip{margin-top:10px}
+#help{margin:12px 0}
+#openBook{display:inline-flex;align-items:center;gap:9px;color:#174f40;background:#e5f1e9;border-color:#8cafa2}
+#openBook:hover{background:#cfe9d9}
+#openBook svg{width:20px;height:20px}
+#handbook{padding:0;background:#fffef8;border:1px solid #b4c6bb;box-shadow:0 8px 30px #2e41231a;max-height:none;height:min(860px,94dvh);width:min(610px,96%);font-size:16px;line-height:1.55}
+#handbook[open]{display:flex;flex-direction:column}
+#handbook[open]:not(:modal){position:sticky;top:14px;inset-inline:auto;align-self:flex-start;flex:0 0 min(40%,450px);height:calc(100dvh - 28px);margin:14px 0}
+.layout:has(#handbook[open]:not(:modal)){gap:3%}
+.layout:has(#handbook[open]:not(:modal)) aside{display:none}
+.layout:has(#handbook[open]:not(:modal)) main{flex:1;padding-right:0}
+body:has(#handbook:modal){overflow:hidden}
+.bookCover{background:#214d42;color:white;padding:17px 19px}
+.bookCover .row{justify-content:space-between}
+.bookCover h2{font-size:29px;margin:0}
+.bookCover button{font-size:14px;background:transparent;color:white;border-color:#a7cabc;padding:6px 10px}
+.bookCover button:hover{background:#336958}
+#bookChapter{font:13px/1.5 var(--mono);color:#ddf0de;margin:7px 0 0}
+#bookPage:focus-visible{outline:2px solid #bd562d;outline-offset:-2px}
+#bookPage{overflow:auto;overscroll-behavior:contain;flex:1;padding:16px 20px 22px;scrollbar-gutter:stable;border-top:1px solid var(--line)}
+#bookPage h3{font:normal 24px/1.22 Georgia,serif;margin:0 0 18px}
+#bookPage h4{margin:16px 0 6px;font-size:16px;color:#215c49}
+#bookPage p{margin:0 0 12px}
+#bookPage code{display:inline-block;max-width:100%;padding-block:0}
+#bookPage pre{background:#202d30;color:#fff1cb;padding:13px 14px;border-radius:8px;margin:10px 0 14px;font-size:14px;user-select:text}
+#bookPage .flag{white-space:nowrap}
+#bookPage .checkLine{border:1px solid #b7cdc1;background:#ecf4ee;border-radius:8px;margin:14px 0;padding:12px}
+#bookPage .checkLine summary{color:#174f40;margin:0}
+#bookPage .checkLine p{margin:10px 0 0}
+#bookPage .checkLine pre{margin-bottom:0}
+#bookPage details{margin:12px 0;border-top:1px dashed #b6bfb2;padding-top:12px}
+#bookPage .worked{margin:0;background:#fff1e1;border:1px solid #e4c3a5;border-radius:8px;padding:12px}
+#bookPage .expected{font:600 14px/1.5 var(--mono);color:#704124}
+#bookPage .solutionLine{margin-bottom:0;user-select:all}
+@media(max-width:520px){#bookPage{padding:14px 15px}.bookCover{padding:12px 15px}.bookCover h2{font-size:25px}#handbook{height:95dvh;max-width:96vw}}
+.finding{border-top:1px solid var(--line);padding:16px 0}
+.finding button{margin-bottom:8px}
+dialog{background:var(--page);border:0;border-radius:14px;width:min(630px,94%);padding:28px;color:inherit}
+dialog::backdrop{background:#1b1916aa}
+
+input{width:100%;border:1px solid #ada99c;border-radius:8px;padding:10px;background:white}
+.entry{display:grid;grid-template-columns:75px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.entry b{font:600 20px var(--mono);color:var(--accent)}
+.entry strong{display:block}
+[hidden]{display:none!important}
+@media(max-width:930px){.layout{gap:3%}aside{width:26%}main{width:71%;padding-right:0}.scene p{font-size:19px}.scene{gap:3%;grid-template-columns:1fr 41%}}
+@media(max-width:760px){
+.bar,.layout{width:92%}.layout{display:block}.bar{gap:8px;min-height:68px}.brand{gap:7px}.brand strong{font-size:20px}.brand svg{width:32px}#board{font-size:12px;gap:5px;padding:8px}
+aside,main{width:100%;padding:14px 0;border:0}aside{padding-bottom:0}#toggle{display:block;font-size:13px}nav{position:static;display:none;margin:12px 0}nav.open{display:block}
+.scene{display:flex;flex-direction:column;gap:15px;align-items:start}.art{max-width:320px;align-self:center}h1{margin-bottom:14px}.steps{gap:15px;margin-bottom:22px}.steps button{font-size:13px}.editor{padding:14px 12px}.labhead{display:block}.entry{grid-template-columns:48px 1fr}.output{padding:12px}.output pre,.example{font-size:13px}.controls{padding:6px 10px 14px}
+}
+
+.counter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin:22px 0}
+.counter .box{margin:0;align-self:start}
+.paperwork{
+ --typewriter:"Courier New",Courier,monospace;
+ background:repeating-linear-gradient(transparent 0 29px,#71552914 29px 30px),#fff2d5;
+ color:#273b39;border:1px solid #b9a580;border-top:6px solid #386059;
+ box-shadow:0 3px #f5e9cc,0 4px #b9a580,0 9px 18px #4f39181a;
+ padding:22px 24px;border-radius:3px;font:17px/1.5 var(--typewriter)
+}
+.paperwork .label{color:#28534c;padding-bottom:10px;margin-bottom:14px;border-bottom:1px dashed #8c856d}
+.paperwork h2,.paperwork h3{font:bold 24px/1.25 var(--typewriter);letter-spacing:-.03em}
+.paperwork button{margin-top:10px;font-family:system-ui,sans-serif}
+.paperwork .note{font:16px/1.5 system-ui,sans-serif}
+.paperwork label,.box label,#slip label{display:block;font:600 15px/1.45 system-ui,sans-serif}
+.paperwork input,.box input{font:17px/1.4 var(--mono);margin-top:6px;border-color:#918c80}
+.paperwork input{margin-bottom:12px}
+.paperwork dl{margin:0}
+.paperwork dl>div{display:flex;gap:12px;align-items:baseline;justify-content:space-between;margin:6px 0}
+.paperwork dt{color:#424c47;font:14px/1.4 var(--typewriter)}
+.paperwork dd{margin:0;font-weight:bold;text-align:right}
+.paperwork mark{color:#252e2a;background:linear-gradient(transparent 9%,#ffdb6a 9% 94%,transparent 94%);padding:1px 5px;font:bold 24px/1.2 var(--typewriter)}
+.paperwork .keyline{border-top:1px dashed #8c856d;margin:14px 0 0;padding-top:14px}
+.paperwork .keyline dt{font-size:16px;font-weight:bold}
+.drawing{background:#e3eee8;border:1px solid #88a299;border-radius:3px;box-shadow:2px 3px 0 #c9d9cd;display:block;width:100%}
+.impression{display:inline-block;transform:rotate(-5deg);color:#a93913;font:700 18px var(--mono);letter-spacing:.08em;border:3px double;padding:3px 10px;margin:5px 0 12px}
+.paperwork input[type=checkbox]{width:auto;accent-color:var(--accent)}
+.witness{font:22px/1.45 Georgia;margin-bottom:16px}
+#results{margin-top:12px}
+#results>button{width:100%;margin:4px 0;text-align:left;font:600 15px/1.5 var(--mono);background:#f3f6f1;border-color:#97afa5}
+#results>button::after{content:'↗';float:right;color:var(--good)}
+#results button[aria-pressed=true]{background:var(--wash)}
+#caseMemo{scroll-margin:20px;align-items:start}
+.paperwork.ledger{background-color:#e5f2eb;border-color:#73998b;border-top-color:#205c4f;box-shadow:0 3px #d4e9de,0 4px #73998b,0 9px 18px #193c2a1c}
+#noteMira .label{margin-bottom:10px}
+#retry:not(:empty){border-left:3px solid var(--accent);padding-left:12px;margin:14px 0 0}
+#retry:empty{margin:0}
+#slip,#findingForm{border-top:1px solid var(--line);padding-top:16px}
+#slip input{margin-bottom:12px}
+.letter{border-left:4px solid var(--good);padding-left:17px}
+.visit .steps{display:none}
+.visit #score{font-size:13px}
+.visit nav>p{font-size:15px;padding:14px 9px;color:var(--soft);margin-top:14px;border-top:1px solid var(--line)}
+
+#tasks{width:min(100%,284px);margin:25px 0 0 auto;padding:12px 16px 16px;background:linear-gradient(135deg,#fff1b7 96%,#e5cb76 96%);box-shadow:0 3px 7px #493a201c;font:13px/1.45 system-ui;color:#554a30}
+#tasks strong{font:bold 16px Georgia;display:block;margin-bottom:6px}
+#tasks ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:4px}
+#tasks li{display:flex;gap:8px}
+#tasks b{font:600 13px/1.45 var(--mono)}
+#tasks [aria-current]{color:#283b2a;font-weight:650}
+#tasks li.done{color:#46614d}
+#register{border-left:8px double #467369;padding:17px;min-width:0}
+#register p{font:15px/1.45 system-ui}
+#register input{margin-bottom:0}
+#register .columns,#register #results button{display:grid;grid-template-columns:5ch 4ch 1fr 1ch;gap:7px;text-align:left;align-items:center}
+#register .columns{font:bold 13px var(--mono);color:#28534c;padding:8px 4px;border-bottom:2px solid}
+#register #results button{background:transparent;border:0;border-radius:0;border-bottom:1px solid #93b2a6;font:600 13px/1.5 var(--mono);padding:10px 4px;margin:0}
+#register #results button::after{content:'+'}
+#register #results button[aria-expanded=true]::after{content:'−'}
+#register #results button:is(:hover,[aria-expanded=true]){background:#cce5dc;color:#143d34}
+#entryDetail{background:#f3faf3;padding:10px;font-size:14px;border-bottom:2px solid #7ea697}
+#entryDetail mark{font-size:18px}
+#entryDetail p{margin:6px 0 0}
+#caseMemo{max-width:500px;margin-left:auto}
+#messages>div{padding:8px 0;font-size:15px}
+#messages>div+div{border-top:1px solid #d6cebc}
+.stub{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;background:#fff2d5;font:600 14px var(--mono);padding:10px 15px;border-block:1px dashed #aa945e;margin:10px 0}
+.stub mark,#guide mark{background:#ffda78;color:#24231b;border-radius:3px}
+#guide{padding:0;background:#fffef9;border:1px solid #d4d7c9;overflow:hidden}
+#guide pre{padding:15px;background:#20252b;color:#ffdda6}
+#guide .tourText{padding:12px 15px;font-size:16px}
+#guide .row{padding:0 15px 13px;gap:6px}
+#guide button{padding:7px 10px;font-size:14px}
+#guide .reviewParts{padding:12px;gap:6px}
+#guide .reviewParts [aria-pressed=true]{background:#225548;color:white;border-color:#225548}
+#results .blankLines{height:78px;background:repeating-linear-gradient(transparent 0 25px,#89afa433 25px 26px)}
+#results .blankLines::before{content:"";display:block;width:87%;height:100%;opacity:.35;background:repeating-linear-gradient(166deg,transparent 0 3px,#738f84 3px 5px,transparent 5px 7px);mask:repeating-linear-gradient(transparent 0 9px,black 9px 16px,transparent 16px 26px)}
+#guide .row span{margin-right:auto;font:13px var(--mono)}
+#tasks[hidden]{display:none}
+#route{margin-top:12px;padding:18px}
+#route svg{display:block;width:100%;max-width:570px;margin:auto}
+#parcel{transition:transform .85s ease-in-out}
+#parcel.away{transform:translateX(316px)}
+#parcel rect{fill:#ffdf91;stroke:#9f642a;stroke-width:2}
+#parcel.returned rect{fill:#bce5c9;stroke:#245b49}
+#parcel.stamped rect{animation:stamp .4s ease-out;transform-origin:92px 65px}
+@keyframes stamp{from{transform:scale(1.22)}}
+@media(prefers-reduced-motion:reduce){#parcel{transition:none}#parcel.stamped rect{animation:none}}
+#messages{margin:12px 0;padding:12px 15px;background:#f4efe5;border-radius:6px}
+#messages strong{display:block;color:#245146}
+#route button{margin:8px 0}
+@media(max-width:940px){.counter{grid-template-columns:1fr}.paperwork{padding:18px}}
+@media(max-width:400px){.paperwork dl>div{gap:6px;flex-wrap:wrap}.paperwork mark{font-size:21px}}
+#folio{margin:20px 0}
+#folio.paperwork{border-top-color:#604338;box-shadow:inset 7px 0 #ead6ad,0 4px #b69c70}
+#cases button[aria-pressed=true]{background:#225548;color:white}
+#folio .example{margin:8px 0 14px}
+#castLog .entry{grid-template-columns:66px 1fr}
+
+#folio.box p{margin:14px 0}
+#folio .primary{white-space:normal;max-width:100%}
+
+.entry>div{min-width:0;overflow-wrap:anywhere}
+/* Full-page course review */
+#findings{width:100%;padding:0 0 54px;min-height:100vh}
+body.reviewing{padding-bottom:0}
+.reviewing .layout,.reviewing #devBar,.reviewing header{display:none}
+.reviewWidth{width:min(1050px,90%);margin:auto}
+.reviewBanner{background:#193f37;color:#fffdf3;border-bottom:5px solid #efa963}
+.reviewBar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:21px 0;border-bottom:1px solid #ffffff35}
+.reviewBar b{font:bold 23px Georgia,serif;letter-spacing:-.04em}
+.reviewBar button{color:#fff9e8;background:transparent;border-color:#9cbeb0}
+.reviewBar button:hover{background:#305c50}
+#journal{font-size:clamp(35px,4.65vw,62px);max-width:30ch;margin:0;line-height:1.07;text-wrap:balance}
+#journal span{color:#ffbf85;display:block}
+#summaryProgress{color:#d8ecdb;font:600 14px var(--mono);padding:32px 0 14px}
+.reviewBanner .reviewWidth{padding-bottom:36px}
+.reviewSwitch[hidden]+#briefReview{padding-top:28px}
+.reviewSwitch{display:flex;gap:24px;border-bottom:1px solid #d4d4c6;margin-bottom:24px}
+.reviewSwitch button{border:0;border-bottom:3px solid transparent;background:transparent;color:#595c55;border-radius:0;padding:18px 0 14px}
+.reviewSwitch [aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+.reviewGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(275px,36%);align-items:start;gap:6%}
+#findings h2{font-size:clamp(27px,3vw,36px)}
+#findings h3{font-size:18px;color:#204e41;margin:0 0 6px}
+.takeaway{padding:15px 0 17px;border-top:1px solid var(--line)}
+.takeaway p,.technical p{margin:0}
+.takeaway:first-child{padding-top:0;border-top:0}
+.replySample{background:#fffdf6;border:1px solid #d9d8c8;border-top:4px solid #275548;padding:19px;border-radius:5px}
+#findings pre{background:#202d30;color:#fff0cc;padding:16px;border-radius:7px;line-height:1.55;font-size:14px;margin:12px 0}
+#findings pre mark{background:#fcdc99;color:#26332e;padding:1px 3px;border-radius:3px}
+.replySample p{font-size:16px;margin-bottom:0}
+#detailsReview{display:grid;grid-template-columns:245px minmax(0,1fr);gap:5%;align-items:start}
+#topicIndex{display:grid;position:sticky;top:12px;max-height:calc(100dvh - 24px);overflow:auto;gap:3px}
+#topicIndex button{padding:7px 9px;text-align:left;background:transparent;border:0;color:#285348;font-size:14px}
+#topicIndex button:hover,#topicIndex button:focus-visible{background:#ebf0e5}
+.technical{scroll-margin-top:18px;border-bottom:1px solid var(--line);margin-bottom:25px;padding-bottom:22px}
+.technical:focus{outline:0}
+.technical:focus h3{color:var(--accent)}
+.technical p+p{margin-top:10px}
+.technical button{margin-top:12px;font-size:13px;padding:6px 10px}
+#findings .familyLine{display:grid;grid-template-columns:4ch 1fr;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+#findings .familyLine b{font:600 16px var(--mono);color:var(--accent)}
+#reviewEnd{margin-top:24px}
+@media(max-width:780px){
+ .reviewGrid,#detailsReview{grid-template-columns:minmax(0,1fr);gap:18px}
+ #topicIndex{position:static;max-height:none;display:flex;overflow-x:auto;padding:4px;white-space:nowrap}
+ #topicIndex button{background:#e7eee5}
+ .reviewSwitch{gap:16px}
+ .reviewSwitch button{font-size:14px}
+ .reviewBar b{font-size:19px}
+ .reviewBar button{font-size:13px;padding:8px}
+ .reviewBanner .reviewWidth{padding-bottom:24px}
+ #summaryProgress{padding-top:24px;font-size:12px}
+}
+#castLog .spellCode{background:#ffdf78;color:#28271d;border:1px solid #b99942;border-bottom:2px dashed #927538;align-self:start;padding:4px;margin:0;font:bold 18px var(--mono)}
+#castLog .spellCode:is(:hover,:focus,[aria-expanded=true]){background:#28534c;color:white}
+#folio .spellHint,#castLog .spellMeaning{font:15px/1.5 system-ui;color:#364c45}
+#castLog .spellMeaning{margin:8px 0 0;padding:9px 12px;background:#edf5e6;border-left:3px solid #356454}
+#casting{display:grid;justify-items:start;padding:12px 0 0}
+#folio .choice{margin:8px 0;padding:10px 14px}
+#folio .choice[aria-pressed=true]{border-color:#ae542a}
+#folio .choice.correct{opacity:1;border-color:#29664b;background:#e3f3e9}
+.registryLink{font-size:15px;color:var(--good);text-underline-offset:3px}
+#entries{margin:20px 0}
+.entry.statusEntry{grid-template-columns:minmax(105px,1fr) 1.55fr 1.8fr;gap:18px;line-height:1.52;font-size:15px;padding:19px 0}
+.statusEntry strong{font-size:15px}
+.statusEntry span{display:block;color:#28534c;font-size:13px;font-weight:700;margin-bottom:5px}
+@media(max-width:700px){
+ .entry.statusEntry{grid-template-columns:minmax(0,1fr);gap:9px}
+ .statusEntry strong{display:inline;margin-left:10px}
+ .statusEntry span{margin-bottom:2px}
+}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#b54017"/><path d="M9 16H37l-7-7M39 31H11l7 7" fill="none" stroke="#fff4da" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>Read the Reply</strong></div></div>
+<button id="board">Findings <b id="score"></b></button>
+</div></header>
+<div class="layout"><aside><button id="toggle" aria-controls="chapters" aria-expanded="false">☰ All chapters</button><nav id="chapters" aria-label="Chapters"></nav></aside>
+<dialog id="handbook" aria-labelledby="bookTitle">
+ <div class="bookCover"><div class="row"><h2 id="bookTitle">curl handbook</h2><button id="closeBook" aria-label="Close handbook">Close ×</button></div><p id="bookChapter" aria-live="polite"></p></div>
+ <section id="bookPage" tabindex="0" aria-label="Handbook page"></section>
+</dialog>
+<main><div id="place" class="label"></div><h1 tabindex="-1"></h1><div class="steps"></div><article></article><section id="tasks" aria-label="Objective" aria-live="polite"></section></main></div>
+<main id="findings" hidden aria-labelledby="journal">
+ <div class="reviewBanner">
+  <div class="reviewWidth">
+   <div class="reviewBar"><b>Read the Reply</b><button id="returnLesson">← Back to lesson</button></div>
+   <div id="summaryProgress"></div>
+   <h1 id="journal" tabindex="-1"></h1>
+  </div>
+ </div>
+ <div class="reviewWidth">
+  <div class="reviewSwitch" role="group" aria-label="Summary view">
+   <button id="briefView" aria-controls="briefReview" aria-pressed="true">Executive summary</button>
+   <button id="detailView" aria-controls="detailsReview" aria-pressed="false">Detailed summary</button>
+  </div>
+  <div id="briefReview"></div>
+  <div id="detailsReview" hidden>
+   <div id="topicIndex" role="group" aria-label="Jump to a topic"></div>
+   <div id="notes"></div>
+  </div>
+  <button id="reviewEnd">Back to lesson</button>
+ </div>
+</main>
+<noscript>This interactive lesson requires JavaScript. Open the file in a browser with JavaScript enabled.</noscript>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const permit='https://office.example/permits',tower='https://tower.example',magic='https://magic.example',api='https://jsonplaceholder.typicode.com/todos';
+const get=url=>'curl -i '+url, post=(url,data)=>`curl -i -H 'Content-Type: application/json' -d '${JSON.stringify(data)}' ${url}`;
+const filing=post(permit,{plot:"B7"}),statusCmd=get(permit+'/1042'),lost=post(permit,{plot:"C9"}),lookup=get(permit+'?plot=C9');
+const runway=id=>get(tower+'/runways/'+id+'?view=surface');
+const strip=post(tower+'/strips',{flight:"DA218",stand:4});
+const lift=name=>post(magic+'/lift',{object:name}),room=need=>get(magic+'/room?need='+need);
+const file=role=>`curl -i ${role?"-H 'Authorization: Bearer DEMO-"+role+"' ":''}${permit}/1042/notes`;
+const task=get(api+'/7'),list=get(api+'?userId=1'),missing=get(api+'/9999');
+const step=(goal,hint,example,test,read,guide)=>({goal,hint,example,test,read,guide});
+const lessons=[
+{
+name:"The office comes home",title:"How does a web page ask?",place:"Monday · replay",
+concept:"HTTP requests and responses",
+intro:"HTTP (Hypertext Transfer Protocol) defines how a client sends a request and how a server responds.",
+visual:`<div class="exchange">
+ <div><svg viewBox="0 0 76 60" aria-hidden="true"><rect x="5" y="5" width="66" height="49" rx="5"/><path d="M5 18H71M13 12h2m5 0h2m5 0h2M20 29l7 6-7 6m14 0h13"/></svg>Client</div>
+ <div class="arrows"><div>Request<strong>POST /permits</strong></div><div>Response<strong>202 Accepted</strong></div></div>
+ <div><svg viewBox="0 0 76 60" aria-hidden="true"><rect x="8" y="5" width="60" height="21" rx="4"/><rect x="8" y="33" width="60" height="21" rx="4"/><path d="M17 15h2m6 0h2m14 0h17M17 43h2m6 0h2m14 0h17"/></svg>Server</div>
+</div>`,
+takeaway:"Here, <code>POST</code> submits an application. <code>202</code> ends this exchange while the application awaits review.",
+focus:"Find the response to the POST",
+tool:"Now take the browser’s place. curl is another client. You give it a written instruction instead of pressing a form button. Run this one as it stands. Find the plot beside -d and your receipt number in the reply. The walkthrough explains how curl builds the request.",
+starter:filing,steps:[step("Submit the prepared form for plot B7 and find the receipt.","Run the starter as written. Look below the blank line for the office’s data.",filing,r=>r.code===202&&r.data.plot==='B7',"Compare the first line with the data below the blank line. One number describes the outcome. The other belongs to your file.",{
+  edit:`The form is ready. Find <code>"plot":"B7"</code> after <code>-d</code>. That’s the part of your drawing the office needs. Send it once. Each submission opens a new file.`,
+  look:`Read the first line for the office’s response. Below the blank line, find <code>id</code> for the receipt number and <code>status</code> for the inspector’s decision.`,
+  expected:`202 Accepted · first receipt 1042 · pending`
+ })],
+fact:"A response can finish the exchange while the requested work continues."
+},
+{
+name:"Find the record",title:"What travels with a lookup?",place:"Tuesday · replay",
+concept:"Resources and stateless requests",
+intro:"GET reads a resource at a URL. This JSON response pairs field names with values.",
+options:["1042","1043"],captions:["Pending permit","Approved permit"],
+views:[
+ ['GET /permits/<b>1042</b>','200 OK','{"id":1042, "status":<b>"pending"</b>}'],
+ ['GET /permits/<b>1043</b>','200 OK','{"id":1043, "status":<b>"approved"</b>}']
+],
+takeaway:"HTTP is <strong>stateless</strong>. Each request carries the context it needs, such as a record ID. The server can still store data.",
+focus:"Locate the ID in the URL",
+tool:"A URL is the address of what you want. With just a URL, curl defaults to GET. The -i flag shows the reply’s status and headers. Delete or replace digits directly in the editor. This practice directory contains two of the clerk’s entries, 1042 and 1043.",
+starter:statusCmd,steps:[
+step("Read application 1042. Compare the first line with the last field.","Include -i so you can see the status line.",statusCmd,r=>r.code===200&&r.data.id===1042,"200 OK means the lookup worked. The file is still pending.",{
+  edit:`Use the address already in the editor. The last part, <code>/1042</code>, tells the clerk which folder to open. Keep <code>-i</code> so you can see the first line.`,
+  look:`Find <code>id</code> in the braces and read the <code>status</code> beside it. Does the first line tell you what the inspector decided?`,
+  expected:`200 OK · file 1042 · pending`
+ }),
+step("Now look up 1043. Change only the last digit of the URL.","Replace 1042 with 1043. Keep the same method and host.",get(permit+'/1043'),r=>r.code===200&&r.data.id===1043,"Both replies have the same first line. Find what changed inside the braces.",{
+  edit:`At the end of <code>/permits/1042</code>, change the last digit to <code>3</code>. The same office will open a different folder.`,
+  look:`Open <b>Compare earlier replies</b> below the terminal. Match each <code>id</code> to its own <code>status</code> before filling in Mira’s crew book.`,
+  expected:`200 OK · file 1043 · approved`
+ })],
+fact:"Stateless requests can refer to stored records. A successful read tells you the record was retrieved."
+},
+{
+name:"The broken call",title:"Did the form go through?",place:"Municipal office",exhibit:["PHONE LOG","09:17","Plot C9","CALL LOST"],
+story:["A neighbour files for plot C9 by phone. Just as the clerk starts reading a receipt number, the line goes dead.","Your neighbour reaches for the redial button. A second filing could mean a second fee."],
+ask:["What should the next call ask?",["“Please file the whole form again.”","“Can you check the register for plot C9?”"],1,["The clerk might already have entered it. A new filing could add another record.","A lookup can resolve the uncertainty without creating anything."]],
+concept:"Timeouts and safe retries",
+intro:"The client stopped waiting for a response. Did the server save the data?",
+visual:`<div class="loss">
+ <div><strong>POST</strong><span>Request lost</span><strong>No record</strong></div>
+ <div><strong>POST</strong><span>Record saved</span><strong>Reply lost</strong></div>
+</div>`,
+takeaway:"Repeating this <code>POST</code> could create a duplicate. Check with <code>GET</code> first. GET is <strong>idempotent</strong> because repeating it has the same intended effect as doing it once.",
+focus:"Compare the two causes of a timeout",
+tool:"Send the form once. Then switch to a lookup. This register changes as you work and resets with Restart lab. After the search, deliberately file the same form once more to see the cost.",
+starter:lost,steps:[
+step("File plot C9 once. The network will lose the first reply.","Run the starter. A timeout is the expected result.",lost,r=>r.code===0,"No HTTP status arrived. The client cannot infer the number of records.",{
+  edit:`The form after <code>-d</code> names plot <code>C9</code>. Send it once. If the call goes quiet, leave the register as it is.`,
+  look:`Look for a three-digit HTTP status. If you see only a curl timeout, whose side of the conversation does that describe?`,
+  expected:`curl (28) · timed out without an HTTP status`
+ }),
+step("Search for C9 without filing again. Inspect the returned list.","Remove the form and header. Read /permits?plot=C9 with GET.",lookup,r=>r.code===200&&r.query==='C9'&&r.data.length>0,"Each entry inside the square brackets is a record. The first filing reached the server despite the timeout.",{
+  edit:`Keep <code>curl -i</code> and the address. Remove <code>-H</code> and <code>-d</code> together with their quoted values. With the form gone, curl makes a GET. Add <code>?plot=C9</code> directly after <code>/permits</code> to narrow the search.`,
+  look:`Each pair of braces inside the square brackets is a record. Look for a matching <code>plot</code> and note its <code>id</code>. What does that tell you about the lost call?`,
+  expected:`200 OK · one record for C9 after a single filing`
+ }),
+step("Test the risky alternative in this sandbox. Submit the same form again.","Reset editor restores the original form without clearing the register. Run it once.",lost,r=>r.code===202,"A new receipt was issued. Check whether the original survived.",{
+  edit:`Choose <b>Reset editor</b> to bring back the original C9 form. This keeps the register intact. Send the form once more to see how this simulated office handles a duplicate.`,
+  look:`Compare the receipt’s <code>id</code> with the one in your search results under <b>Compare earlier replies</b>. Did the clerk reuse that number?`,
+  expected:`202 Accepted · a new receipt for C9`
+ }),
+step("Repeat the lookup. Count the different IDs.","Ask for the same plot using GET again.",lookup,r=>r.code===200&&r.query==="C9"&&r.data.length>=2,"At least two records share a plot. Reading the list again leaves its size unchanged.",{
+  edit:`Remove <code>-H</code>, <code>-d</code> and their quoted values again. Join <code>?plot=C9</code> to the end of the address. The search reads the register without adding a form.`,
+  look:`Count distinct <code>id</code> values inside the list. Compare that count with your first search under <b>Compare earlier replies</b>.`,
+  expected:`200 OK · two different IDs after two filings`
+ })],
+check:["When a payment request times out, what do you know immediately?",["No charge occurred.","A charge definitely occurred.","The client stopped waiting. The effect is unknown."],2,["The response could have been lost after processing.","The request could have been lost before processing.","Check the transaction record and the service’s retry rules before another attempt."]],
+fact:"A timeout leaves the outcome unknown. Repeating an operation can repeat its effects."
+},
+{
+name:"Runway 27C",title:"Did the tower understand?",place:"Air traffic control",exhibit:["FIELD MAP","27C","27L   27R","NO MATCH"],
+story:["At a fictional airport a pilot asks for runway 27C. The controller reads back the number and replies, “We only have 27L and 27R.”","The pilot used the agreed radio phrasing. Someone in the cabin thinks the radio failed."],
+ask:["Which detail settles the argument?",["The pilot did not get the desired runway.","The controller repeated 27C and explained the problem."],1,["A working radio cannot put a missing runway on the map.","The specific reply is evidence that the tower understood the request."]],
+concept:"URL structure and HTTP responses",
+intro:"In this URL, the path selects a runway and the query selects which detail to return.",
+visual:`<div class="urlParts"><div><span>https://<small>Scheme</small></span><span>tower.example<small>Host</small></span></div><div><span>/runways/27L<small>Path</small></span><span>?view=surface<small>Query</small></span></div></div>`,
+takeaway:"Change <code>27L</code> to <code>27C</code> and this server replies <code>404 Not Found</code>. Even a failed lookup can receive a response.",
+focus:"Find the path and query",
+tool:"Keep -i to see why a lookup failed. Try another view after finding an existing runway. If a URL contains &, put single quotes around the whole URL.",
+starter:runway('27C'),steps:[
+step("Find evidence that the tower heard the request for 27C.","Run the lookup. Read its error body as well as its status.",runway('27C'),r=>r.code===404&&r.path==='/runways/27C',"404 arrived with a body. The directory understood the runway identifier.",{
+  edit:`Keep <code>27C</code> in the path, even though it’s missing from the map. The part after <code>?</code> asks the tower for the runway’s surface.`,
+  look:`Read the status and the <code>error</code> message together. Which details could only have come from the tower’s directory?`,
+  expected:`404 Not Found · the directory has no entry for 27C`
+ }),
+step("Keep the surface request. Look up runway 27L.","Change the C in the path to L.",runway('27L'),r=>r.data.runway==='27L'&&r.url.searchParams.get('view')==='surface',"The target changed. The same question now has a usable answer.",{
+  edit:`In the path, change <code>27C</code> to <code>27L</code>. Leave <code>?view=surface</code> in place so you ask the same question about another runway.`,
+  look:`Check the <code>runway</code> field before reading the <code>surface</code> field. Which runway does that material belong to?`,
+  expected:`200 OK · runway 27L · asphalt`
+ }),
+step("For the same runway, ask for length instead of surface.","Change only view=surface to view=length.",runway('27L').replace('surface','length'),r=>r.data.runway==='27L'&&r.url.searchParams.get('view')==='length',"The path stayed fixed. This API’s query selects details and the field name supplies the unit.",{
+  edit:`Keep <code>/runways/27L</code>. Change just the value after <code>?view=</code> from <code>surface</code> to <code>length</code>.`,
+  look:`Look for the field that replaced <code>surface</code>. Its <code>_m</code> ending tells you the unit is metres.`,
+  expected:`200 OK · runway 27L · 3200 metres`
+ })],
+check:["You ask for 27R and get no reply before the timer ends. Is the runway absent?",["We cannot tell from silence.","Yes. Silence is another form of 404."],0,["You would need evidence from the directory.","A 404 is a specific response. A timeout supplies none."]],
+fact:"A protocol gives requests and replies shared meaning. A clear negative reply still carries information."
+},
+{
+name:"The flight strip",title:"What goes on the strip?",place:"Air traffic control",exhibit:["FLIGHT STRIP","DA218","Stand 04","NEW ENTRY"],
+story:["The tower’s training desk keeps a strip for each flight. A colleague says, “Please record a new arrival.” You reach for a blank strip.","Repeating the instruction won’t help. Then the dispatcher sends a printed sheet with two details you need."],
+ask:["What’s missing?",["The action the colleague wants","The flight number and stand to write down"],1,["“Record a new arrival” already identifies the action.","The action is clear. The details it should operate on are still missing."]],
+concept:"HTTP methods, headers and request bodies",
+intro:"The method sets the action. Headers describe the message. The body holds the data.",
+visual:`<div class="packet">
+ <div><small>Method &amp; target</small><samp><b>POST</b> /strips</samp></div>
+ <div><small>Headers</small><samp>Content-Type: <b>application/json</b><br>Accept: application/json</samp></div>
+ <div><small>Body</small><samp>{"flight":"DA218", "stand":<b>4</b>}</samp></div>
+</div>`,
+takeaway:"<code>Content-Type</code> identifies the format you send. <code>Accept</code> tells the server which formats you prefer in return.",
+focus:"Find the header that describes the body",
+tool:"-d supplies data and normally selects POST. Its default label is for form data. Use -H to set the JSON label. The outer single quotes keep a whole argument together. JSON itself uses double quotes.",
+starter:strip.replace('application/json','text/plain'),steps:[
+step("Send the JSON text labelled text/plain. Inspect the reply.","Run the starter with its incorrect label.",strip.replace('application/json','text/plain'),r=>r.code===415,"415 means the service will not process that media type. The body itself may be fine.",{
+  edit:`Leave <code>text/plain</code> in the header after <code>-H</code>. Compare that label with the braces around the data after <code>-d</code>. Send the strip with the mismatch intact.`,
+  look:`Check the <code>error</code> field. Does the tower object to the flight information or to the way the form is labelled?`,
+  expected:`415 Unsupported Media Type · the tower expects a JSON label`
+ }),
+step("Fix only Content-Type. Create the strip for DA218 at stand 4.","Replace text/plain with application/json.",strip,r=>r.code===201&&r.data.flight==='DA218'&&r.data.stand===4,"201 Created confirms a new resource. Notice its assigned id.",{
+  edit:`In the quoted header after <code>-H</code>, replace <code>text/plain</code> with <code>application/json</code>. Keep the colon after <code>Content-Type</code> and leave the flight data after <code>-d</code> alone.`,
+  look:`Look for a new strip number in <code>id</code>. The <code>Location</code> header points to the strip. Check that the flight and stand match your form.`,
+  expected:`201 Created · DA218 · stand 4`
+ }),
+step("Try stand 5 as a number. Compare the response with your previous creation.","Edit the number after stand inside -d. Keep the flight unchanged.",strip.replace(':4',':5'),r=>r.code===201&&r.data.flight==='DA218'&&r.data.stand===5,"The body changed. POST created another strip with a new ID. Updating a specific old strip would require an operation defined for that resource.",{
+  edit:`Inside the data after <code>-d</code>, change <code>"stand":4</code> to <code>"stand":5</code>. The tower expects a number, so only the field name takes double quotes. Keep the JSON header.`,
+  look:`Open <b>Compare earlier replies</b>. Check the <code>id</code> on each successful strip. Did the change produce a new record?`,
+  expected:`201 Created · DA218 · stand 5 · new strip ID`
+ })],
+check:["You want a JSON reply and you have no body to send. Which header expresses that preference?",["Content-Type: application/json","Accept: application/json"],1,["Content-Type describes the body of this message.","Accept lists formats the caller can use for the reply."]],
+fact:"Method and target express intent. Headers describe the message. The body carries data."
+},
+{
+name:"The levitation spell",title:"Can you lift the Earth?",place:"Hogwarts · Charms",exhibit:["CHARMS","Feather","First practice","LEVITATE"],
+story:["In Charms class, a student says “Wingardium Leviosa” and a feather rises. The student points at the ground and repeats the words perfectly.","“Then why didn’t the whole Earth move?”"],
+ask:["What assumption did the student make?",["That the spell accepts every possible target","That the feather was an object"],0,["Knowing how to ask tells you little about which targets are allowed.","A feather is an object. The question is how far the spell’s capability extends."]],
+concept:"API contracts and input validation",
+intro:"An API (application programming interface) defines available operations, valid inputs and expected results. Together these form a contract.",
+options:["feather","book","earth"],
+views:[
+ ['POST /lift &nbsp; {"object":<b>"feather"</b>}','200 OK','{"object":"feather", "height_cm":60}'],
+ ['POST /lift &nbsp; {"object":<b>"book"</b>}','200 OK','{"object":"book", "height_cm":15}'],
+ ['POST /lift &nbsp; {"object":<b>"earth"</b>}','422 Unprocessable Content','{"error":"Allowed targets are feather and book"}']
+],
+takeaway:"This endpoint accepts only <code>feather</code> or <code>book</code>. Other values can be valid JSON and still violate the contract.",
+focus:"Identify the allowed inputs",
+tool:"Keep the endpoint and method unchanged. Vary the value inside the JSON. A failed experiment can still answer the question.",
+starter:lift('earth'),steps:[
+step("Try earth with the correct method and JSON format.","Run the starter. Look for the reason given in the body.",lift('earth'),r=>r.code===422&&r.input?.object==='earth',"The service could read the request. The target violated its contract.",{
+  edit:`Keep <code>"object":"earth"</code> in the form after <code>-d</code>. The spelling and quotation marks are intentional. Send it to the spell service.`,
+  look:`Read the reason in <code>error</code>. What did the service understand about the form before it could reject the target?`,
+  expected:`422 Unprocessable Content · earth is outside the allowed targets`
+ }),
+step("Choose either permitted object from the documentation.","Change earth to feather or book inside the double quotes.",lift('feather'),r=>r.code===200&&typeof r.data.height_cm==='number',"The same operation now produces a height. The accepted inputs came from the API documentation.",{
+  edit:`Replace <code>earth</code> with <code>feather</code> or <code>book</code>. Both are allowed by this spell. Keep the lowercase spelling and the double quotes around the value.`,
+  look:`Check which <code>object</code> the service lifted. The number in <code>height_cm</code> measures how far it rose in centimetres.`,
+  expected:`200 OK · feather rises 60 cm, book rises 15 cm`
+ })],
+check:["Another service uses HTTP too. Must it understand POST /lift?",["Yes, because both use POST.","Only if its own API provides it."],1,["POST is general. It has no built-in meaning about levitation.","Shared transport rules let many different services define their own operations."]],
+fact:"An API contract describes capabilities, valid inputs, results and errors. HTTP can carry many different contracts."
+},
+{
+name:"The hidden room",title:"What can change behind the door?",place:"Hogwarts · Room of Requirement",exhibit:["ROOM REQUEST","Study","Seats for 2","QUIET"],
+story:["Asha and Sam need a quiet place to study for two evenings. The Room of Requirement opens onto a small library. A table stands in the middle, but where are the chairs?"],
+ask:["Which detail matters to their plan?",["Whether the room is quiet and has enough seats","Which charm moved every chair"],0,["The students can check the qualities they depend on.","Knowing the hidden mechanism would still leave the seating question unanswered."]],
+concept:"Validating response data",
+intro:"Even after <code>200 OK</code>, check the field types before applying your own rules.",
+options:["2 seats","1 seat",'"2" as text'],
+views:[
+ ['200 OK &nbsp; {"quiet":true, "seats":<b>2</b>}','Valid number','Enough seats for two.'],
+ ['200 OK &nbsp; {"quiet":true, "seats":<b>1</b>}','Valid number','Too few seats for two.'],
+ ['200 OK &nbsp; {"quiet":true, "seats":<b>"2"</b>}','Wrong type','The quotation marks make this a string.']
+],
+takeaway:"The API promises a numeric seat count. Your booking requires a quiet room with at least two seats.",
+focus:"Distinguish a number from text",
+tool:"The lab provides three fixtures. Use need=study for the ordinary service, need=solo for a smaller space, and need=legacy for the old service.",
+starter:room('study'),steps:[
+step("Find a room for two using the study fixture.","Read both fields.",room('study'),r=>r.data.seats===2,"Both fields meet the contract and the room fits two people.",{
+  edit:`Keep <code>?need=study</code> on the room address. It asks the service for a study space. You decide whether the room suits two students.`,
+  look:`Check that <code>quiet</code> is true and <code>seats</code> is a number. Then compare the count with the two seats you need.`,
+  expected:`200 OK · quiet is true · seats is 2`
+ }),
+step("Try solo. Does the reply break the contract?","Replace study with solo.",room('solo'),r=>r.data.seats===1,"A numeric 1 meets the contract. It fails your separate requirement for two seats.",{
+  edit:`Change <code>study</code> to <code>solo</code> after <code>?need=</code>. Keep the same room address so you can compare the two results.`,
+  look:`First check whether <code>seats</code> is a number. Then ask whether that many seats will hold both students. Those are separate tests.`,
+  expected:`200 OK · seats is the number 1`
+ }),
+step("Now try legacy. Inspect the punctuation around the seat count.","Set need=legacy. Look for quotation marks.",room('legacy'),r=>r.data.seats==='2',"The old service supplied text. The JSON parses, but the contract requires a number.",{
+  edit:`Replace the value after <code>?need=</code> with <code>legacy</code>. That selects an older version of the room service.`,
+  look:`Compare <code>seats</code> with the first study room in <b>Compare earlier replies</b>. Quotation marks around a digit make it text in JSON.`,
+  expected:`200 OK · seats is the string "2"`
+ })],
+check:["If the service changes its furniture algorithm but returns the same promised fields and meanings, what must your client change?",["Recreate the furniture algorithm.","Nothing, as long as the contract still holds."],1,["Copying hidden behaviour ties your client to details that can change.","The contract is the boundary both parties rely on."]],
+fact:"A usable abstraction hides implementation details. Validate the promised data before applying your own rules."
+},
+{
+name:"The private file",title:"Whose pass opens the file?",place:"Municipal office",exhibit:["OFFICE PASS","1042","Applicant","LIMITED"],
+story:["Back at the permit office, a clerk checks your identity and lets you see the public decision on your own application.","You ask to read the inspectors’ private notes. The clerk recognises you and still declines."],
+ask:["Can both decisions be consistent?",["Yes. A verified applicant can have limited access.","No. The clerk must have forgotten who I am."],0,["An applicant and an inspector can hold different permissions for the same file.","The clerk can know exactly who you are and still restrict access."]],
+concept:"HTTPS, authentication and authorization",
+intro:"HTTPS protects data in transit. Authentication checks credentials. Authorization determines what the caller may do.",
+options:["No token","Applicant","Inspector"],
+views:[
+ ['GET /permits/1042/notes','401 Unauthorized','Valid credentials required.'],
+ ['GET /permits/1042/notes','403 Forbidden','Recognized account, no permission to read notes.'],
+ ['GET /permits/1042/notes','200 OK','Permission granted. The server returns the notes.']
+],
+takeaway:"The <code>Authorization</code> header carries the token. Use only demo tokens here.",
+focus:"Compare missing credentials with missing permission",
+tool:"Use -H followed by one quoted header. Only DEMO-APPLICANT and DEMO-INSPECTOR are recognised. This office is simulated entirely in this tab.",
+starter:file(''),steps:[
+step("Try the notes without a pass.","Run the starter and read the challenge header.",file(''),r=>r.code===401,"401 asks for usable credentials. The channel alone does not identify the caller.",{
+  edit:`Use the prepared address ending in <code>/1042/notes</code>. Ask for the notes without presenting a pass. What does the office ask you for?`,
+  look:`Look between the first line and the blank line. The <code>WWW-Authenticate</code> header tells you what kind of pass the office accepts.`,
+  expected:`401 Unauthorized · the office asks for a Bearer pass`
+ }),
+step("Present the applicant pass.","Add -H 'Authorization: Bearer DEMO-APPLICANT' before the URL.",file('APPLICANT'),r=>r.code===403,"403 means this recognised role lacks access. Repeating the same pass will not change the decision.",{
+  edit:`Between <code>-i</code> and the address, add <code>-H</code> followed by <code>'Authorization: Bearer DEMO-APPLICANT'</code>. The single quotes keep that header together. Use only the fictional pass.`,
+  look:`Compare the new status and <code>error</code> with the earlier challenge. Does the office recognise this visitor? What permission is missing?`,
+  expected:`403 Forbidden · the applicant lacks permission to read the note`
+ }),
+step("Compare the pre-issued inspector pass in the simulator.","Replace DEMO-APPLICANT with DEMO-INSPECTOR.",file('INSPECTOR'),r=>r.code===200&&!!r.data.note,"The service checks the permission associated with the pass. The address did not change.",{
+  edit:`In the header after <code>-H</code>, replace <code>DEMO-APPLICANT</code> with <code>DEMO-INSPECTOR</code>. Keep the space after <code>Bearer</code>, the surrounding single quotes and the same file address. Use only the fictional pass.`,
+  look:`Look for <code>note</code> in the body. Compare the outcome with the applicant’s reply to see what changing the role allowed.`,
+  expected:`200 OK · Site visit scheduled`
+ })],
+check:["A colleague gets 403 for a valid read-only pass. What would help?",["Request the appropriate permission through the service.","Turn off certificate checks.","Keep sending the same request."],0,["A legitimate change in access can resolve a permission issue.","Weakening the connection does not grant permission.","Repeated requests still carry the same permissions."]],
+fact:"Protect the connection, verify credentials and check permissions. Each step answers a different question."
+},
+{name:"Status reference",title:"HTTP Status Codes – Reference Document",place:"HTTP reference",fact:"A status describes the HTTP outcome. A timeout may leave you without any status."},
+{
+name:"Independent lab",title:"One task or a whole list?",place:"Public API lab",exhibit:["TASK INDEX","07","Owner 01","OPEN"],
+story:["Back at the Office, one drawer holds numbered task cards. Each card also carries the number of its owner.","You are asked for everything assigned to person 1. Your colleague hands you card 1."],
+ask:["What would settle the request?",["Look for the card with number 1.","Collect every card whose owner number is 1."],1,["The first card might belong to anyone. There might also be more cards for that person.","You used the owner as a filter across a collection."]],
+concept:"Querying individual records and collections",
+intro:"On JSONPlaceholder, a task ID selects one object. An owner filter returns a list of matching tasks.",
+options:["One task","By owner","Missing task"],
+views:[
+ ['GET /todos/<b>7</b>','200 OK','<b>{</b> "id":7, "userId":1, … <b>}</b>'],
+ ['GET /todos<b>?userId=1</b>','200 OK','<b>[</b> {"id":1, …}, {"id":2, …}, … <b>]</b>'],
+ ['GET /todos/<b>9999</b>','404 Not Found','{}']
+],
+takeaway:"A filter with no matches can return <code>200 OK</code> and an empty list <code>[]</code>. A missing task here returns <code>404</code>.",
+focus:"Compare an object with a list",
+tool:"Run sample uses illustrative data. Send live contacts the public API without credentials. Both can complete the investigation. Try task IDs 1, 2, 7 and 9999 or the filter ?userId=1.",
+starter:task,steps:[
+step("Retrieve task 7. Check its owner and whether it is complete.","Look for id, userId and completed inside one object.",task,r=>r.code===200&&r.data?.id===7&&typeof r.data.completed==='boolean',"One id selects one object. The completed field is a separate fact from the 200 status.",{
+  edit:`The last part of the address, <code>/todos/7</code>, picks one task by its number. Use the prepared address to retrieve that card.`,
+  look:`Inside the braces, <code>id</code> identifies the task and <code>userId</code> identifies its owner. Read <code>completed</code> to see whether the work is done.`,
+  expected:`200 OK · task 7 · owner 1 · completed is false`
+ }),
+step("Find the collection belonging to user 1.","Replace /7 with ?userId=1 after /todos. Expect square brackets.",list,r=>r.code===200&&Array.isArray(r.data)&&r.data.length>0&&r.data.every(x=>x.userId===1),"The array contains multiple task IDs for the same owner. The offline sample shows a short excerpt.",{
+  edit:`Remove <code>/7</code> from the end of the address. Add <code>?userId=1</code> directly after <code>/todos</code>. The capital <code>I</code> matters. This asks for every card matching that owner.`,
+  look:`Look for square brackets around the list. Compare <code>id</code> and <code>userId</code> on two cards. Which number stays the same? The offline sample shows a short excerpt.`,
+  expected:`200 OK · a list of tasks belonging to user 1`
+ }),
+step("Investigate the absent task 9999.","Replace the filter with /9999. A 404 is useful evidence.",missing,r=>r.code===404&&r.path==='/todos/9999',"The service sent a negative answer. A connection failure would give you no such status.",{
+  edit:`Replace the entire <code>?userId=1</code> filter with <code>/9999</code>. The slash makes this a lookup for one task by number.`,
+  look:`Read the status line even if the body contains only <code>{}</code>. A reply about a missing task gives you more information than a connection failure.`,
+  expected:`404 Not Found · no task with ID 9999`
+ })],
+check:["A new service replies 200 and [] to a search. What is the strongest conclusion?",["The network failed.","No item anywhere exists.","The search succeeded with zero matches."],2,["A readable reply arrived.","The search covers only the selected criteria.","You combined the HTTP outcome with the shape and meaning of the body."]],
+fact:"Predict the shape, inspect the result and state only what the evidence supports."
+}
+];
+
+
+// Parse a deliberately small command language. Nothing is passed to a shell.
+function parse(line){
+ const args=[];let token='',quote='';
+ for(const c of line.trim()+' '){
+  if(quote){if(c===quote)quote='';else token+=c}
+  else if(c==="'"||c==='"')quote=c;
+  else if(/\s/.test(c)){if(token)args.push(token);token=''}
+  else token+=c
+ }
+ if(quote)throw Error("Close the quotation mark. Each opening quote needs a matching quote of the same kind.");
+ if(args.shift()!=='curl')throw Error("Start with curl. This editor understands curl practice commands only.");
+ let method='',address='',body=null,include=false;const headers={};
+ function value(){if(!args.length)throw Error("An option needs a value after it.");return args.shift()}
+ while(args.length){
+  const a=value();
+  if(['-i','--include'].includes(a))include=true;
+  else if(['-X','--request'].includes(a))method=value();
+  else if(['-H','--header'].includes(a)){
+   const h=value(),j=h.indexOf(':'),k=h.slice(0,j).toLowerCase(),v=h.slice(j+1).trim();
+   if(j<1||!['authorization','content-type','accept'].includes(k)||!v||/[\r\n]/.test(v))throw Error("Check the header after -H. Put its name, a colon and its value together inside single quotes.");
+   if(k==='authorization'&&!/^Bearer DEMO-[A-Z]+$/.test(v))throw Error("Use fictional DEMO passes only. Do not enter real credentials.");
+   headers[k]=v
+  }else if(['-d','--data'].includes(a)){
+   if(body!==null)throw Error("Use one -d with all fields inside a single JSON object.");
+   body=value()
+  }else if(a.startsWith('-'))throw Error("Check the spelling and spacing of the options. The handbook explains the ones used in this trial.");
+  else if(address)throw Error("Use one URL. Put quotes around any header or body containing spaces.");
+  else address=a
+ }
+ if(!address.startsWith('https://'))throw Error("Include the full address beginning with https://");
+ const url=new URL(address);
+ if(url.username||url.password||url.hash||/\s/.test(address))throw Error("Use a plain lesson URL without credentials, fragments or spaces.");
+ method=method||(body===null?'GET':'POST');
+ if(!['GET','POST','PATCH','PUT','DELETE'].includes(method))throw Error("Use an uppercase method such as GET or POST.");
+ if(body!==null&&!headers['content-type'])headers['content-type']='application/x-www-form-urlencoded';
+ return {url,body,headers,include,method,path:url.pathname};
+}
+const names={200:'OK',201:'Created',202:'Accepted',204:'No Content',400:'Bad Request',401:'Unauthorized',403:'Forbidden',404:'Not Found',405:'Method Not Allowed',415:'Unsupported Media Type',422:'Unprocessable Content'};
+const allowed=[api+'/1',api+'/2',api+'/7',api+'/9999',api+'?userId=1'];
+const cards=[
+ {userId:1,id:1,title:'delectus aut autem',completed:false},
+ {userId:1,id:2,title:'quis ut nam facilis et officia',completed:false},
+ {userId:1,id:7,title:'illo expedita consequatur quia in',completed:false}
+];
+function validate(q,live){
+ if(index===9){
+  if(!allowed.includes(q.url.href)||q.body!==null||q.method!=='GET'||Object.keys(q.headers).length)throw Error("Use a plain GET with the JSONPlaceholder address for this trial. Check the part after /todos and remove any custom headers or data.");
+ }else{
+  const host=index<=2||index===7?permit:index<=4?tower:magic;
+  if(live||q.url.origin!==new URL(host).origin)throw Error("Use the host in this chapter’s starter. Story addresses work only inside their simulation.");
+ }
+}
+function simulate(q){
+ const {path,method,headers,body,url}=q, params=url.searchParams;
+ const reply=(code,data,extra={})=>({code,data,headers:{'Content-Type':'application/json',...extra}});
+ const error=(code,error,extra)=>reply(code,{error},extra);
+ const missing=()=>error(404,'No matching entry in this chapter');
+ const requireMethod=m=>error(405,'Use '+m+' here',{Allow:m});
+ if(index===9){
+  if(path==='/todos')return reply(200,cards);
+  let card=cards.find(x=>path==='/todos/'+x.id);
+  return card?reply(200,card):reply(404,{})
+ }
+ if(method==='GET'&&body!==null)return error(400,'This service expects GET inputs in the URL');
+ if(index===7){
+  if(path!=='/permits/1042/notes')return missing();
+  if(method!=='GET')return requireMethod('GET');
+  if(headers.authorization==='Bearer DEMO-APPLICANT')return error(403,'Inspector role required');
+  if(headers.authorization!=='Bearer DEMO-INSPECTOR')return error(401,'Present a valid pass',{'WWW-Authenticate':'Bearer'});
+  return reply(200,{note:"Site visit scheduled",id:1042})
+ }
+ if(index===1){
+  if(method!=='GET')return requireMethod('GET');
+  if(path==='/permits/1042')return reply(200,{id:1042,status:"pending"});
+  if(path==='/permits/1043')return reply(200,{id:1043,status:"approved"});
+  return missing()
+ }
+ if(index===2&&path==='/permits'&&method==='GET'){
+  q.query=params.get('plot');
+  return reply(200,register.filter(x=>!q.query||x.plot===q.query))
+ }
+ if(index===3){
+  if(method!=='GET')return requireMethod('GET');
+  const id=path.split('/').pop(),view=params.get('view');
+  if(!['/runways/27L','/runways/27R'].includes(path))return error(404,'Runway not in directory. Available runways are 27L and 27R.');
+  const data={runway:id,surface:id==='27L'?'asphalt':'concrete',length_m:id==='27L'?3200:2900};
+  if(view==='surface')delete data.length_m;
+  else if(view==='length')delete data.surface;
+  else if(view!==null)return error(400,'Choose surface or length');
+  return reply(200,data)
+ }
+ if(index===6){
+  if(method!=='GET')return requireMethod('GET');
+  if(path!=='/room')return missing();
+  const need=params.get('need');
+  if(!['study','solo','legacy'].includes(need))return error(400,'Expected need=study, solo or legacy');
+  return reply(200,{quiet:true,seats:need==='study'?2:need==='solo'?1:'2'})
+ }
+ if(path!==(index===5?'/lift':index===4?'/strips':'/permits'))return missing();
+ if(method!=='POST')return requireMethod(index===2?'GET, POST':'POST');
+ if(!body)return error(400,'Attach data with -d');
+ if(headers['content-type'].split(';')[0].trim().toLowerCase()!=='application/json')return error(415,'Expected application/json');
+ let obj;
+ try{obj=JSON.parse(body)}catch{return error(400,'Malformed JSON. Use double quotes around keys and text, then wrap the whole argument in single quotes.')}
+ q.input=obj;
+ if(!obj||typeof obj!=='object'||Array.isArray(obj))return error(422,'Expected a JSON object');
+ if(index===5){
+  if(!['book','feather'].includes(obj.object))return error(422,'Allowed targets are feather and book');
+  return reply(200,{object:obj.object,height_cm:obj.object==='book'?15:60})
+ }
+ if(index===4){
+  if(typeof obj.flight!=='string'||!obj.flight.trim()||!Number.isInteger(obj.stand)||obj.stand<1)return error(422,'Supply flight as text and stand as a positive whole number without quotes.');
+  return reply(201,{id:++seq,flight:obj.flight,stand:obj.stand},{Location:'/strips/'+seq})
+ }
+ if(obj.plot!==(index===0?'B7':'C9'))return error(422,'This training counter handles plot '+(index===0?'B7':'C9'));
+ const entry={id:++seq,plot:obj.plot,status:'pending'};
+ register.push(entry);
+ if(index===2&&register.length===1)return {code:0,data:{},headers:{}};
+ return reply(202,entry,{Location:'/permits/'+seq})
+}
+async function requestLive(q){
+ const control=new AbortController(),timer=setTimeout(()=>control.abort(),10000);
+ try{
+  const res=await fetch(q.url.href,{credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:control.signal});
+  const raw=await res.text();let data;
+  try{data=JSON.parse(raw)}catch{data=raw}
+  return {code:res.status,headers:Object.fromEntries(res.headers),data,raw}
+ }finally{clearTimeout(timer)}
+}
+const directory=[
+ ["100","Continue","The server has accepted the request headers and is ready for the body.","Let the client send the body, then wait for the final response before reporting success."],
+ ["101","Switching Protocols","The server agreed to switch protocols on this connection.","Check the Upgrade header. Continue with a client that supports the agreed protocol."],
+ ["102","Processing","A legacy WebDAV server is still processing a long operation.","Keep waiting for the final response within your timeout. Avoid submitting the operation twice."],
+ ["103","Early Hints","The server has sent early hints about resources the page may need.","A browser can start loading linked resources. Wait for the final status before using the page."],
+ ["104","Upload Resumption Supported","The server supports resuming the current upload. This code has a temporary registration.","Use the upload address and offset rules specified by the service. Wait for final confirmation."],
+ ["200","OK","The requested operation succeeded. The method determines what the response contains.","Read the response in its declared format and check the fields your application needs."],
+ ["201","Created","The server created one or more resources.","Save the returned ID or Location address for later requests. Avoid creating the same record again."],
+ ["202","Accepted","The server accepted the work for processing. Its final outcome is still pending.","Save the tracking ID and use the documented status endpoint or notification mechanism."],
+ ["203","Non-Authoritative Information","An intermediary changed the content of a successful response from the original server.","Check whether the transformed response meets your needs. Use the origin if you need its exact version."],
+ ["204","No Content","The operation succeeded and the response has no body.","Use the status and headers to update your application. Skip JSON parsing."],
+ ["205","Reset Content","The operation succeeded and the server asks the client to reset the input view.","Clear the submitted form or restore the editor to its initial state."],
+ ["206","Partial Content","The server returned part of a resource in response to a range request.","Check Content-Range on the response or on each part before assembling the download."],
+ ["207","Multi-Status","One WebDAV response contains individual results for several operations or resources.","Inspect each result in the response body and handle any failures separately."],
+ ["208","Already Reported","A WebDAV report already listed this collection’s members through another path.","Use the earlier listing and avoid counting the same members twice."],
+ ["226","IM Used","The response contains the result of applying a transformation, such as a delta, to a resource.","Use the IM header and the correct base version to reconstruct the resource, or request a full copy."],
+ ["300","Multiple Choices","The server offers several versions or destinations for the resource.","Choose a suitable option from the response. Location may identify a preferred choice."],
+ ["301","Moved Permanently","The resource has a new permanent address.","Check Location and update stored links. Verify how your client handles redirects for writes."],
+ ["302","Found","The requested resource is temporarily available at another address.","Follow Location if appropriate for the request. Keep the original URL for future visits."],
+ ["303","See Other","The result of the original request is available at a different address.","Retrieve the resource at Location, usually with GET. This is common after submitting a form."],
+ ["304","Not Modified","A conditional lookup confirmed that the cached representation is current.","Reuse the cached body and update its metadata from the response headers."],
+ ["305","Use Proxy","This deprecated status once instructed clients to use a proxy.","Use your configured proxy settings. Report a service that still depends on this code."],
+ ["306","Unused","This number is reserved and has no current HTTP meaning.","Treat it as an unexpected redirection and check the service documentation before proceeding."],
+ ["307","Temporary Redirect","The server directs this request to a temporary address while preserving the method.","Verify the destination before forwarding the same method and body. Keep the original URL for later."],
+ ["308","Permanent Redirect","The resource moved permanently and the redirect preserves the method.","Verify Location before resending the method and body. Update saved addresses for future requests."],
+ ["400","Bad Request","The server could not process the request because of a problem such as malformed syntax.","Read the error body. Check the URL, required parameters and JSON punctuation before resending."],
+ ["401","Unauthorized","The resource requires valid credentials. They may be missing or expired.","Read WWW-Authenticate and sign in or refresh credentials through the service’s supported flow."],
+ ["402","Payment Required","HTTP reserves this code for future use. Individual APIs may give it a billing-specific meaning.","Consult the API documentation and account status before taking a payment action."],
+ ["403","Forbidden","The service understood the request and refuses the operation.","Check the required permissions. Request access if appropriate. Repeating the same credentials rarely helps."],
+ ["404","Not Found","The service could not find the resource at this address or chose to conceal its existence.","Check the path and ID. Handle a missing item as a routine result when the user is searching."],
+ ["405","Method Not Allowed","The method is unsupported for this particular resource.","Check the Allow header and the API documentation for a method that matches your intended action."],
+ ["406","Not Acceptable","The server cannot return a representation that matches the client’s preferences.","Check Accept and language preferences. Request a supported format your client can read."],
+ ["407","Proxy Authentication Required","An intermediary requires the client to authenticate with the proxy.","Check Proxy-Authenticate and use the approved proxy sign-in method."],
+ ["408","Request Timeout","The server sent a timeout response because it did not receive the complete request in time.","Check the connection and request size. Retry a safe request on a fresh connection."],
+ ["409","Conflict","The requested change conflicts with the resource’s current state.","Read the latest record, resolve the conflict and submit the revised change."],
+ ["410","Gone","The resource has been removed and the removal is likely permanent.","Retire the stale link or locate a documented replacement."],
+ ["411","Length Required","The server requires a known request body length.","Use an HTTP client that can calculate Content-Length in bytes for the body being sent."],
+ ["412","Precondition Failed","A condition in the request failed, often because the resource has changed.","Retrieve the latest version, review changes and update the condition before writing."],
+ ["413","Content Too Large","The request body exceeds the size the service accepts.","Reduce the payload or use a supported multipart or resumable upload. Check Retry-After for temporary limits."],
+ ["414","URI Too Long","The target URI is longer than the service supports.","Shorten the URL. For complex searches, check whether the API offers a body-based search endpoint."],
+ ["415","Unsupported Media Type","The server cannot process the submitted media type or encoding.","Check Content-Type and Content-Encoding against the actual body and the accepted formats."],
+ ["416","Range Not Satisfiable","The requested part of a resource is unavailable or the ranges are invalid.","Check the current resource size and correct the Range header or fetch the whole resource."],
+ ["417","Expectation Failed","The server cannot satisfy an expectation in the Expect header.","Check Expect. For a rejected 100-continue handshake, use the client’s fallback to send the request normally."],
+ ["418","Unused","This number is reserved for historical reasons and has no standard operational meaning.","Check the service’s documentation for any custom meaning before deciding how to respond."],
+ ["421","Misdirected Request","The server handling this connection cannot answer for the requested origin.","Check the host and port. Let the client open a new connection to the correct origin."],
+ ["422","Unprocessable Content","The service understood the content type and syntax but could not apply the instructions.","Read the validation errors. Correct field values, types and required combinations before resubmitting."],
+ ["423","Locked","A WebDAV lock prevents the operation on a resource.","Check the lock owner and use a valid lock token or wait for the resource to be released."],
+ ["424","Failed Dependency","A required earlier action failed, so the dependent operation could not complete.","Find and fix the original failure. Check which operations already succeeded before retrying."],
+ ["425","Too Early","The server declined to process early data because it could be replayed.","Let the HTTP client finish establishing the secure connection before retrying without early data."],
+ ["426","Upgrade Required","The operation requires a protocol upgrade.","Check Upgrade and use a client that supports the required protocol."],
+ ["428","Precondition Required","The server requires a conditional request to protect against conflicting changes.","Fetch the current version and include the required condition, such as If-Match with the current ETag."],
+ ["429","Too Many Requests","The client exceeded a request rate limit.","Pause for Retry-After if supplied. It may specify a date or a delay in seconds. Reduce the request rate and limit retries."],
+ ["431","Request Header Fields Too Large","One request header or the combined header section is too large.","Check cookie sizes and duplicate headers. Remove unnecessary metadata before retrying."],
+ ["451","Unavailable For Legal Reasons","A legal restriction prevents access to this resource.","Read the response for details about the restriction and contact the provider if clarification is needed."],
+ ["500","Internal Server Error","An unexpected server error interrupted processing. A write may already have taken effect.","Check the resulting state before repeating a write. Record the request ID and report persistent failures."],
+ ["501","Not Implemented","The server lacks the capability needed to fulfil the request.","Check the supported API version and operations. Use a documented alternative or contact the provider."],
+ ["502","Bad Gateway","A gateway received an invalid response from an upstream service.","Retry a safe read after a delay. For repeated failures, report the time and gateway request ID."],
+ ["503","Service Unavailable","The service is temporarily unavailable, often due to overload or maintenance.","Respect Retry-After. Space out retries of safe operations and check service health if the outage continues."],
+ ["504","Gateway Timeout","A gateway timed out while waiting for an upstream service and returned an HTTP response.","Check whether the operation completed upstream before resubmitting. Limit retries of safe reads."],
+ ["505","HTTP Version Not Supported","The server does not support the major HTTP version used for the request.","Check the protocol versions supported by the client, proxy and server. Enable a compatible version."],
+ ["506","Variant Also Negotiates","The server’s content negotiation configuration points to another negotiating resource.","Report the URL and requested formats to the server operator so they can correct the configuration."],
+ ["507","Insufficient Storage","The server lacks space to store the result of the operation.","Check available storage or quota. Retry after capacity is restored and the user requests the operation again."],
+ ["508","Loop Detected","The server detected a loop while processing a resource or collection.","Check for circular references and have the resource owner correct them before retrying."],
+ ["510","Not Extended","This obsolete code indicated that the request needed additional extensions.","Check the API’s current requirements and migrate to a supported operation."],
+ ["511","Network Authentication Required","A network access point requires sign-in before providing internet access.","Use the network’s verified sign-in page, then reconnect and retry the original request."],
+ ["—","No HTTP status","A connection failure or client timeout left the client without an HTTP response.","Check connectivity and the server’s records before repeating a write. A missing response leaves the outcome uncertain."]
+];
+// Original printed exhibits for each case
+function exhibit(){
+ const [label,big,sub,stamp]=lesson.exhibit;
+ let drawing='',paper='#fff9e9',ink='#543528',bg='#ebc9a4';
+ if(index===3||index===4){
+  bg='#bfd6d6';ink='#193d47';paper='#f7f9ee';
+  drawing=`<g transform="rotate(-24 155 120)" stroke="#ebf4ec"><path stroke="#4a6f76" stroke-width="31" d="M-50 57h450M-50 169h450"/><path stroke-width="2" stroke-dasharray="14 8" d="M-50 57h450M-50 169h450"/></g><path d="M52 64l-8-12 7-2 9 8 25-8 5 4-20 15 6 15-5 3-11-11-13 8-4-3 8-12-4-4Z" fill="#fff"/>`
+ }else if(index===5||index===6){
+  bg='#414055';ink='#443052';paper='#fff0ca';
+  drawing=`<circle cx="197" cy="119" r="117" fill="none" stroke="#ba9f72"/><circle cx="197" cy="119" r="106" fill="none" stroke="#ba9f72" stroke-dasharray="1 6" stroke-width="3"/><path fill="#fada90" d="M44 19l6 22 20 6-20 5-6 23-6-23-20-5 20-6ZM330 160l6 20 19 6-19 4-6 22-6-22-19-4 19-6Z"/>`
+ }else drawing=`<path fill="#bc784e" d="M10 46h88l26 20h208v182H10z"/><path fill="#de975b" d="M6 88h342l-19 165H-12z"/><path fill="#ffc78b" d="M12 101h105v17H12z"/>`;
+ return `<svg class="art" role="img" aria-label="${lesson.exhibit.join(' · ')}" viewBox="0 0 360 245">
+ <rect width="360" height="245" fill="${bg}"/>${drawing}
+ <g transform="rotate(-6 176 110)"><rect x="77" y="34" width="227" height="195" fill="#000" opacity=".13"/>
+ <rect x="70" y="26" width="227" height="195" rx="3" fill="${paper}"/>
+ <path stroke="${ink}" opacity=".5" stroke-dasharray="4 3" d="M80 64H287M80 161H287"/>
+ <g fill="${ink}" font-family="monospace"><text x="88" y="51" font-size="12" letter-spacing="2">${label}</text>
+ ${index===3||index===4?'<path fill="#ffdf78" d="M86 78h133v40H86zM86 126h117v19H86z"/>':''}
+ <text x="88" y="111" font-family="Courier New,monospace" font-size="38" font-weight="bold">${big}</text><text x="90" y="141" font-size="16" font-weight="bold">${sub}</text></g>
+ <path d="M88 181h50m-50 5h57m-57 5h35m-35 5h55" stroke="${ink}" stroke-width="2"/>
+ <g transform="rotate(12 230 178)" fill="#ba421d"><rect x="165" y="151" width="120" height="42" rx="5" fill="none" stroke="#ba421d" stroke-width="3"/><text text-anchor="middle" x="225" y="177" font-family="monospace" font-size="16" font-weight="bold">${stamp}</text></g></g></svg>`
+}
+
+
+
+const visits=[
+ {name:"At the counter",title:"Can the builders start?",place:"Municipal office · Monday",fact:"The clerk received our plan for plot B7. Receipt 1042 proves delivery. We still need the inspector’s decision."},
+ {name:"A different clerk",title:"Which file is ours?",place:"Municipal office · Tuesday",fact:"Two applications can concern the same plot. Our receipt located the new plan. The clerk found it and the decision was still pending."}
+];
+let opening=0;
+function visit(day){
+ if(!canOpenChapter(day-2))return;
+ closeBook();
+ epoch++;opening=day;index=-1;lesson=visits[day];
+ document.title='Read the Reply · '+lesson.name;
+ document.body.classList.add('visit');
+ $('#toggle').textContent='☰ All chapters';
+ $('nav').classList.remove('open');$('#toggle').setAttribute('aria-expanded','false');
+ $('.steps').replaceChildren();navigation();
+ $('#place').textContent=`Chapter 0${day+1} · ${lesson.place}`;
+ $('h1').textContent=lesson.title;
+ if(day===0)filePlan();else findPlan();
+ $('h1').focus({preventScroll:true});window.scrollTo(0,0)
+}
+function keepVisit(day,area){
+ done.add(day-2);save();navigation();
+ const ending=document.createElement('div');ending.className='note good';
+ ending.innerHTML=`<b>${day?'Tuesday':'Monday'} · In your notebook</b><p>${visits[day].fact}</p><button class="primary" id="nextVisit" onclick="${day?'chapter(0)':'visit(1)'}">${day?'Chapter 03 · The office comes home':'Chapter 02 · Come back tomorrow'} →</button>`;
+ area.replaceChildren(ending);ending.scrollIntoView({block:'nearest'})
+}
+function receiptSlip(){
+ return `<section class="paperwork" aria-label="Receipt from the municipal office">
+ <div class="label">Municipal office · Monday</div><h2>Filing receipt</h2>
+ <dl><div><dt>Project</dt><dd>Reading room</dd></div><div><dt>Plot</dt><dd>B7</dd></div>
+ <div class="keyline"><dt>Receipt no.</dt><dd><mark>1042</mark></dd></div></dl>
+ <div class="impression">RECEIVED</div></section>`
+}
+function filePlan(){
+ main.innerHTML=`<p class="witness">Your neighbours have raised enough to build a reading room. Mira, the builder, can bring her crew tomorrow. She needs your town’s written permission before she starts.</p>
+ <div class="counter">
+ <div id="folder"><div class="box"><div class="label">In your folder</div><h2>Reading room</h2>
+ <svg class="drawing" viewBox="0 0 300 142" role="img" aria-label="Architect’s sketch of a small reading room on plot B7">
+ <defs><pattern id="graph" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" stroke="#b6cdc5" stroke-width=".8" fill="none"/></pattern></defs>
+ <rect width="300" height="142" fill="url(#graph)"/><g stroke="#285f56" stroke-width="2" fill="#f7f6eb"><path d="M43 115V63L125 23l82 40v52Z"/><path d="M32 67l93-46 93 46M107 115V74h36v41M54 74h40v25H54zM156 74h40v25h-40zM74 74v25m102-25v25M20 115h260"/><path d="M245 112V85m-19 0 19-46 19 46z" fill="#b8d4b4"/></g>
+ <path fill="#ffdf78" d="M19 120h68v18H19z"/><text x="22" y="134" font-size="14" font-weight="bold" font-family="monospace" fill="#24584a">PLOT B7   /   EAST LANE</text></svg>
+ <p class="muted" style="margin:12px 0 0">One signed drawing. The number along its lower edge tells the clerk where the work will happen.</p></div></div>
+ <div id="window"><form class="paperwork" id="application"><div class="label">Counter 4 · Building works</div><h3>Permit application</h3>
+ <p>New reading room · East Lane</p>
+ <label>Plot number<input id="plot" autocomplete="off" maxlength="8" placeholder="From the drawing"></label>
+ <label><input type="checkbox" id="drawing"> Enclose the signed drawing</label><div><button class="primary">Hand it to the clerk →</button></div><div id="clerk" role="status"></div></form></div>
+ </div><div id="end"></div>`;
+ $('#application').onsubmit=e=>{
+  e.preventDefault();
+  const number=$('#plot').value.trim().toUpperCase();
+  if(number!=='B7'||!$('#drawing').checked){
+   $('#clerk').innerHTML='<div class="note">'+(number!=='B7'?'“Check the plot number against the drawing. I need the letter and the digit.”':'“I can take this once you enclose the drawing.”')+'</div>';return
+  }
+  $('#folder').innerHTML=receiptSlip();
+  $('#window').innerHTML=`<form id="call" class="box"><div class="label">Mira’s crew book</div><p class="witness">Mira calls. “Did they give us a permit?”</p><p>Copy only the number on the slip. Leave any missing number blank.</p>
+   <div class="counter"><label>Receipt number<input inputmode="numeric" id="receipt"></label><label>Permit number<input id="permitNo"></label></div>
+   <button>Send Mira the crew note</button><div id="answer" role="status"></div></form>`;
+  $('.counter').scrollIntoView({block:'nearest'});
+  $('#call').onsubmit=e=>{
+   e.preventDefault();
+   if($('#permitNo').value.trim()||$('#receipt').value.trim()!=='1042'){
+    $('#answer').innerHTML='<div class="note">'+($('#permitNo').value.trim()?'Mira checks the stamp. “Received means the clerk took the papers. Did the inspector sign a permit too?”':'“I’ll need the highlighted receipt number to follow up tomorrow.”')+'</div>';return
+   }
+   $('#window').innerHTML='<p class="witness letter">“I’ll hold the crew until the inspector signs. Put that receipt somewhere safe.”</p>';keepVisit(0,$('#end'))
+  }
+ }
+}
+function findPlan(){
+ main.innerHTML=`<p class="witness">A different clerk is on duty. “Yesterday’s team has gone home. Tell me which papers you need and I’ll look in the ledger.”</p>
+ <div class="counter">${receiptSlip()}
+ <section id="register" class="paperwork ledger"><div class="label">Municipal works · Register 04</div><h3>The clerk’s ledger</h3>
+ <p>Search by plot, then by receipt. Open a row to see its decision.</p>
+ <label>Plot or receipt number<input type="search" id="lookup" placeholder="Search entries" autocomplete="off"></label>
+ <div id="matchCount" class="muted" role="status"></div>
+ <div class="columns"><span>No.</span><span>Plot</span><span>Project</span></div><div id="results"></div></section>
+ </div><div id="caseMemo" hidden></div><div id="end"></div>`;
+ const rows=[['0918','B7','Boundary wall','Last year','Approved'],['1042','B7','Reading room','Monday','Pending'],['1043','C1','Workshop','Monday','Approved']];
+ $('#lookup').oninput=()=>{
+  const key=$('#lookup').value.trim().toUpperCase();
+  const memo=$('#caseMemo');
+  memo.hidden=true;memo.replaceChildren();$('#results').replaceChildren();
+  if(!key){
+   $('#matchCount').textContent='Enter a plot or receipt number to search.';
+   $('#results').innerHTML='<div class="blankLines" aria-hidden="true"></div>';
+   return
+  }
+  const matches=rows.filter(([id,plot])=>id===key||plot===key);
+  $('#matchCount').textContent=matches.length?matches.length+(matches.length===1?' entry':' entries'):'No matches. Check the receipt.';
+  for(const [id,plot,project,when,decision] of matches){
+   const b=document.createElement('button');
+   b.innerHTML=`<span>${id}</span><span>${plot}</span><span>${project}</span>`;
+   b.setAttribute('aria-expanded','false');
+   b.onclick=()=>{
+    const closing=b.getAttribute('aria-expanded')==='true';
+    $('#entryDetail')?.remove();memo.hidden=true;memo.replaceChildren();
+    $('#results').querySelectorAll('button').forEach(el=>el.setAttribute('aria-expanded','false'));
+    if(closing)return;
+    b.setAttribute('aria-expanded','true');
+    b.insertAdjacentHTML('afterend',`<div id="entryDetail">${when} · Decision <mark id="recordedDecision">${decision}</mark>${id==='1042'?'':'<p>This decision belongs to the '+project.toLowerCase()+'. Check the receipt number for the reading room.</p>'}</div>`);
+    if(id==='1042'){
+     memo.hidden=false;
+     $('#caseMemo').insertAdjacentHTML('beforeend',`<form id="noteMira" class="box"><div class="label">Mira’s crew book</div>
+      <p id="miraQuestion">“What does the ledger say about our application?”</p>
+      <label>Decision<input id="decision" aria-describedby="miraQuestion recordedDecision" autocomplete="off"></label>
+      <button class="primary forward">Call Mira</button><p id="retry" role="status"></p></form>`);
+     $('#noteMira').onsubmit=e=>{
+      e.preventDefault();
+      if($('#decision').value.trim().toLowerCase()!==decision.toLowerCase()){$('#retry').textContent='The clerk checks again. “It’s still marked ‘'+decision+'’. We’re waiting for the inspector.”';$('#decision').select();return}
+      $('#noteMira').innerHTML='<p class="witness letter">“Pending. I’ll keep the tools packed. Good thing we checked whose approval that was.”</p>';keepVisit(1,$('#end'))
+     }
+    }
+    (memo.hidden?$('#entryDetail'):memo).scrollIntoView({block:'nearest'})
+   };
+   $('#results').append(b)
+  }
+ };
+ $('#lookup').oninput()
+}
+function portal(){
+ const second=index===1;
+ const lines=second?[
+  ['Lookup sent','Your browser sends receipt number 1042. The office uses it to find one entry in the register.','1042'],
+  ['Record returned','The office found the file. The inspector’s decision is still pending.','Pending']
+ ]:[
+  ['Plan sent','Your browser acts as the client. It sends a request carrying the plot number to the office.','Plan B7'],
+  ['Application recorded','The office program acts as the server. It records the plan and assigns receipt number 1042. The inspector’s review is still ahead.','1042'],
+  ['Receipt returned','The server sends a response. Your browser can now display the receipt while the application awaits review.','1042']
+ ];
+ main.innerHTML=`<p class="witness">${second?'Tuesday. The office website needs a way to find your file.':'Monday. This time you’re filing from home. Your plan is on your computer. The register is at the office.'}</p>
+ <div id="route" class="box" data-step="0">
+ ${second?'<div class="stub">Monday · Plot B7 <mark>Receipt 1042</mark></div><label>Receipt number from Monday<input id="ref" placeholder="From your slip"></label><div id="warning" role="status"></div>':''}
+ <svg viewBox="0 0 500 146" aria-hidden="true">
+ <g fill="#ecf3ee" stroke="#29584b" stroke-width="3" stroke-linejoin="round">
+ <rect x="21" y="15" width="142" height="92" rx="8"/><path d="M21 35H163M34 25h5m6 0h5m6 0h5"/>
+ <path d="M335 39L408 6l73 33zM341 44h134v60H341zM331 105h154M350 44v60m116-60v60"/>
+ <path d="M174 65H326" stroke-dasharray="5 6" stroke-width="2"/></g>
+ <g font-family="system-ui" font-weight="600" font-size="18" text-anchor="middle" fill="#214d42">
+ <text x="92" y="133">Your browser</text><text x="408" y="133">Permit office</text>
+ <g id="parcel"><rect x="42" y="46" width="100" height="40" rx="4"/><text id="parcelText" x="92" y="72" font-family="monospace">${second?'Lookup':'Plan B7'}</text></g></g></svg>
+ <div id="messages" role="status">${second?'The receipt identifies your application.':'The plan for plot B7 is ready to send.'}</div>
+ <button id="advance" class="primary">${second?'Send lookup':'Send plan'} →</button></div><div id="comment"></div>`;
+ let pos=0;
+ $('#advance').onclick=()=>{
+  if(second&&pos===0){
+   if($('#ref').value.trim()!=='1042'){$('#warning').textContent='Use Monday’s receipt, 1042.';return}
+   $('#ref').readOnly=true;$('#warning').textContent=''
+  }
+  const [title,line,paper]=lines[pos++];
+  $('#route').dataset.step=pos;
+  $('#parcel').setAttribute('class',pos===lines.length?'returned':pos===1?'away':'away stamped');
+  $('#parcelText').textContent=paper;
+  if(pos===1)$('#messages').replaceChildren();
+  $('#messages').insertAdjacentHTML('beforeend','<div><strong>'+pos+'. '+title+'</strong>'+line+'</div>');
+  if(!second&&pos===lines.length)$('#messages').insertAdjacentHTML('beforeend','<section class="stub">Plot B7 · Received <mark>Receipt 1042</mark></section>');
+  if(pos<lines.length)$('#advance').textContent=second?'Return the record →':pos===1?'Record the plan →':'Return the receipt →';
+  else{$('#advance').remove();reveal()}
+  ($('#advance')||$('#comment')).scrollIntoView({block:'nearest'})
+ }
+}
+
+// Keep saved chapter IDs stable when inserting the library before the private file.
+const libraryId=lessons.push({
+ name:"The enchanted sheet",title:"What did the spell do?",place:"Hogwarts · Library",
+ fact:"1xx gives information, 2xx signals success, 3xx redirects, 4xx points to a client error and 5xx to a server error."
+})-1;
+const chapterIds=[-2,-1,0,1,2,3,4,5,6,libraryId,7,8,9];
+const chapterNumber=id=>chapterIds.indexOf(id)+1;
+const storeKey='read-reply-visits-1',main=$('article');
+const sequentialChapters=true;
+let index=-1,lesson,stage,unlocked,progress=0,seq,register,epoch=0,history=[],done=new Set(),persistent=true;
+try{
+ const saved=JSON.parse(localStorage.getItem(storeKey)||'[]');
+ done=new Set(saved.filter(i=>Number.isInteger(i)&&i>=-2&&i<lessons.length));
+}catch{persistent=false}
+function save(){try{localStorage.setItem(storeKey,JSON.stringify([...done]))}catch{persistent=false}}
+function entry(i){return i<0?visits[i+2]:lessons[i]}
+function canOpenChapter(i){
+ const position=chapterIds.indexOf(i);
+ return position>=0&&(!sequentialChapters||chapterIds.slice(0,position).every(id=>done.has(id)))
+}
+function navigation(){
+ const groups={'-2':'At the town hall',0:'From desk to web',3:'Control tower',5:'Hogwarts',7:'Back at the office',8:'Field guide & lab'};
+ const current=index<0?opening-2:index;
+ $('nav').innerHTML=chapterIds.map(i=>{
+  const locked=!canOpenChapter(i);
+  const group=groups[i]?'<span class="label">'+groups[i]+'</span>':'';
+  const status=locked?'<span class="locked">Locked</span>':done.has(i)?'<i aria-label="Complete">✓</i>':'';
+  return `${group}<button ${current===i?'aria-current="page"':''} ${locked?'disabled':''} onclick="chapter(${i})"><span class="number">${String(chapterNumber(i)).padStart(2,'0')}</span>${entry(i).name}${status}</button>`
+ }).join('');
+ $('#score').textContent=done.size+' / '+chapterIds.length
+}
+$('#toggle').onclick=()=>$('#toggle').setAttribute('aria-expanded',$('nav').classList.toggle('open'));
+// Keys match the saved chapter IDs, including both introductory activities.
+const reviewTopics={
+ '-2':['Acknowledgement and completion',
+  'A receipt confirms that a submission arrived. A separate decision can follow later.',
+  'An acknowledgement confirms that a submission arrived. Processing can continue after that. Save the reference so you can check the outcome later.'],
+ '-1':['Record identifiers',
+  'A unique reference selects one record. A shared attribute can match several.',
+  'A unique identifier selects a single record. A filter can match several records, just as two applications can share a plot number.'],
+ 0:['HTTP requests and responses',
+  'A client sends a request. The server replies with the outcome of that exchange.',
+  'HTTP defines how clients and servers exchange messages. The client initiates a request. The server can send interim information before its final response.',
+  'A final <code>202 Accepted</code> response can leave a job pending. Save the tracking ID and check the documented status endpoint. Think of a filing receipt issued before approval.'],
+ 1:['Resources and state',
+  'A URL identifies a resource. GET retrieves a representation of it.',
+  'A resource can be a record, collection or document. A representation describes it at a particular time, for example as JSON.',
+  'HTTP is stateless. Each request carries the context needed to interpret it, such as the target ID and a session cookie. A server can store records and session data between requests.'],
+ 2:['Timeouts and safe retries',
+  'After a timeout, check whether the operation took effect before repeating a write.',
+  'If the reply is lost, a server may already have made the change. Check the record or transaction status. Repeating a POST that creates records can produce duplicates.',
+  'An idempotent operation has the same intended effect after one or several identical requests. GET is safe to repeat. For writes, follow the API’s retry rules. If it supports an idempotency key, reuse the original key for the same operation.'],
+ 3:['URL structure',
+  'The path identifies the target. A query can filter results or change the requested view.',
+  'In <code>https://tower.example/runways/27L?view=length</code>, <code>https</code> is the scheme, <code>tower.example</code> is the host and <code>/runways/27L</code> is the path.',
+  'The question mark introduces the query. Here <code>view=length</code> selects a detail. The API defines which parameters are valid. Separate additional name and value pairs with <code>&amp;</code>.'],
+ 4:['Methods, headers and bodies',
+  'Use the method for the intended action, headers for metadata and the body for submitted data.',
+  'GET retrieves a representation. POST asks the target to process submitted data. PUT creates or replaces state at a specified URL. PATCH applies changes. DELETE asks to remove the resource at that URL.',
+  '<code>Content-Type</code> describes the format of the attached body. <code>Accept</code> expresses a preference for the response format. A request and its response each have their own headers.',
+  '<pre>POST /strips HTTP/1.1\nHost: tower.example\nContent-Type: application/json\nContent-Length: 28\n\n{"flight":"DA218","stand":4}</pre>In this HTTP/1.1 example the blank line separates the headers from the body. The flight is text and the stand is a number.'],
+ 5:['API contracts',
+  'An API describes which operations are available, the inputs they accept and the results they promise.',
+  'For a web API, check the method and path, required inputs, credentials, possible responses and error formats. The API defines the operation’s meaning. HTTP supplies the rules for exchanging messages.',
+  'An API may reject syntactically valid JSON because a value is outside its allowed set. Read the validation message and correct the input.'],
+ 6:['Response validation',
+  'Check the status, data format and field types before applying your own rules.',
+  'Check the status and Content-Type before parsing a body. Verify the expected fields and types. JSON <code>2</code> is a number, <code>"2"</code> is text and <code>true</code> is a Boolean.',
+  'A numeric seat count of one satisfies a numeric field requirement. A booking for two still fails. Separating those checks lets a client rely on a contract as the implementation changes.'],
+ [libraryId]:['Status code families',
+  'Use the first digit to identify the response family and the full code to decide what to do.',
+  '<div class="familyLine"><b>1xx</b><span>Information. A 100 response invites the client to send the body.</span></div>'+
+  '<div class="familyLine"><b>2xx</b><span>Success. 200 indicates success, 201 confirms creation and 204 has no body.</span></div>'+
+  '<div class="familyLine"><b>3xx</b><span>Redirection. Check Location for a move. With 304, reuse the validated cached copy.</span></div>'+
+  '<div class="familyLine"><b>4xx</b><span>Client error. Check inputs, credentials and limits. A 404 may be a routine lookup miss.</span></div>'+
+  '<div class="familyLine"><b>5xx</b><span>Server error. A server or gateway had trouble. Report persistent failures with the request ID.</span></div>'],
+ 7:['HTTPS and access control',
+  'HTTPS protects data in transit. Authentication verifies credentials. Authorization determines permitted actions.',
+  'TLS protects confidentiality and integrity and lets the client verify the server’s certificate for the requested host. Keep bearer tokens out of URLs and logs. Send them only to the intended service over HTTPS.',
+  'For <code>401</code>, check the authentication challenge and credentials. For <code>403</code>, verify whether the account has permission to perform the operation.'],
+ 8:['Handling errors',
+  'Use the headers and error body to decide whether to correct, wait or investigate.',
+  'For <code>400</code>, check syntax. For <code>415</code>, check the body format and Content-Type. For <code>422</code>, examine the values. For <code>429</code> or <code>503</code>, respect Retry-After when present and limit retries.',
+  'A <code>504</code> means a gateway returned a timeout response. A local timeout can leave the client with no HTTP status. Check whether a write completed before resubmitting.'],
+ 9:['API queries and curl',
+  'Predict the shape of the result. A single item, an empty list and a missing resource have different meanings.',
+  '<pre>curl -i https://jsonplaceholder.typicode.com/todos/7\ncurl -i https://jsonplaceholder.typicode.com/todos?userId=1</pre>The first GET selects one task by ID. The second requests a list filtered by owner. A successful search can return <code>[]</code>. An absent task can return <code>404</code>.',
+  'In curl, <code>-i</code> includes response headers, <code>-H</code> adds a request header and <code>-d</code> supplies data, normally selecting POST. In Python Requests, use <code>params=</code> for query parameters and <code>json=</code> for JSON data.']
+};
+const findings=$('#findings');
+let previousView;
+function summaryMode(detailed){
+ $('#briefView').setAttribute('aria-pressed',String(!detailed));
+ $('#detailView').setAttribute('aria-pressed',String(detailed));
+ $('#briefReview').hidden=detailed;
+ $('#detailsReview').hidden=!detailed
+}
+function renderFindings(preview){
+ const completed=preview?chapterIds:chapterIds.filter(id=>done.has(id));
+ const finished=completed.length===chapterIds.length;
+ $('#summaryProgress').textContent=preview?'Preview · Final findings':'Findings · '+completed.length+' of '+chapterIds.length+' chapters complete';
+ $('#journal').innerHTML=finished?
+  '<span>Congratulations!</span>You’re ready for your next HTTP adventure!':'Your findings so far';
+ $('.reviewSwitch').hidden=!completed.length;
+ $('#reviewEnd').hidden=!completed.length;
+ $('#notes').replaceChildren();
+ $('#topicIndex').replaceChildren();
+ summaryMode(false);
+ if(!completed.length){
+  $('#briefReview').innerHTML='<h2>Start with the first activity</h2><p>Complete a chapter to add its findings here.</p>';
+  return
+ }
+ const highlights=finished?[
+  ['Plan the request','Check the API contract for the method, URL, inputs and permissions. Use headers to describe the data you send and the format you want back.'],
+  ['Read the response','The status tells you how the server handled the request. Check the headers and body to see what the result means for your task.'],
+  ['Validate the data','Check the response format, required fields and types. Then apply your own conditions, such as whether a task is complete.'],
+  ['Choose the next action','Correct invalid inputs, respect rate limits and verify the outcome of a write before retrying. A lost reply can hide a successful change.']
+ ]:completed.map(id=>reviewTopics[id]);
+ const overview=highlights.map(([title,text])=>`<div class="takeaway"><h3>${title}</h3><p>${text}</p></div>`).join('');
+ const example=finished?`<section class="replySample"><h3>How to interpret a 200 response</h3>
+  <pre>GET /todos/7 HTTP/1.1
+Host: jsonplaceholder.typicode.com</pre>
+  <pre>HTTP/1.1 <mark>200 OK</mark>
+Content-Type: application/json
+
+{ "id": 7, <mark>"completed": false</mark> }</pre>
+  <p>In this excerpt, <b>200 OK</b> confirms the lookup succeeded. The task itself is still open.</p></section>`:'';
+ $('#briefReview').innerHTML=`<h2>${finished?'Executive summary':'Completed topics'}</h2>
+  <div class="${finished?'reviewGrid':''}"><div>${overview}</div>${example}</div>`;
+ $('#notes').innerHTML='<h2>Detailed summary</h2>';
+ for(const id of completed){
+  const [title,,...paragraphs]=reviewTopics[id];
+  const section=document.createElement('section');
+  section.className='technical';
+  section.tabIndex=-1;
+  section.innerHTML='<h3>'+title+'</h3>'+paragraphs.map(text=>/^<(div|pre)/.test(text)?text:'<p>'+text+'</p>').join('');
+  const jump=document.createElement('button');
+  jump.textContent=title;
+  jump.onclick=()=>{section.focus({preventScroll:true});section.scrollIntoView({block:'start'})};
+  $('#topicIndex').append(jump);
+  const revisit=document.createElement('button');
+  revisit.textContent='Review chapter '+chapterNumber(id)+' ↗';
+  revisit.disabled=!canOpenChapter(id);
+  revisit.onclick=()=>{leaveFindings();chapter(id)};
+  section.append(revisit);
+  $('#notes').append(section)
+ }
+ if(!persistent)$('#briefReview').insertAdjacentHTML('beforeend','<p class="muted">Progress is available for this visit only.</p>')
+}
+function openFindings(preview=false){
+ if(!findings.hidden)return;
+ previousView={scroll:window.scrollY,focus:document.activeElement,title:document.title};
+ renderFindings(preview);
+ document.body.classList.add('reviewing');
+ findings.hidden=false;
+ document.title='Your findings · Read the Reply';
+ $('#journal').focus({preventScroll:true});
+ window.scrollTo(0,0)
+}
+function leaveFindings(){
+ if(findings.hidden)return;
+ findings.hidden=true;
+ document.body.classList.remove('reviewing');
+ document.title=previousView.title;
+ previousView.focus?.focus({preventScroll:true});
+ window.scrollTo(0,previousView.scroll)
+}
+$('#board').onclick=()=>openFindings();
+$('#returnLesson').onclick=leaveFindings;
+$('#reviewEnd').onclick=leaveFindings;
+$('#briefView').onclick=()=>summaryMode(false);
+$('#detailView').onclick=()=>summaryMode(true);
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape'&&!findings.hidden){
+  event.stopImmediatePropagation();
+  leaveFindings()
+ }
+});
+const receiptIds=new Set();
+function resetLab(){
+ receiptIds.clear();
+ epoch++;progress=0;seq=index===0?1041:index===2?1043:100;register=[];history=[]
+}
+function chapter(i){
+ if(!canOpenChapter(i))return;
+ if(i<0)return visit(i+2);
+ document.title='Read the Reply · HTTP & APIs';
+ document.body.classList.remove('visit');$('#toggle').textContent='☰ All chapters';
+ index=i;lesson=lessons[i];unlocked=done.has(i)?2:0;resetLab();navigation();
+ $('nav').classList.remove('open');$('#toggle').setAttribute('aria-expanded','false');
+ $('#place').textContent=`Chapter ${String(chapterNumber(i)).padStart(2,'0')} / 13   ·   ${lesson.place}`;
+ $('h1').textContent=lesson.title;show(0)
+}
+function conceptPage(){
+ const {intro,visual,options,captions,views,takeaway}=lesson;
+ function option(label,i){
+  if(!captions)return `<button type="button">${label}</button>`;
+  return `<div class="permitOption"><button type="button" aria-describedby="permit${i}">${label}</button><small id="permit${i}">${captions[i]}</small></div>`
+ }
+ const switches=options? `<div class="switches" role="group" aria-label="Compare examples">${options.map(option).join('')}</div><div class="comparison" role="status"></div>`:'';
+ main.innerHTML=`<div class="book">
+  <p class="intro">${intro}</p>
+  <figure class="diagram" aria-label="${lesson.concept}">${visual||switches}</figure>
+  <p class="insight">${takeaway}</p>
+  <button class="primary forward" onclick="show(2)">Open the curl lab →</button>
+ </div>`;
+ if(!options)return;
+ const buttons=main.querySelectorAll('.switches button');
+ function select(i){
+  const [request,result,detail]=views[i];
+  buttons.forEach((button,j)=>button.setAttribute('aria-pressed',String(i===j)));
+  main.querySelector('.comparison').innerHTML=`<div>${request}</div><div><strong>${result}</strong><span class="${index===6||index===7?'reading':''}">${detail}</span></div>`
+ }
+ buttons.forEach((button,i)=>button.onclick=()=>select(i));
+ select(0)
+}
+function show(s){
+ closeBook();
+ epoch++;stage=s;unlocked=Math.max(unlocked,s);
+ const labTitles=['Submitting a request','Looking up a resource','Checking a timed-out submission','Changing paths and queries','Sending JSON data','Testing an API contract','Validating a response','Checking access permissions','','Filtering tasks by owner'];
+ let heading=lesson.title;
+ if(index===libraryId){
+  heading=[lesson.title,'HTTP status code families','Interpreting HTTP responses'][s]
+ }else if(s===1){
+  heading=lesson.concept
+ }else if(s===2){
+  heading=labTitles[index]
+ }
+ $('h1').textContent=heading;
+ $('.steps').innerHTML=index===8?'':[index<2?'1. Follow the message':'1. Reason','2. Concept','3. Experiment'].map((label,i)=>`<button onclick="show(${i})" ${i===s?'aria-current="step"':''} ${i>unlocked?'disabled':''}>${label}</button>`).join('');
+ if(index===libraryId)[libraryReason,libraryConcept,libraryExperiment][s]();
+ else if(index===8)reference();
+ else if(s===0&&index<2)portal();
+ else if(s===0){
+ main.innerHTML=`<div class="scene"><div>${lesson.story.map(t=>'<p>'+t+'</p>').join('')}</div>${exhibit()}</div><div class="box" id="question"></div>`;
+ handlePaperwork()
+ }else if(s===1){
+ conceptPage()
+ }else lab();
+ $('h1').focus({preventScroll:true});window.scrollTo(0,0)
+}
+function studyRoom(area){
+ const book=`<svg viewBox="0 0 64 44" aria-hidden="true">
+  <rect x="2" y="6" width="60" height="36" rx="3" fill="#513d64"/>
+  <path d="M5 3Q20 0 32 6Q44 0 59 3V37Q44 34 32 40Q20 34 5 37Z" fill="#fffae4" stroke="#89653c"/>
+  <path d="M32 6V40M10 11h15m-15 6h17m-17 6h12m16-12h15m-15 6h14m-14 6h15m-15 6h9" stroke="#ad905e" stroke-width="1.5"/>
+  <path d="M21 2v13l3-3 3 3V3" fill="#b54729"/></svg>`;
+ area.innerHTML=`<div id="study">
+  <h3>Find seats for Asha and Sam</h3>
+  <p id="studyPrompt" role="status"></p>
+  <div id="floor">
+   <div class="roomInfo"><span id="evening"></span><span id="capacity"></span></div>
+   <div class="plan" role="group" aria-label="Study table">
+    <div class="desk">${book}</div><div class="desk">${book}</div>
+    ${['Top left','Top right','Bottom left','Bottom right'].map(position=>`<button class="spot" data-position="${position}"></button>`).join('')}
+   </div>
+  </div>
+  <div class="row"><button id="shuffle" class="primary" disabled>Return tomorrow →</button><button id="resetRoom">Start over</button></div>
+  <div id="comment" role="status"></div>
+ </div>`;
+ const seats=[...area.querySelectorAll('.spot')],plan=area.querySelector('.plan');
+ const students=['Asha','Sam'],next=$('#shuffle');
+ let split=false,compared=false;
+ function draw(){
+  const waiting=students.filter(name=>!seats.some(s=>s.dataset.name===name));
+  plan.classList.toggle('split',split);
+  plan.setAttribute('aria-label',split?'Two individual desks':'One shared table');
+  $('#evening').textContent=split?'Evening 2':'Evening 1';
+  $('#capacity').textContent='Quiet · '+(2-waiting.length)+'/2 seated';
+  for(const seat of seats){
+   const name=seat.dataset.name;
+   seat.hidden=!name&&(!waiting.length||compared);
+   seat.setAttribute('aria-pressed',String(!!name));
+   seat.setAttribute('aria-disabled',String(compared));
+   seat.textContent=name||'+ Chair';
+   if(!seat.hidden)seat.setAttribute('aria-label',compared?name+' seated':seat.dataset.position+' · '+(name?'Remove '+name+'’s chair':'Add a chair for '+waiting[0]))
+  }
+  next.disabled=!!waiting.length;
+  next.textContent=compared?(split?'View evening 1':'View evening 2'):'Return tomorrow →';
+  next.classList.toggle('primary',!compared);
+  $('#studyPrompt').textContent=compared?(split?'Two separate desks.':'One shared table.'):waiting.length?'Choose a spot for '+waiting[0]+'’s chair.':'Both students are seated. Come back tomorrow to see what changes.';
+ }
+ seats.forEach(seat=>seat.onclick=()=>{
+  if(compared)return;
+  seat.dataset.name=seat.dataset.name?'':students.find(name=>!seats.some(s=>s.dataset.name===name));
+  draw()
+ });
+ next.onclick=()=>{
+  split=!split;
+  if(!compared){
+   compared=true;
+   $('#comment').innerHTML='<div class="note good">The furniture changed. Both evenings, Asha and Sam had a quiet place to sit and study.</div>';
+   reveal()
+  }
+  draw();
+  $('#comment').scrollIntoView({block:'nearest'})
+ };
+ $('#resetRoom').onclick=()=>{
+  for(const seat of seats)delete seat.dataset.name;
+  split=compared=false;
+  $('#comment').replaceChildren();
+  draw();
+  seats[0].focus({preventScroll:true})
+ };
+ draw()
+}
+function handlePaperwork(){
+ const area=$('#question');
+ const forms={
+  3:['Reconstruct the call','Type the runway the pilot asked for, then type either runway that appears in the directory.',['Heard on the radio','Found on the map'],([heard,found])=>heard!=='27C'?'Replay the pilot’s words above. Which code did the tower repeat?':!['27L','27R'].includes(found)?'Read the two codes printed below 27C. The tower heard a request for a runway it could not find.':'','The controller repeated 27C accurately. A shared format made it possible to report the missing runway.'],
+  4:['Complete the arrival strip','Copy the details onto a new strip. Use the flight code and the stand number on the printed sheet.',['Flight code','Stand number'],([flight,stand])=>flight!=='DA218'?'Check the letters as well as the digits in the large code.':!/^0?4$/.test(stand)?'The stand is the smaller number below the flight code.':'','The instruction gave you the action. You supplied the two values that make the action possible.']
+ };
+ if(index===6)return studyRoom(area);
+ if(!forms[index])return quiz(lesson.ask,false);
+ const [title,prompt,labels,validate,success]=forms[index];
+ area.innerHTML='<h3>'+title+'</h3><p>'+prompt+'</p><form id="slip">'+labels.map((x,i)=>'<label for="field'+i+'">'+x+'</label><input autocomplete="off" size="12" id="field'+i+'" style="margin:5px 0 12px">').join('')+'<div id="searchResult" role="status"></div><button>Check the slip</button></form><div role="status" id="comment"></div>';
+ const fields=Array.from(area.querySelectorAll('input'));
+ $('#slip').oninput=()=>{
+  $('#comment').replaceChildren();
+ };
+ $('#slip').onsubmit=e=>{
+  e.preventDefault();const error=validate(fields.map(f=>f.value.trim().toUpperCase()));
+  $('#comment').innerHTML='<div class="note '+(error?'':'good')+'">'+(error||success)+'</div>';
+  if(!error)reveal();$('#comment').scrollIntoView({block:'nearest'})
+ }
+}
+function reveal(){
+ unlocked=Math.max(unlocked,1);$('.steps button:nth-child(2)').disabled=false;
+ $('#comment').insertAdjacentHTML('beforeend','<button class="primary forward" onclick="show(1)">Next →</button>')
+}
+
+function quiz([prompt,choices,correct,feedback],final){
+ const area=$('#question');
+ area.innerHTML=`<h3>${prompt}</h3>${choices.map((x,i)=>`<button class="choice" aria-pressed="false"><b>${'ABC'[i]}</b>${x}</button>`).join('')}<div role="status" id="comment"></div>`;
+ const keys=area.querySelectorAll('button');
+ keys.forEach((key,i)=>key.onclick=()=>{
+  keys.forEach(b=>b.setAttribute('aria-pressed',b===key));
+  const ok=correct===i;
+  if(ok)key.classList.add('correct');
+  $('#comment').innerHTML=`<div class="note ${ok?'good':''}">${feedback[i]}${ok?'':' Try again.'}</div>`;
+  if(ok){
+   if(final)finish($('#comment'));
+   else{
+    unlocked=Math.max(unlocked,1);$('.steps button:nth-child(2)').disabled=false;
+    $('#comment').insertAdjacentHTML('beforeend','<button class="primary forward" onclick="show(1)">Next →</button>')
+   }
+  }
+  $('#comment').scrollIntoView({block:'nearest'})
+ })
+}
+function finish(area){
+ done.add(index);save();
+ navigation();
+ const next=chapterIds[chapterNumber(index)]??chapterIds.find(id=>!done.has(id));
+ area.insertAdjacentHTML('beforeend',`<div class="finding forward"><div class="label">Finding recorded · ${done.size} / 13</div><p>${lesson.fact}</p>
+ ${done.size===chapterIds.length?'<h3>All thirteen chapters complete.</h3><button onclick="$(\'#board\').click()">Read your findings</button>':`<button class="primary" onclick="chapter(${next})">Next · ${entry(next).name} →</button>`}</div>`)
+}
+const families=['Information','Success','Redirection','Client errors','Server errors'];
+const challenges=[
+ [4,'Your session expired. The service asks you to sign in again.','401 asks for valid credentials. Sign in through the service before retrying.'],
+ [1,'The server suggests loading a stylesheet while it prepares the page.','103 Early Hints provides information while the final response is pending.'],
+ [5,'A gateway waited too long for the catalogue server and sent a timeout response.','504 is a reply from the gateway about an upstream delay.'],
+ [3,'A library page moved permanently. The reply supplies the new address.','301 directs the client to the permanent address.'],
+ [2,'A new borrowing record was created. The reply includes its address.','201 confirms creation. Its Location header can identify the new record.']
+];
+function statusEntry([code,title,meaning,action]){
+ return `<div class="entry statusEntry">
+  <div><b>${code}</b><strong>${title}</strong></div>
+  <div><span>Meaning</span>${meaning}</div>
+  <div><span>Recommended action</span>${action}</div>
+ </div>`
+}
+function reference(){
+ main.innerHTML=`<p>HTTP status codes describe the outcome of a request. The first digit identifies the response family. The full code, headers and response body help you determine whether to use the result, revise the request or retry later.</p>
+ <p><a class="registryLink" href="https://www.iana.org/assignments/http-status-codes/" target="_blank" rel="noopener">IANA HTTP Status Code Registry ↗</a></p>
+ <label for="search" class="label">Search by code, family or keyword</label>
+ <input type="search" id="search" placeholder="Try 404, 5xx or timeout">
+ <div id="entries"></div>
+ <div id="end"><button class="primary forward">Mark as reviewed →</button></div>`;
+ const search=$('#search');
+ search.oninput=()=>{
+  const term=search.value.trim().toLowerCase();
+  const matches=directory.filter(row=>{
+   const code=row[0];
+   const family=code==='—'?'':code[0]+'xx '+families[Number(code[0])-1];
+   return [...row,family].join(' ').toLowerCase().includes(term)
+  });
+  $('#entries').innerHTML=matches.map(statusEntry).join('')||'<p>No matches. Try a code or family.</p>'
+ };
+ search.oninput();
+ $('#end button').onclick=()=>{
+  $('#end').replaceChildren();
+  finish($('#end'));
+  $('#end').scrollIntoView({block:'nearest'})
+ }
+}
+function libraryReason(){
+ const spells=[
+  ['Prepare your quill to copy a passage.','Scriptum paratum!',100,'The quill lifts and waits for your next instruction.','Continue. The spell is ready for the passage.'],
+  ['Copy the marked passage into your notebook.','Transcribo!',200,'Every word appears in your notebook.','Success. The copy is complete.'],
+  ['Summon the atlas from shelf A.','Accio atlas!',307,'A silver arrow points to shelf C, where the atlas is on display this week.','Temporary move. Look on shelf C this time.'],
+  ['Summon volume nine of the collection.','Accio volume nine!',404,'The catalogue lists eight volumes. Your hands stay empty.','Missing volume. Check the number you asked for.'],
+  ['Try again with volume eight.','Accio volume eight!',503,'The catalogue confirms the book exists. The summoning desk is closed for repairs.','Service unavailable. Wait until the desk reopens.']
+ ];
+ main.innerHTML=`<p class="witness">You settle into a quiet corner of the Hogwarts library. A folded sheet falls out of a worn copy of <em>Advanced Potion-Making</em>. Inside the cover, someone has written “Property of the Half-Blood Prince.”</p>
+ <section id="folio" class="paperwork"><div class="label">A note in the margin</div>
+ <p>Try each spell over this sheet. I will help you get better by telling you what happened.</p>
+ <p class="spellHint">I’ve used shorthand for quick practice. Hover over the code for more info.</p>
+ <div id="castLog" aria-live="polite"></div>
+ <div id="casting"><strong id="spellPrompt"></strong><button class="primary" id="spellNext"></button></div></section>
+ <div id="comment"></div>`;
+ let turn=0;
+ const next=$('#spellNext');
+ function promptSpell(){
+  const [task,incantation]=spells[turn];
+  $('#spellPrompt').textContent=task;
+  next.textContent=incantation
+ }
+ promptSpell();
+ next.onclick=()=>{
+  const [task,,code,outcome,meaning]=spells[turn++];
+  $('#castLog').insertAdjacentHTML('beforeend',`<div class="entry">
+   <button class="spellCode" aria-expanded="false" aria-controls="meaning${code}" aria-label="${code}, show meaning">${code}</button>
+   <div><strong>${task}</strong>${outcome}<p class="spellMeaning" id="meaning${code}" hidden>${meaning}</p></div></div>`);
+  const button=$('#castLog .entry:last-child button');
+  const hint=$('#meaning'+code);
+  function explain(open){
+   hint.hidden=!open;
+   button.setAttribute('aria-expanded',String(open))
+  }
+  button.onmouseenter=()=>explain(true);
+  button.onmouseleave=()=>{if(document.activeElement!==button)explain(false)};
+  button.onfocus=()=>explain(true);
+  button.onblur=()=>explain(false);
+  button.onclick=()=>explain(true);
+  button.onkeydown=e=>{if(e.key==='Escape')explain(false)};
+  if(turn<spells.length){
+   promptSpell();
+   $('#casting').scrollIntoView({block:'nearest'});
+   return
+  }
+  $('#casting').remove();
+  $('#comment').innerHTML='<div class="note good">Both summoning spells left you empty-handed. For 404, you could correct the volume number. For 503, the library had to repair the desk.</div>';
+  reveal();
+  $('#comment').scrollIntoView({block:'nearest'})
+ }
+}
+function libraryConcept(){
+ main.innerHTML=`<div class="book">
+ <p class="intro">The first digit identifies the response family.</p>
+ <p class="statusExample"><span class="label">Example</span> <code><mark>4</mark>04 Not Found</code> belongs to the 4xx family of client errors.</p>
+ ${families.map((family,i)=>{
+  const prefix=String(i+1);
+  const rows=directory.filter(([code])=>code.startsWith(prefix));
+  return `<details class="codex"><summary><b>${prefix}xx</b> ${family}</summary>
+   ${rows.map(statusEntry).join('')}
+  </details>`
+ }).join('')}
+ <button class="primary forward" id="spellNext">Inspect requests and responses →</button></div>`;
+ $('#spellNext').onclick=()=>show(2)
+}
+const exchanges=[
+ ['Read task 7','GET /todos/7',200,'{"id":7,"userId":1,"completed":false}','The lookup succeeded. Check the completed field in the body to see whether the task is finished.'],
+ ['Look up a missing task','GET /todos/9999',404,'{}','Common during lookups. Check the ID or offer another search. An occasional missing record is routine.'],
+ ['Upload a passage','POST /copies',100,'','An interim response. The client can now send the passage. Look for the final status to learn whether a copy was created.'],
+ ['Use an old link','GET /atlas',307,'Location: /exhibits/atlas','A routine temporary move. The client can follow Location with the same method. A redirect loop warrants investigation.'],
+ ['Exceed the limit','GET /catalogue',429,'Retry-After: 60','Pause for at least 60 seconds. Repeatedly sending requests during the wait is poor practice and can prolong an overload.'],
+ ['Request a catalogue under maintenance','GET /catalogue',503,'Retry-After: 120','A temporary outage. Wait two minutes before retrying this read. Report repeated failures with the time and request ID if available.'],
+ ['Check a failed loan request','POST /loans',500,'{"error":"Unexpected failure"}','The server encountered an unexpected problem. Check whether the loan exists before resubmitting. Blind retries can create duplicates.']
+];
+function libraryExperiment(){
+ main.innerHTML=`<p>Choose a request. Compare the first line of the reply with its contents and decide what you would do next.</p>
+ <div class="row" id="cases"></div><div id="folio" class="box"></div>
+ <div id="comment"></div>`;
+ const paper=$('#folio');
+ const buttons=$('#cases');
+ const seen=new Set();
+ function inspect(i){
+  const [title,request,code,detail,advice]=exchanges[i];
+  seen.add(i);
+  const live=i<2;
+  const host=live?'jsonplaceholder.typicode.com':'library.example';
+  const status=directory.find(row=>row[0]===String(code))[1];
+  const headers=code===100?'\nExpect: 100-continue\nContent-Length: 5':code===500?'\nContent-Type: application/json\nContent-Length: 12\n\n{"book":"8"}':'';
+  const rest=code===100?'\n\nClient sends body → Atlas\n\nHTTP/1.1 201 Created\nLocation: /copies/42':detail.startsWith('{')?'\nContent-Type: application/json\n\n'+detail:'\n'+detail;
+  for(const [n,button] of Array.from(buttons.children).entries()){
+   button.setAttribute('aria-pressed',String(i===n));
+   button.textContent=(seen.has(n)?'✓ ':'')+exchanges[n][0]
+  }
+  paper.innerHTML=`<h3>${title}</h3><div class="label">Request · offline example</div>
+   <pre class="example">${request} HTTP/1.1\nHost: ${host}${headers}</pre>
+   <div class="label">Response · selected fields</div>
+   <pre class="example">HTTP/1.1 <mark>${code} ${status}</mark>${rest}</pre>
+   <p>${advice}</p>
+   ${live?'<button id="liveStatus">Send live GET to JSONPlaceholder ↗</button><div id="liveResult" role="status"></div>':''}
+   <div class="row forward"><button class="primary" id="spellNext"></button><span class="muted">${seen.size} / ${exchanges.length} inspected</span></div>`;
+  if(live){
+   const send=$('#liveStatus'),output=$('#liveResult');
+   send.onclick=async()=>{
+    send.disabled=true;
+    output.textContent='Waiting for the public service…';
+    try{
+     const reply=await requestLive(parse(i===0?task:missing));
+     const result=document.createElement('pre');
+     result.className='example';
+     result.textContent='Live status '+reply.code+'\n\n'+reply.raw;
+     output.replaceChildren(result)
+    }catch{
+     output.textContent='The browser received no readable reply. You can continue with the example above.'
+    }finally{send.disabled=false}
+   }
+  }
+  const next=exchanges.findIndex((_,n)=>!seen.has(n));
+  $('#spellNext').textContent=next<0?'Start quiz →':'Next example →';
+  $('#spellNext').onclick=()=>{
+   if(next<0){
+    $('h1').textContent='HTTP status code quiz';
+    main.replaceChildren(paper);
+    askFamily(0);
+    return
+   }
+   inspect(next);
+   paper.scrollIntoView({block:'nearest'})
+  }
+ }
+ exchanges.forEach(([title],i)=>{
+  const button=document.createElement('button');
+  button.textContent=title;
+  button.onclick=()=>inspect(i);
+  buttons.append(button)
+ });
+ inspect(0);
+ function askFamily(n){
+  const [correct,prompt,reason]=challenges[n];
+  paper.dataset.question=n;
+  paper.innerHTML=`<div class="label">Quiz · Question ${n+1} of ${challenges.length}</div>
+   <p>${prompt}</p><h3>Which HTTP status code family does this response belong to?</h3>
+   ${families.map((name,i)=>`<button class="choice" aria-pressed="false" data-family="${i+1}"><b>${'ABCDE'[i]}</b> ${i+1}xx · ${name}</button>`).join('')}
+   <div id="verdict" role="status"></div>`;
+  for(const button of paper.querySelectorAll('[data-family]')){
+   button.onclick=()=>{
+    for(const option of paper.querySelectorAll('[data-family]')){
+     option.setAttribute('aria-pressed',String(option===button))
+    }
+    const pick=Number(button.dataset.family);
+    const box=$('#verdict');
+    if(pick!==correct){
+     box.innerHTML='<p class="note">'+pick+'xx means '+families[pick-1].toLowerCase()+'. Try another family.</p>';
+     return
+    }
+    button.classList.add('correct');
+    for(const item of paper.querySelectorAll('[data-family]'))item.disabled=true;
+    box.innerHTML='<p class="note good">'+correct+'xx · '+families[correct-1]+'. '+reason+'</p>';
+    if(n+1===challenges.length)finish(box);
+    else{
+     box.insertAdjacentHTML('beforeend','<button id="spellNext" class="primary">Next question →</button>');
+     $('#spellNext').onclick=()=>askFamily(n+1)
+    }
+    box.scrollIntoView({block:'nearest'})
+   }
+  }
+  paper.scrollIntoView({block:'nearest'})
+ }
+}
+
+function readInstruction(){
+ const guide=$('#guide'),line=lesson.starter;
+ const parts=[
+  ['Destination',line.slice(line.indexOf('https://')),'The URL tells curl where to send the request. office.example is the simulated service. '+(index?'The path selects a specific permit application.':'The path /permits accepts new applications.')],
+  ...(index?[
+   ['Record ID','1042','The last part of the path identifies one record. Change this number to look up a different application.']
+  ]:[
+   ['Request body',line.match(/-d '[^']+'/)[0],'The -d option supplies the data and makes this a POST request. Inside the quotes, the JSON field “plot” carries the value “B7”.'],
+   ['Request header',line.match(/-H '[^']+'/)[0],'The -H option adds a header. Content-Type tells the server how to read the body. Here the format is JSON.']
+  ]),
+  ['Response details','-i','The -i option shows the response status and headers above the body. That lets you check the outcome separately from the data.'],
+  ['Client','curl','curl is the client. '+(index?'With just the URL and -i, it uses GET to retrieve the record.':'It combines the address, header and body into one request.')+' Run uses the simulator on this page.']
+ ];
+ function highlight(token){
+  const start=line.indexOf(token);
+  const mark=document.createElement('mark');mark.textContent=token;
+  guide.querySelector('pre').replaceChildren(line.slice(0,start),mark,line.slice(start+token.length))
+ }
+ function paint(n){
+  const [title,token,info]=parts[n];
+  guide.innerHTML='<pre></pre><div class="tourText" aria-live="polite"><strong>'+title+'</strong> · '+info+'</div><div class="row"><span>'+(n+1)+' / '+parts.length+'</span><button id="skipTour">Skip</button>'+(n?'<button id="backTour">Back</button>':'')+'<button class="primary" id="tourNext">'+(n===parts.length-1?'Finish':'Next →')+'</button></div>';
+  highlight(token);
+  $('#tourNext').onclick=()=>n+1===parts.length?finishTour():move(n+1);
+  if(n)$('#backTour').onclick=()=>move(n-1);
+  $('#skipTour').onclick=finishTour
+ }
+ function move(n){paint(n);$('#tourNext').focus({preventScroll:true});guide.scrollIntoView({block:'nearest'})}
+ function finishTour(){
+  guide.innerHTML='<div class="row reviewParts" role="group" aria-label="Command parts"></div><pre hidden></pre><div class="tourText" aria-live="polite" hidden></div>';
+  const buttons=guide.querySelector('.reviewParts'),text=guide.querySelector('.tourText');
+  for(const [name,token,info] of parts){
+   const button=document.createElement('button');
+   button.textContent=name;button.setAttribute('aria-pressed','false');
+   button.onclick=()=>{
+    const close=button.getAttribute('aria-pressed')==='true';
+    for(const part of buttons.children)part.setAttribute('aria-pressed',String(!close&&part===button));
+    guide.querySelector('pre').hidden=text.hidden=close;
+    if(!close){highlight(token);text.textContent=info}
+   };
+   buttons.append(button)
+  }
+  if(!history.length)buttons.firstElementChild.focus({preventScroll:true})
+ }
+ if(history.length)finishTour();else paint(0)
+}
+function writeFinding(){
+ const area=$('#question'),first=index===0;
+ const ids=first?[...receiptIds]:[1042,1043];
+ if(!ids.length)return;
+ area.innerHTML=`<div class="label">${first?'Monday':'Tuesday'} · Crew book</div>
+ <h3>${first?'What is your application number?':'Which application was approved?'}</h3>
+ <p>${first?'Mira wants to look up the plan later. Read the reply you received and save a reference she can use.':'You saw two successful lookups. Use Compare earlier replies above to check both entries, then complete the crew book.'}</p>
+ <form id="findingForm">${first?
+ '<label>Application number<input id="saveId" inputmode="numeric" autocomplete="off"></label>':
+ '<div class="counter"><label>File still pending<input id="pendingId" inputmode="numeric" autocomplete="off"></label><label>Approved file<input id="approvedId" inputmode="numeric" autocomplete="off"></label></div>'}
+ <button class="primary forward">Record the finding</button></form><div id="comment" role="status"></div>`;
+ $('#findingForm').onsubmit=e=>{
+  e.preventDefault();
+  const box=$('#comment');
+  const correct=first?receiptIds.has(Number($('#saveId').value)):$('#pendingId').value.trim()==='1042'&&$('#approvedId').value.trim()==='1043';
+  box.innerHTML='<div class="note '+(correct?'good':'')+'">'+(correct?
+   (first?'You saved a record ID. The 202 at the top of the message describes how the office handled your submission.':'Both lookups returned 200. Only file 1043 has the approval. Our plan is still waiting.'):
+   (first?'Check the value beside id in the reply. The plot identifies land and 202 describes an outcome.':'Read the status field inside each record. Use the id in that same record.'))+'</div>';
+  if(correct)finish(box);
+  box.scrollIntoView({block:'nearest'})
+ }
+}
+
+// A trial owns its guide. Only reveal that trial's command, at the end.
+const book=$('#handbook'),page=$('#bookPage');
+const compactBook=matchMedia('(max-width: 979px)');
+function commandNotes(target){
+ const parts=[
+  '<p><code>curl</code> asks the service to do something. Separate the command, options and address with spaces. The <code>$</code> belongs to the editor.</p>',
+  '<p><code>-i</code> shows the status line and headers above the reply’s contents.</p>'
+ ];
+ if(target.body!==null){
+  parts.push(`<p><code>-H</code> adds a header. Here <code>Content-Type</code> tells the service to read the form as ${target.headers['content-type']==='text/plain'?'plain text':'JSON'}. Single quotes hold the whole header together.</p>`,
+   '<p><code>-d</code> supplies the form and makes this a <b>POST</b>. Keep single quotes around the whole form. Inside the braces, double quotes surround field names and text. A colon pairs each name with its value.</p>');
+  if(index===4)parts.push('<p>A comma separates the two fields. Give <code>flight</code> as text and <code>stand</code> as a whole number without quotes.</p>')
+ }else{
+  parts.push('<p>With no form attached, curl uses <b>GET</b> here. The address tells the service what to look up.</p>');
+  if(target.headers.authorization)parts.push('<p><code>-H</code> adds a header. <code>Authorization</code> names the header, <code>Bearer</code> describes the kind of pass, and the text after the space is the pass itself. Keep it out of the address.</p>')
+ }
+ parts.push(`<p><code>${target.url.origin}</code> is the service address. The path <code>${target.path}</code> selects what you’re asking about.</p>`);
+ if(target.url.search)parts.push('<p><code>?</code> starts the query immediately after the path. The name goes before <code>=</code> and the value goes after it. Keep them together without spaces.</p>');
+ return parts.join('')
+}
+function renderHandbook(){
+ const complete=progress===lesson.steps.length;
+ const trial=lesson.steps[complete?progress-1:progress];
+ const {edit,look,expected}=trial.guide;
+ const target=parse(trial.example);
+ $('#bookChapter').textContent=lesson.name+' · '+(complete?'Trials complete':`Trial ${progress+1} of ${lesson.steps.length}`);
+ const runTip=index===9?
+  'Choose <b>Run sample</b> for offline data or <b>Send live</b> to contact JSONPlaceholder. Either counts. If the browser cannot read the reply, use the sample.':
+  'Choose <b>Run</b> or press <kbd>⌘</kbd> / <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to run the simulation.';
+ page.innerHTML=`<h3>${complete?'Review the last response':trial.goal}</h3>
+ ${complete?'':`<h4>In the editor</h4><p>${edit}</p><p class="muted">${runTip}</p>`}
+ <h4>In the reply</h4><p>${look}</p>
+ ${complete?'<p class="note good">'+trial.read+'</p>':''}
+ <details><summary>How this command works</summary>${commandNotes(target)}</details>
+ <details class="checkLine"><summary>Inspect my command before sending</summary>
+ <p class="muted">This preview reads your draft without sending it.</p>
+ <pre id="draft"></pre><p id="draftHint"></p></details>
+ <details class="worked"><summary>Code solution</summary>
+ <p class="expected">${expected}</p><pre class="solutionLine"></pre></details>`;
+ const solution=page.querySelector('.solutionLine');
+ // Keep short options together on narrow screens, preserving the plain text.
+ for(const part of trial.example.split(/(\B-[iHd]\b)/)){
+  if(/^-[iHd]$/.test(part)){
+   const flag=document.createElement('span');flag.className='flag';flag.textContent=part;solution.append(flag)
+  }else solution.append(part)
+ }
+ const answer=page.querySelector('.worked');
+ answer.ontoggle=()=>{if(answer.open)page.scrollTop=page.scrollHeight};
+ page.scrollTop=0;
+ inspectDraft()
+}
+// Parsing is side-effect free. Do not call the simulator to preview a write.
+function inspectDraft(){
+ const draft=$('#draft');
+ if(!book.open||!draft)return;
+ let tip='';
+ try{
+  const trial=lesson.steps[progress]||lesson.steps.at(-1);
+  const target=parse(trial.example),q=parse($('#cmd').value);
+  validate(q,false);
+  const headers=Object.entries(q.headers).map(([name,value])=>name+': '+value);
+  const parts=['Method   '+q.method,'Host     '+q.url.host,'Path     '+q.path];
+  if(q.url.search)parts.push('Query    '+q.url.search.slice(1));
+  if(headers.length)parts.push('','Headers',...headers);
+  if(q.body!==null)parts.push('','Body',q.body);
+  draft.textContent=parts.join('\n');
+  if(!q.include)tip='Add -i after curl to see the status and headers for the trial.';
+  else if(target.method==='GET'&&q.body!==null)tip='This draft still carries a form. Remove -d and its quoted value before looking up a record.';
+  else if(q.method!==target.method)tip='This activity calls for '+target.method+'. Check how the command chooses its method.';
+  else if(q.path!==target.path||q.url.search!==target.url.search)tip='Check the end of the address against the question for this trial.';
+  else if(q.headers.authorization!==target.headers.authorization)tip=target.headers.authorization?'Check the fictional pass and the space after Bearer.':'This lookup needs no pass.';
+  else if(q.body===null)tip=q.method==='GET'?'This is a read. The address carries the question.':'Attach the form after -d.';
+  else if(q.headers['content-type'].split(';')[0].trim().toLowerCase()!==target.headers['content-type'])tip='Check the Content-Type label for this trial. The editor currently reads it as '+q.headers['content-type']+'.';
+  else{
+   try{
+    const data=JSON.parse(q.body);
+    if(!data||Array.isArray(data)||typeof data!=='object')tip='This lab expects a JSON object inside braces.';
+    else tip='JSON fields · '+(Object.entries(data).map(([name,value])=>name+' ('+(value===null?'null':Array.isArray(value)?'array':typeof value)+')').join(', ')||'none');
+   }catch{tip='The body cannot be read as JSON. Check the braces, commas and double quotes around keys and text.'}
+  }
+ }catch(error){
+  draft.textContent='Editor · Nothing sent';
+  tip=error.message
+ }
+ $('#draftHint').textContent=tip
+}
+function openBook(){
+ if(book.open){closeBook();return}
+ renderHandbook();
+ if(compactBook.matches)book.showModal();else book.show();
+ inspectDraft();
+ $('#openBook').setAttribute('aria-expanded','true');
+ $('#openBook span').textContent='Close handbook';
+ page.focus({preventScroll:true})
+}
+function closeBook(){
+ if(book.open)book.close();
+ const trigger=$('#openBook');
+ if(trigger){
+  trigger.setAttribute('aria-expanded','false');
+  $('#openBook span').textContent='Open handbook'
+ }
+}
+$('#closeBook').onclick=closeBook;
+book.oncancel=e=>{e.preventDefault();closeBook()};
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&book.open&&!book.matches(':modal'))closeBook()
+});
+compactBook.onchange=()=>{if(book.open){closeBook();openBook()}};
+
+function lab(){
+ closeBook();
+ const isPublic=index===9;
+ main.innerHTML=`<div class="labhead"><h2>${isPublic?'Query JSONPlaceholder':'Run a request with curl'}</h2><span class="label" id="counter"></span></div>
+ <h3 id="goal"></h3><details><summary>Command tips</summary><p>${lesson.tool}</p></details>${index<2?'<div class="example" id="guide"></div>':""}
+ <div id="help"><div class="row">
+ <button id="openBook" aria-controls="handbook" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg><span>Open handbook</span></button>
+ <button id="hint">Get a hint</button></div><div id="tip" role="status"></div></div>
+ <div class="terminal">
+ <div class="strip"><span>curl / ${isPublic?'sample + live GET':'offline simulation'}</span><span>⌘ / Ctrl + Enter</span></div>
+ <label class="editor"><span aria-hidden="true">$</span><textarea id="cmd" aria-label="Edit curl command" rows="4" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="off"></textarea></label>
+ <div class="controls row"><button class="run" id="run">▶ Run${isPublic?' sample':''}</button>${isPublic?'<button id="live">Send live ↗</button>':''}<button id="undo">Reset editor</button><button id="reset">Restart lab</button></div>
+ <div class="output" tabindex="0" aria-label="Command output"><small id="source">OUTPUT</small><pre id="result" aria-live="polite">Ready. Edit or run the command above.</pre></div>
+ </div>
+ <div id="response" role="status"></div>
+ <details id="trace" hidden><summary>Inspect the outgoing request</summary><p class="muted">Simplified HTTP/1.1 view. The browser manages its own network headers.</p><pre class="example"></pre></details>
+ <details id="previous" hidden><summary>Compare earlier replies</summary><pre class="example"></pre></details>
+ ${isPublic?translations():''}<div id="question" hidden class="box"></div>`;
+ if(index<2)readInstruction();
+ const editor=$('#cmd');
+ editor.value=history.at(-1)?.cmd||lesson.starter;
+ editor.oninput=inspectDraft;
+ $('#run').onclick=()=>run(false);
+ if(isPublic)$('#live').onclick=()=>run(true);
+ editor.onkeydown=e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();$('#run').click()}};
+ $('#undo').onclick=()=>{editor.value=lesson.starter;inspectDraft();editor.focus()};
+ $('#reset').onclick=()=>{resetLab();lab();$('#cmd').focus()};
+ $('#hint').onclick=()=>{$('#tip').textContent=lesson.steps[progress].hint};
+ $('#openBook').onclick=openBook;
+ updateLab()
+}
+function updateLab(advanced=false){
+ const current=lesson.steps[progress],last=history.at(-1);
+ $('#counter').textContent=`${Math.min(progress+1,lesson.steps.length)} / ${lesson.steps.length} trials`;
+ $('#goal').textContent=current?.goal||"Evidence collected. Explain your finding below.";
+ $('#hint').hidden=!current;$('#tip').textContent='';
+ if(book.open&&advanced)renderHandbook();
+ if(last){
+  $('#trace').hidden=false;$('#trace pre').textContent=last.trace;
+  $('#source').textContent=last.label;$('#result').textContent=last.result;
+  $('.output').scrollTop=0;
+  $('#previous').hidden=history.length<2;
+  $('#previous pre').textContent=history.slice(0,-1).reverse().map(h=>h.label+'\n$ '+h.cmd+'\n'+h.result).join('\n\n');
+ }
+ if(!current&&$('#question').hidden){$('#question').hidden=false;if(index<2)writeFinding();else quiz(lesson.check,true)}
+}
+function translations(){
+ return `<details><summary>Request examples in Python and Postman</summary>
+ <p>Compare the pieces of the same filtered GET. These are reading examples. Stay in this page to send requests.</p>
+ <pre class="example">import requests
+
+try:
+    reply = requests.get(
+        "https://jsonplaceholder.typicode.com/todos",
+        params={"userId": 1},
+        headers={"Accept": "application/json"},
+        timeout=10
+    )
+    print(reply.status_code)
+    if reply.status_code == 429:
+        print(reply.headers.get("Retry-After"))
+    else:
+        reply.raise_for_status()
+        tasks = reply.json()
+        if isinstance(tasks, list):
+            for task in tasks:
+                print(task["title"])
+except requests.Timeout:
+    print("No timely reply")
+except requests.RequestException as error:
+    print(error)</pre>
+ <p>Requests builds the query from params. The JSON parser turns an array into a Python list and each object into a dictionary. Production code should check each item before using its fields.</p>
+ <p>For the fictional tower, the same idea looks like this. Requests serializes the dictionary and supplies a JSON Content-Type.</p>
+ <pre class="example">requests.post(
+    "https://tower.example/strips",
+    json={"flight": "DA218", "stand": 4},
+    timeout=10
+)</pre>
+ <p>A private service might also require <code>headers={"Authorization": "Bearer " + token}</code>. Only use a credential with the service that issued it.</p>
+ <h3>Postman field view</h3><div class="map"><div>Method</div><span>→</span><strong>GET</strong><div>URL</div><span>→</span><strong>https://jsonplaceholder.typicode.com/todos</strong><div>Params</div><span>→</span><strong>userId = 1</strong><div>Headers</div><span>→</span><strong>Accept = application/json</strong><div>Body</div><span>→</span><strong>Empty</strong></div>
+ <p>After Send, inspect Status, Headers and Body. For a JSON submission the Body tab would hold the raw JSON.</p></details>`
+}
+async function run(live){
+ const cmd=$('#cmd').value.trim(),ticket=++epoch,trial=lesson.steps[progress];
+ const busy=v=>{for(const b of document.querySelectorAll('#run,#live,#undo'))b.disabled=v;$('#cmd').readOnly=v};
+ let q,started=false;
+ $('#response').replaceChildren();$('#trace').hidden=true;
+ try{
+  q=parse(cmd);validate(q,live);
+  busy(true);started=true;
+  $('#source').textContent=live?'LIVE REQUEST':'SIMULATION';$('#result').textContent='Waiting for a response…';
+  const res=live?await requestLive(q):simulate(q);
+  if(ticket!==epoch)return;
+  const fields=o=>Object.entries(o).map(([k,v])=>k+': '+v).join('\n');
+  const trace=q.method+' '+q.path+q.url.search+' HTTP/1.1\nHost: '+q.url.host+'\n'+fields(q.headers)+(q.body?'\n\n'+q.body:'');
+  const label=live?'LIVE · BROWSER RESPONSE':index===9?'OFFLINE · SAMPLE DATA':'OFFLINE · SIMULATED';
+  const head=live?'Status '+res.code:'HTTP/1.1 '+res.code+' '+names[res.code];
+  const result=!res.code?'curl: (28) Request timed out. No reply received.':(q.include?head+'\n'+fields(res.headers)+'\n\n':'')+(res.raw??JSON.stringify(res.data,null,2));
+  if(index===0&&res.code===202)receiptIds.add(res.data.id);
+  history.push({cmd,trace,label,result});if(history.length>12)history.shift();
+  let msg,passed=false;
+  if(!trial)msg=index===0&&res.code===202?"This desk treats each POST as a new application. Compare the different IDs in your replies.":"Free practice. Inspect the last request or compare earlier replies.";
+  else if(!q.include&&res.code)msg="Add -i to make the status visible for this trial. Restart the lab if you want to clear its records.";
+  else if(trial.test({...q,...res})){
+   passed=true;progress++;
+   msg=trial.read+(lesson.steps[progress]?' Next trial above.':' Explain your finding below.');
+  }else msg=(res.data?.error?res.data.error+' · ':'')+trial.hint;
+  updateLab(passed);
+  const hint=$('#response');
+  hint.className='note '+(passed?'good':'');
+  hint.textContent=msg;
+  if(passed&&lesson.steps[progress]){
+   const btn=document.createElement('button');btn.textContent="Next trial ↑";btn.className='forward';btn.onclick=()=>{$('#goal').scrollIntoView({block:'center'});$('#cmd').focus({preventScroll:true})};
+   hint.append(document.createElement('br'),btn)
+  }
+  hint.scrollIntoView({block:'nearest'})
+ }catch(err){
+  if(ticket!==epoch)return;
+  $('#source').textContent=started?'NO READABLE REPLY':'EDITOR · NOTHING SENT';
+  $('#result').textContent=started?(err.name==='AbortError'?'Timed out after 10 seconds.':'The browser could not read the response. Check the connection or browser restrictions.')+' Use Run sample to continue offline.':err.message;
+  $('#response').className='';$('.output').scrollTop=0
+ }finally{if(ticket===epoch)busy(false)}
+}
+// The note follows the same milestones as the lesson controls.
+function objectives(){
+ const panel=$('#tasks');
+ let items=[],current=0;
+ if(index<0){
+  items=opening?['Find your file in the ledger','Tell Mira the decision']:['Copy the plot number from the drawing','Enclose the drawing and file the plan','Send Mira the receipt number'];
+  current=$('#nextVisit')?items.length:opening?Number(!!$('#caseMemo:not([hidden]) #decision')):$('#call')?2:Number($('#plot').value.trim().toUpperCase()==='B7')
+ }else if(index===libraryId){
+  if(stage===0){
+   items=['Cast the spells','Compare the two missing books'];
+   current=Number(!!$('#comment .primary'))
+  }else if(stage===1){
+   items=['Find a code in the 4xx family','Open the experiment'];
+   current=Number(!!$('.codex[open]'))
+  }else{
+   items=['Inspect seven exchanges','Complete the status code quiz'];
+   current=Number(!!$('#folio[data-question]'));
+   if($('#folio .finding'))current=2
+  }
+ }else if(index===8){
+  items=['Browse the status codes','Mark the reference as reviewed'];
+  current=$('#end .finding')?2:Number(!!$('#search').value)
+ }else if(stage===0){
+  if($('#study')){
+   items=['Seat Asha and Sam','Compare the two evenings'];
+   current=$('#comment .primary')?2:Number(!$('#shuffle').disabled)
+  }else if($('#route')){
+   items=index?['Send Monday’s receipt number','Return the record']:['Send the plan','Record it at the office','Return the receipt'];
+   current=Number($('#route').dataset.step)
+  }else{
+   items=[({2:'Choose what to ask after the call drops',3:'Copy the two runway codes onto the slip',4:'Fill in the flight and stand from the strip',5:'Identify the student’s assumption',7:'Decide whether the clerk can refuse access',9:'Choose which cards to collect'})[index],'Read the explanation'];
+   current=Number(!!$('#comment .primary'))
+  }
+ }else if(stage===1){
+  items=[lesson.focus,'Open the curl lab']
+ }else{
+  const aims=['Submit the plan for B7','Compare the two decisions','Check for duplicate filings','Check the runway and its length','Correct the label and change stands','Test the accepted targets','Check the seat count and type','Compare access with each pass','','Compare a task, a list and a missing ID'];
+  items=[aims[index]+' ('+progress+'/'+lesson.steps.length+')',index<2?'Complete the crew book':'Explain your finding'];
+  current=main.querySelector('.finding')?2:Number(progress===lesson.steps.length)
+ }
+ const html='<strong>Objective</strong><ol>'+items.map((item,i)=>'<li'+(i===current?' aria-current="step"':i<current?' class="done"':'')+'><b>'+(i<current?'✓':i+1+'.')+'</b>'+item+'</li>').join('')+'</ol>';
+ if(panel.innerHTML!==html)panel.innerHTML=html
+}
+main.addEventListener('toggle',objectives,true);
+new MutationObserver(objectives).observe(main,{childList:true,subtree:true});
+main.addEventListener('input',objectives);
+visit(0);
+</script>
+</body>
+</html>
