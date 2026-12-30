@@ -53,6 +53,61 @@ class PythonRuntimeTests(unittest.TestCase):
         self.assertIsNone(result['error'], result['error'])
         self.assertEqual(result['output'].strip(), coding['validation']['expectedOutput'])
 
+    def test_sqlite_crud_transactions_and_errors(self):
+        version = run('import sqlite3\nprint(sqlite3.sqlite_version)')
+        self.assertIsNone(version['error'])
+        self.assertRegex(version['output'].strip(), r'^\d+\.\d+\.\d+$')
+
+        crud = run('''import sqlite3
+
+conn = sqlite3.connect(":memory:")
+cur = conn.cursor()
+cur.execute("CREATE TABLE students (id INTEGER PRIMARY KEY, name TEXT NOT NULL, score INTEGER)")
+cur.executemany(
+    "INSERT INTO students (name, score) VALUES (?, ?)",
+    [("Ada", 95), ("Grace", 98), ("Linus", 90)],
+)
+conn.commit()
+
+cur.execute("SELECT name FROM students WHERE score >= ? ORDER BY score DESC LIMIT 1", (95,))
+print("TOP:", cur.fetchone()[0])
+
+cur.execute("UPDATE students SET score = ? WHERE name = ?", (99, "Ada"))
+cur.execute("DELETE FROM students WHERE name = ?", ("Linus",))
+conn.commit()
+
+cur.execute("SELECT name, score FROM students ORDER BY score DESC")
+print("AFTER:", cur.fetchall())
+
+cur.execute("DELETE FROM students")
+conn.rollback()
+
+cur.execute("SELECT COUNT(*) FROM students")
+print("ROLLBACK:", cur.fetchone()[0])
+conn.close()
+''')
+        self.assertIsNone(crud['error'], crud['error'])
+        self.assertEqual(
+            crud['output'].strip().splitlines(),
+            ["TOP: Grace", "AFTER: [('Ada', 99), ('Grace', 98)]", "ROLLBACK: 2"],
+        )
+
+        # Separate executions must not leak in-memory databases or variable bindings.
+        isolated = run('''import sqlite3
+conn = sqlite3.connect(":memory:")
+tables = conn.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()
+conn.close()
+print(tables)
+''')
+        self.assertIsNone(isolated['error'])
+        self.assertEqual(isolated['output'].strip(), '[]')
+
+        bad_sql = run('''import sqlite3
+conn = sqlite3.connect(":memory:")
+conn.execute("SELEC * FROM missing_table")
+''')
+        self.assertIn('OperationalError', bad_sql['error'])
+
     def test_all_authored_reference_programs(self):
         registry = json.loads((ROOT / 'shared/lesson-registry.json').read_text())
         previous = Path.cwd()

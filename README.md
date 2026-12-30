@@ -94,6 +94,14 @@ npm test
 
 Python executes in the browser through one worker. The first execution downloads the Pyodide runtime from jsDelivr; this is separate from model APIs, which are not used. The supported learning entry point is the main PyBe route; retained private backends and inactive prototypes are submission records.
 
+### Optional SQLite (`sqlite3`) support
+
+The shared Python worker supports real Python `sqlite3` via Pyodide `v0.27.7`'s `sqlite3` package:
+
+- **Lazy loading:** Ordinary Python exercises do not download SQLite. When submitted code imports `sqlite3` (for example `import sqlite3`, `import sqlite3 as sql`, `import json, sqlite3`, `from sqlite3 import connect`, or `from sqlite3 import *`), the worker calls `pyodide.loadPackage("sqlite3")` on demand and caches the successful load for that worker.
+- **First-run network requirement:** The first `sqlite3` execution downloads the `sqlite3` package from jsDelivr alongside Pyodide. If loading fails, the worker returns a clean `SQLite could not be loaded: ...` error and clears the cached promise so the next run can retry.
+- **Database isolation:** Use `sqlite3.connect(":memory:")` for isolated exercises so each run starts clean. No persistent browser storage (IndexedDB/OPFS/`localStorage`) is added; file-backed databases (such as `sqlite3.connect("case.db")`) live in the worker's in-memory virtual filesystem and may persist across runs inside the same worker until deleted or the worker is restarted.
+
 Dabbo’s Orchard retains its original Python source and renders all eight authored screens from an extracted payload. After intentionally editing that source, run `python tools/build_dabbo.py` to regenerate it. Submitted Sign the Squad animations and their shared player runtime are hosted locally.
 
 Catalog rebuilds require Python 3. Reviewed mappings live in `tools/build_catalog.py`, `tools/original_catalog.py`, and `tools/submission-folders.json`. Rebuilding updates both `library/catalog.json` and `CONCEPT_COVERAGE.md`. The catalog contains entry points and runtime metadata. `shared/lesson-registry.json` explicitly selects the collections that use the integrated player; migrated studies read their authored lesson data through the main PyBe server.

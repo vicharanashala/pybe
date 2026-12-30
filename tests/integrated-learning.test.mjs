@@ -92,6 +92,7 @@ import {
   saveProgress,
   validateOutput,
 } from "../library/learning/core.mjs";
+import { createSqliteLoader, usesSqlite3 } from "../library/learning/python.worker.mjs";
 import { cancelPython, runPython } from "../library/learning/python-client.mjs";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const json = async (file) =>
@@ -792,4 +793,55 @@ test('every retained catalog choice opens through the native player, with no ifr
  const catalog=await json('library/catalog.json'),registry=await json('shared/lesson-registry.json');assert.equal(catalog.stories.length,71);assert.equal(catalog.applications.length,0);
  for(const story of catalog.stories){assert.equal(story.mode,'integrated',story.title);assert.ok(registry.studies[story.id],story.title);}
  const ui=await readFile(new URL('../library/library.js',import.meta.url),'utf8');assert.doesNotMatch(ui,/createElement\(['"]iframe|window\.open|\/api\/originals\/launch/);
+});
+
+test('SQLite runtime loader detects standard imports, caches loads, and retries after failures', async () => {
+  for (const code of [
+    'import sqlite3',
+    'import sqlite3 as sql',
+    'import json, sqlite3',
+    'from sqlite3 import connect',
+    'from sqlite3 import *',
+    'x = 1; import sqlite3',
+  ]) {
+    assert.equal(usesSqlite3(code), true, code);
+  }
+  for (const code of [
+    'print("hello world")',
+    'import json, os',
+    '# import sqlite3',
+    'import sqlite3_utils',
+    'from my_sqlite3 import connect',
+    '',
+  ]) {
+    assert.equal(usesSqlite3(code), false, code);
+  }
+
+  let calls = 0;
+  const load = createSqliteLoader();
+  const python = {
+    async loadPackage(name) {
+      calls++;
+      assert.equal(name, 'sqlite3');
+    },
+  };
+  assert.equal(await load(python, 'print(1 + 1)'), false);
+  assert.equal(calls, 0);
+  assert.equal(await load(python, 'import sqlite3\nprint(1)'), true);
+  assert.equal(calls, 1);
+  assert.equal(await load(python, 'from sqlite3 import connect'), true);
+  assert.equal(calls, 1);
+
+  let attempts = 0;
+  const flakyLoader = createSqliteLoader();
+  const flakyPython = {
+    async loadPackage() {
+      attempts++;
+      if (attempts === 1) throw new Error('network down');
+    },
+  };
+  await assert.rejects(() => flakyLoader(flakyPython, 'import sqlite3'), /network down/);
+  assert.equal(attempts, 1);
+  assert.equal(await flakyLoader(flakyPython, 'import sqlite3'), true);
+  assert.equal(attempts, 2);
 });
