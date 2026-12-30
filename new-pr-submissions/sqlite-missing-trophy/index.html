@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Missing Trophy: SQLite in Python</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <h1>The Missing Trophy</h1>
+  <p>Twelve people had a card for the hall. One of them knows where it went.</p>
+  <nav aria-label="Chapters"><ol id="chapters"></ol></nav>
+</header>
+<main>
+  <article id="stage"></article>
+  <aside aria-label="Crew and tables">
+    <p id="wall-note" aria-live="polite"></p>
+    <div id="wall"></div>
+    <details open>
+      <summary>Tables in evidence.db</summary>
+      <dl class="schema">
+        <dt>people</dt><dd>card_id, name, team</dd>
+        <dt>swipes</dt><dd>card_id, door, at</dd>
+        <dt>statements</dt><dd>name, said</dd>
+        <dt>case_notes</dt><dd>name, finding</dd>
+      </dl>
+    </details>
+  </aside>
+</main>
+<footer>
+  <p>The college, the people and the trophy are made up. The Python and the SQL are real and run in your browser.</p>
+  <button type="button" id="reset">Clear my progress</button>
+</footer>
+<script src="js/harness.js"></script>
+<script src="js/runner.js"></script>
+<script src="js/chapters.js"></script>
+<script src="js/wall.js"></script>
+<script src="js/intro.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
