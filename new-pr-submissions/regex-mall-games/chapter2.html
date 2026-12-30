@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 1 — Who is smart?</title>
+  <link rel="stylesheet" href="./style.css?v=2">
+</head>
+<body class="chapter-one">
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="./index.html" aria-label="Back to Mall Opening"><span class="brand-icon">M</span><span>Mall Opening</span></a>
+      <p class="level-indicator"><span>LEVEL 1</span> · WHO IS SMART?</p>
+    </header>
+
+    <nav class="journey-progress" aria-label="Chapter 1 lesson steps">
+      <span class="progress-step active" data-progress="0"><span class="step-number">1</span> Briefing</span>
+      <span class="progress-connector"></span>
+      <span class="progress-step" data-progress="1"><span class="step-number">2</span> Game</span>
+      <span class="progress-connector"></span>
+      <span class="progress-step" data-progress="2"><span class="step-number">3</span> Winner</span>
+      <span class="progress-connector"></span>
+      <span class="progress-step" data-progress="3"><span class="step-number">4</span> Regex</span>
+      <span class="progress-connector"></span>
+      <span class="progress-step" data-progress="4"><span class="step-number">5</span> Code builder</span>
+      <span class="progress-connector"></span>
+      <span class="progress-step" data-progress="5"><span class="step-number">6</span> Quiz</span>
+    </nav>
+
+    <section class="lesson-screen" data-screen="0">
+      <div class="story-card">
+        <div class="story-copy">
+          <p class="eyebrow">A DAY AT THE MALL OPENING</p>
+          <h1 tabindex="-1">Who is smart?</h1>
+          <p>Five friends meet at a busy mall opening: Nag, Chiru, Ram (you), Mary, and Nisha. After the traffic and crowds, they decide to play a game.</p>
+          <div class="dialogue-card">
+            <p><strong>Mary:</strong> Hey Chiru, how are you? Long time no see.</p>
+            <p><strong>Chiru:</strong> I'm good, Mary.</p>
+            <p><strong>Nag:</strong> The traffic was heavy. It took me 45 minutes to get here.</p>
+            <p><strong>Chiru:</strong> I agree, I saw lots of luxury cars on my way here.</p>
+          </div>
+          <div class="role-card"><span class="role-icon" aria-hidden="true">✦</span><div><strong>Your role: Ram</strong><p>Join the friends and find out who is smartest at spotting Jaguars.</p></div></div>
+          <button class="primary-button" id="story-next" type="button">Start "Who is smart?" →</button>
+        </div>
+        <div class="game-art">
+          <img src="./mall-opening.jpg" alt="Mall exterior">
+          <div class="friend-row" aria-label="Meet the five friends">
+            <span><b>N</b><small>Nag</small></span><span><b>C</b><small>Chiru</small></span><span><b>R</b><small>Ram</small></span><span><b>M</b><small>Mary</small></span><span><b>N</b><small>Nisha</small></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-screen" data-screen="1" hidden>
+      <div class="section-heading">
+        <div><p class="eyebrow">GAME 1 · FIND THE JAGUARS</p><h1 tabindex="-1">Ram, find the parking slots</h1></div>
+        <button class="back-button" data-back="0" type="button">← Briefing</button>
+      </div>
+      <div class="challenge-layout">
+        <article class="panel paragraph-panel">
+          <p class="eyebrow">PARKING RECORDS</p>
+          <h2>Cars parked at the mall</h2>
+          <ol class="sentence-list" id="records-list"></ol>
+        </article>
+        <aside class="panel quiz-panel">
+          <p class="eyebrow">YOUR CHALLENGE</p>
+          <h2>Which slots have jaguars?</h2>
+          <form id="answer-form" novalidate>
+            <label for="slots-answer">Slots, in order</label>
+            <input id="slots-answer" placeholder="C3, D1, E3">
+            <label for="count-answer">Number of jaguars</label>
+            <input id="count-answer" type="number" min="0">
+            <button class="primary-button" type="submit">Check answer →</button>
+          </form>
+          <p class="feedback" id="answer-feedback" role="status"></p>
+          <button class="primary-button" id="winner-next" type="button" hidden>See who won →</button>
+        </aside>
+      </div>
+    </section>
+
+    <section class="lesson-screen" data-screen="2" hidden>
+      <div class="section-heading">
+        <div><p class="eyebrow">GAME 1 · RESULTS</p><h1 tabindex="-1">Nisha wins “Who is smart?”</h1></div>
+        <button class="back-button" data-back="1" type="button">← Game</button>
+      </div>
+      <div class="challenge-layout">
+        <article class="panel paragraph-panel">
+          <p class="eyebrow">AFTER THE GAME</p>
+          <div class="dialogue-card">
+            <p><strong>Mary:</strong> How did you solve it so quickly, Nisha?</p>
+            <p><strong>Nisha:</strong> I will tell you, but first, how did you solve it?</p>
+            <p><strong>Mary:</strong> I went through all the records and found where Jaguar appeared.</p>
+            <p><strong>Chiru:</strong> Yeah, I did it that way too.</p>
+            <p><strong>Nisha:</strong> You both worked hard. I just used a smarter way.</p>
+            <p><strong>Chiru:</strong> Like how?</p>
+            <p><strong>Nisha:</strong> I used Regex.</p>
+          </div>
+        </article>
+        <aside class="panel quiz-panel"><p class="eyebrow">FASTEST FRIEND</p><h2>Nisha · 5 minutes</h2><p>Chiru finished in 7 minutes and Mary in 10.</p></aside>
+      </div>
+      <div class="stage-next-action"><p>Want to learn a smarter way instead?</p><button class="primary-button" id="regex-next" type="button">Learn Regex →</button></div>
+    </section>
+
+    <section class="lesson-screen" data-screen="3" hidden>
+      <div class="section-heading">
+        <div><p class="eyebrow">REGEX BASICS</p><h1 tabindex="-1">What is Regex?</h1>
+        <p>Regex (Regular Expression) is a powerful tool for searching and manipulating text.</p></div>
+        <button class="back-button" data-back="2" type="button">← Results</button>
+      </div>
+      <section class="panel walkthrough-animation cartoon-animation" id="walkthrough-animation" aria-label="Animated Regex walkthrough using two parking records">
+        <header class="cartoon-intro">
+          <svg class="regex-detective" viewBox="0 0 120 120" aria-hidden="true">
+            <ellipse cx="57" cy="111" rx="31" ry="6" fill="#bddbd2"/>
+            <path d="M26 108c2-25 12-37 31-37s29 12 31 37" fill="#318b7b" stroke="#176b65" stroke-width="3"/>
+            <path d="M43 73l14 18 14-18" fill="#fff" stroke="#d7e8df" stroke-width="3"/>
+            <circle cx="57" cy="45" r="24" fill="#f2bf91" stroke="#8f5a43" stroke-width="2"/>
+            <path d="M34 42c0-21 11-31 25-31 12 0 23 8 25 24-11-3-17-9-20-15-6 10-16 15-30 16z" fill="#4e3937"/>
+            <path d="M35 28c5-16 17-23 31-20 9 2 16 8 19 17-18 1-34-2-50 3z" fill="#f3cf74" stroke="#9a752d" stroke-width="3"/>
+            <circle cx="49" cy="47" r="2.2" fill="#263b3b"/>
+            <circle cx="65" cy="47" r="2.2" fill="#263b3b"/>
+            <path d="M50 58q7 7 14 0" fill="none" stroke="#8f5a43" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M73 63l19 23" stroke="#176b65" stroke-width="8" stroke-linecap="round"/>
+            <circle cx="70" cy="60" r="15" fill="#b9eff0" fill-opacity=".7" stroke="#176b65" stroke-width="5"/>
+            <circle cx="66" cy="55" r="3" fill="#fff"/>
+          </svg>
+          <div class="cartoon-speech">
+            <p class="eyebrow">MEET THE REGEX DETECTIVE</p>
+            <h2>“I search each record for Jaguar!”</h2>
+            <p><code>re.search()</code> checks for the word. It doesn't matter if the letters are uppercase or lowercase.</p>
+          </div>
+        </header>
+
+        <div class="cartoon-scene">
+          <div class="cartoon-scene-heading">
+            <span class="cartoon-step-label">1</span>
+            <div><strong>Two cars arrive at the mall</strong><small>The detective checks each parking record.</small></div>
+          </div>
+          <div class="cartoon-records">
+            <span class="cartoon-searcher" aria-hidden="true">🔎</span>
+            <article class="cartoon-record cartoon-suv-record">
+              <span class="cartoon-parking-sign">C2</span>
+              <svg class="cartoon-car cartoon-suv" viewBox="0 0 160 100" aria-hidden="true">
+                <path d="M17 59l10-8 11-25q3-7 12-7h50q10 0 16 9l17 24 12 7q5 3 5 10v9H12v-9q0-7 5-10z" fill="#55a6b7" stroke="#245d6b" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M45 27h25v23H35l8-19q1-4 2-4zm32 0h21q7 0 11 7l10 16H77z" fill="#dff5f5" stroke="#245d6b" stroke-width="3" stroke-linejoin="round"/>
+                <circle cx="41" cy="77" r="12" fill="#344747"/><circle cx="41" cy="77" r="5" fill="#d9e6df"/>
+                <circle cx="121" cy="77" r="12" fill="#344747"/><circle cx="121" cy="77" r="5" fill="#d9e6df"/>
+                <path d="M17 62l11-2m116 2 12 2" stroke="#fff4c8" stroke-width="5" stroke-linecap="round"/>
+              </svg>
+              <div class="cartoon-car-label"><strong>SUV</strong><small>Slot C2 - SUV</small></div>
+              <span class="cartoon-verdict cartoon-skip">No Jaguar word. Skip!</span>
+            </article>
+            <article class="cartoon-record cartoon-jaguar-record">
+              <span class="cartoon-parking-sign">C3</span>
+              <svg class="cartoon-car cartoon-jaguar" viewBox="0 0 160 100" aria-hidden="true">
+                <path d="M13 62l13-8 17-19q6-7 17-7h35q11 0 20 10l15 17 13 5q6 3 6 10v8H9v-8q0-5 4-8z" fill="#e6ad4f" stroke="#8b5b24" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M49 34h24v19H32l13-15q2-4 4-4zm32 0h13q8 0 13 6l12 13H81z" fill="#fff0c8" stroke="#8b5b24" stroke-width="3" stroke-linejoin="round"/>
+                <circle cx="39" cy="77" r="12" fill="#344747"/><circle cx="39" cy="77" r="5" fill="#d9e6df"/>
+                <circle cx="123" cy="77" r="12" fill="#344747"/><circle cx="123" cy="77" r="5" fill="#d9e6df"/>
+                <path d="M14 63l10-2m120 3 11 2" stroke="#fff4c8" stroke-width="5" stroke-linecap="round"/>
+              </svg>
+              <div class="cartoon-car-label"><strong>JAGUAR</strong><small>Slot C3 - Jaguar</small></div>
+              <span class="cartoon-verdict cartoon-found">Found it! Match!</span>
+            </article>
+          </div>
+          <p class="cartoon-caption"><strong>See the difference?</strong> C2 says “SUV,” so it is skipped. C3 says “Jaguar,” so we keep its slot.</p>
+        </div>
+
+        <div class="cartoon-process" aria-label="The matching slot is added to a list, the count increases, and the result is printed">
+          <article class="cartoon-process-step cartoon-append-step">
+            <span class="cartoon-step-label">2</span>
+            <h3>Put the slot in the list</h3>
+            <p><code>re.findall()</code> picks out <strong>C3</strong>, then <code>.append()</code> adds it.</p>
+            <div class="cartoon-list-box" aria-label="jaguar_slots now contains C3">
+              <strong>jaguar_slots</strong>
+              <span class="cartoon-list-contents">[<span class="cartoon-list-empty">empty</span><span class="cartoon-slot-ticket">'C3'</span>]</span>
+            </div>
+          </article>
+          <article class="cartoon-process-step cartoon-count-step">
+            <span class="cartoon-step-label">3</span>
+            <h3>Count one matching car</h3>
+            <p>One Jaguar record means add one.</p>
+            <div class="cartoon-counter" aria-label="Zero plus one equals one">
+              <span>0</span><b>+</b><span class="cartoon-count-one">1</span><b>=</b><strong class="cartoon-count-result">1</strong>
+            </div>
+            <code class="cartoon-count-code">jaguar_car_count += 1</code>
+          </article>
+          <article class="cartoon-process-step cartoon-output-step">
+            <span class="cartoon-step-label">4</span>
+            <h3>Show the answer!</h3>
+            <p>Here is the output for these two records.</p>
+            <pre class="cartoon-output"><code>['C3']
+1</code></pre>
+          </article>
+        </div>
+      </section>
+      <div class="stage-next-action"><p>Now follow Nisha's code.</p><button class="primary-button" id="walkthrough-next" type="button">Code walkthrough →</button></div>
+    </section>
+
+    <section class="lesson-screen" data-screen="4" hidden>
+      <div class="section-heading">
+        <div><p class="eyebrow">CODE BUILDER GAME</p><h1 tabindex="-1">Build Nisha's solution</h1></div>
+        <button class="back-button" data-back="3" type="button">← Regex</button>
+      </div>
+      <div class="panel builder-intro">
+        <p class="eyebrow">HELP NISHA FINISH THE PROGRAM</p>
+        <p>Put the Python blocks in order. First prepare the tools and empty results, then inspect each parking record and print the answers.</p>
+        <div class="builder-hint"><span aria-hidden="true">💡</span>Drag a block into a numbered space, or tap a block and then tap a space.</div>
+      </div>
+      <div class="code-builder-layout chapter-one-builder">
+        <section class="panel code-block-bank">
+          <div class="builder-section-heading"><h2>Scrambled code</h2><span>Move each block</span></div>
+          <div id="chapter1-code-blocks" class="code-blocks">
+            <div class="draggable-code" draggable="true" data-code="7" tabindex="0"><span class="drag-handle" aria-hidden="true">⠿</span><code>        jaguar_car_count += 1</code></div>
+            <div class="draggable-code" draggable="true" data-code="2" tabindex="0"><span class="drag-handle" aria-hidden="true">⠿</span><code>jaguar_car_count = 0</code></div>
+            <div class="draggable-code" draggable="true" data-code="9" tabindex="0"><span class="drag-handle" aria-hidden="true">⠿</span><code>print(jaguar_car_count)</code></div>
+            <div class="draggable-code" draggable="true" data-code="4" tabindex="0"><span class="drag-handle" aria-hidden="true">⠿</span><code>    if re.search(r"\bjaguar\b", record, re.IGNORECASE):</code></div>
+            <div class="draggable-code" draggable="true" data-code="0" tabindex="0"><span class="drag-handle" aria-hidden="true">⠿</span><code>import re</code></div>
+            <div class="draggable-code" draggable="true" data-code="6" tabindex="0"><span class="drag-handle" aria-hidden="true">⠿</span><code>        jaguar_slots.append(slot)</code></div>
+            <div class="draggable-code" draggable="true" data-code="3" tabindex="0"><span class="drag-handle" aria-hidden="true">⠿</span><code>for record in records:</code></div>
+            <div class="draggable-code" draggable="true" data-code="8" tabindex="0"><span class="drag-handle" aria-hidden="true">⠿</span><code>print(jaguar_slots)</code></div>
+            <div class="draggable-code" draggable="true" data-code="1" tabindex="0"><span class="drag-handle" aria-hidden="true">⠿</span><code>jaguar_slots = []</code></div>
+            <div class="draggable-code" draggable="true" data-code="5" tabindex="0"><span class="drag-handle" aria-hidden="true">⠿</span><code>        slot = re.findall(r"[A-Z]\d+", record, re.IGNORECASE)[0]</code></div>
+          </div>
+        </section>
+        <section class="panel code-drop-panel">
+          <div class="builder-section-heading"><h2>Nisha's Python program</h2><button class="text-button" id="reset-chapter1-builder" type="button">↻ Reset</button></div>
+          <p class="drop-instruction">Build the program from top to bottom:</p>
+          <div id="chapter1-code-drop" class="code-drop-area">
+            <div class="code-slot" data-slot="0"><span class="slot-number">1</span><span class="slot-placeholder">Drop the first code block here</span></div>
+            <div class="code-slot" data-slot="1"><span class="slot-number">2</span><span class="slot-placeholder">Drop the second code block here</span></div>
+            <div class="code-slot" data-slot="2"><span class="slot-number">3</span><span class="slot-placeholder">Drop the third code block here</span></div>
+            <div class="code-slot" data-slot="3"><span class="slot-number">4</span><span class="slot-placeholder">Drop the fourth code block here</span></div>
+            <div class="code-slot" data-slot="4"><span class="slot-number">5</span><span class="slot-placeholder">Drop the fifth code block here</span></div>
+            <div class="code-slot" data-slot="5"><span class="slot-number">6</span><span class="slot-placeholder">Drop the sixth code block here</span></div>
+            <div class="code-slot" data-slot="6"><span class="slot-number">7</span><span class="slot-placeholder">Drop the seventh code block here</span></div>
+            <div class="code-slot" data-slot="7"><span class="slot-number">8</span><span class="slot-placeholder">Drop the eighth code block here</span></div>
+            <div class="code-slot" data-slot="8"><span class="slot-number">9</span><span class="slot-placeholder">Drop the ninth code block here</span></div>
+            <div class="code-slot" data-slot="9"><span class="slot-number">10</span><span class="slot-placeholder">Drop the tenth code block here</span></div>
+          </div>
+          <p id="chapter1-builder-feedback" class="feedback" role="status" aria-live="polite">Your blocks are ready to be arranged.</p>
+          <button class="primary-button run-builder-button" id="check-chapter1-code" type="button">Run Nisha's code →</button>
+          <div class="builder-output" id="chapter1-builder-output" hidden><h3>Program output</h3><pre id="chapter1-builder-output-text"></pre></div>
+        </section>
+      </div>
+      <div class="stage-next-action"><p id="chapter1-builder-complete">Solve the code puzzle to help Ram take his turn.</p><button class="primary-button" id="coding-next" type="button">Take the quiz →</button></div>
+    </section>
+
+    <section class="lesson-screen" data-screen="5" hidden>
+      <div class="section-heading">
+        <div><p class="eyebrow">QUICK QUIZ</p><h1 tabindex="-1">Quick quiz</h1></div>
+        <button class="back-button" data-back="4" type="button">← Code builder</button>
+      </div>
+      <section class="panel chapter1-quiz-intro">
+        <p class="eyebrow">QUICK CHECK</p>
+        <h2>What did Regex help us do?</h2>
+        <p>Answer three small questions about searching, extracting a slot, and counting Jaguars.</p>
+      </section>
+      <form id="chapter1-quiz" class="match-search-quiz chapter1-quiz">
+        <fieldset class="panel quiz-question">
+          <legend><span>1</span> What does <code>re.search()</code> help us check?</legend>
+          <label><input type="radio" name="parking-q1" value="word"> Whether a record contains the word Jaguar</label>
+          <label><input type="radio" name="parking-q1" value="slot"> The parking slot number only</label>
+        </fieldset>
+        <fieldset class="panel quiz-question">
+          <legend><span>2</span> What does <code>re.findall(r"[A-Z]\d+", record)</code> collect?</legend>
+          <label><input type="radio" name="parking-q2" value="slots"> A slot such as C3 or D1</label>
+          <label><input type="radio" name="parking-q2" value="cars"> The car name Jaguar</label>
+        </fieldset>
+        <fieldset class="panel quiz-question">
+          <legend><span>3</span> Why do we add <code>1</code> to <code>jaguar_car_count</code> inside the matching check?</legend>
+          <label><input type="radio" name="parking-q3" value="each"> To count each matching Jaguar record once</label>
+          <label><input type="radio" name="parking-q3" value="slots"> To store the slot text</label>
+        </fieldset>
+        <div class="quiz-actions">
+          <button class="primary-button" type="submit">Check my answers</button>
+          <button class="text-button" id="reset-chapter1-quiz" type="button">Try again</button>
+        </div>
+        <div id="chapter1-quiz-result" class="quiz-result" role="status" aria-live="polite"></div>
+      </form>
+      <div class="stage-next-action chapter1-completion" id="chapter1-completion" hidden>
+        <p>Great work! You completed Chapter 1.</p>
+      </div>
+      <a class="back-home" href="./index.html" aria-label="Back to chapter selection">
+        <span class="back-home-icon" aria-hidden="true">🏠</span><span>Home</span>
+      </a>
+    </section>
+    <footer class="page-footer"><span class="footer-mark">M</span><p id="footer-message">Five friends meet at the mall opening.</p><span class="milestone" id="milestone">STEP 1 OF 6</span></footer>
+  </main>
+  <script src="./script.js"></script>
+</body>
+</html>
