@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mall Story Chapters</title>
+  <link rel="stylesheet" href="./style.css?v=2">
+  <style>
+    .home-card { max-width: 980px; margin: 56px auto; }
+    .home-intro { max-width: 650px; margin-bottom: 28px; }
+    .home-intro h1 { margin: 0 0 12px; }
+    .chapter-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .chapter-card { display: grid; grid-template-rows: 170px 1fr; min-height: 360px; overflow: hidden; border: 1px solid var(--line); border-radius: 22px; color: inherit; background: var(--paper); text-decoration: none; box-shadow: 0 14px 34px rgba(53,86,75,.08); transition: .18s ease; }
+    .chapter-card:hover, .chapter-card:focus-visible { transform: translateY(-5px); box-shadow: 0 18px 38px rgba(53,86,75,.14); }
+    .chapter-art { display: grid; place-items: center; background: linear-gradient(135deg, #153f4a, #45a99a); }
+    .chapter-art.word { background: linear-gradient(135deg, #4f4c79, #42a995); }
+    .chapter-symbol { display: grid; width: 108px; height: 108px; place-items: center; border: 7px solid rgba(255,255,255,.82); border-radius: 28px; color: #fff; font-size: 52px; font-weight: 900; transform: rotate(-4deg); }
+    .chapter-content { padding: 22px 24px 26px; }
+    .chapter-content h2 { margin: 5px 0 8px; }
+    .chapter-content p { min-height: 48px; color: var(--muted); line-height: 1.5; }
+    .open-link { color: var(--green-dark); font-weight: 900; }
+    @media (max-width: 720px) { .home-card { margin: 28px auto; } .chapter-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main class="page-shell home-card">
+    <header class="topbar">
+      <a class="brand" href="./index.html"><span class="brand-icon">M</span><span>Mall Story Chapters</span></a>
+      <p class="level-indicator"><span>PYTHON LESSONS</span></p>
+    </header>
+
+    <section class="home-intro">
+      <p class="eyebrow">CHOOSE A CHAPTER</p>
+      <h1>Learn Python through stories</h1>
+      <p>Follow the mall adventures and learn one small Regex idea at a time.</p>
+    </section>
+
+    <section class="chapter-grid" aria-label="Available chapters">
+      <a class="chapter-card" href="./chapter1.html">
+        <div class="chapter-art"><span class="chapter-symbol">P</span></div>
+        <div class="chapter-content">
+          <p class="eyebrow">CHAPTER 1</p>
+          <h2>Find a shop in mall</h2>
+          <p>Split a paragraph and compare <code>match</code> with <code>search</code>.</p>
+          <span class="open-link">Open Chapter 1 →</span>
+        </div>
+      </a>
+
+      <a class="chapter-card" href="./chapter2.html">
+        <div class="chapter-art word"><span class="chapter-symbol">W</span></div>
+        <div class="chapter-content">
+          <p class="eyebrow">CHAPTER 2</p>
+          <h2>Who is smart?</h2>
+          <p>Search parking records to find Jaguar slots and count the matching cars.</p>
+          <span class="open-link">Open Chapter 2 →</span>
+        </div>
+      </a>
+    </section>
+  </main>
+</body>
+</html>

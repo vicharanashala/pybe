@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 2 — The Word Game Showdown</title>
+  <link rel="stylesheet" href="./style.css?v=2">
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="./index.html" aria-label="Back to chapter selection"><span class="brand-icon">M</span><span>All Chapters</span></a>
+      <p class="level-indicator"><span>CHAPTER 2</span> · WORD GAME SHOWDOWN</p>
+    </header>
+
+    <nav class="journey-progress" aria-label="Chapter 2 lesson steps">
+      <span class="progress-step active" data-progress="0"><span class="step-number">1</span> Story</span>
+      <span class="progress-connector"></span>
+      <span class="progress-step" data-progress="1"><span class="step-number">2</span> Challenge</span>
+      <span class="progress-connector"></span>
+      <span class="progress-step" data-progress="2"><span class="step-number">3</span> Concept Learning</span>
+      <span class="progress-connector"></span>
+      <span class="progress-step" data-progress="3"><span class="step-number">4</span> Code builder</span>
+    </nav>
+
+    
+
+<section class="lesson-screen" data-screen="0">
+  <div class="story-card">
+    <div class="story-copy">
+      <p class="eyebrow">CHAPTER 2 · THE MALL DIRECTORY</p>
+
+      <h1 tabindex="-1">Where is Chocolate Corner?</h1>
+
+      <p>
+        Five friends meet at a busy mall opening: Nag, Chiru, Ram (you), Mary, and Nisha. After the traffic and crowds, they decide to play a game. They decide to visit Chocolate Corner,
+        but they don't know where it is.
+      </p>
+
+      <div class="dialogue-card">
+        <p><strong>Nag:</strong> This mall is huge! Where should we go first?</p>
+
+        <p><strong>Mary:</strong> I'm craving some chocolate. Let's visit Chocolate Corner!</p>
+
+        <p><strong>Chiru:</strong> But where is Chocolate Corner? There are so many shops here.</p>
+
+        <p><strong>Ram:</strong> Look over there! Isn't that an index card with all the shop names?</p>
+
+        <p><strong>Nisha:</strong> Yes! Let's go and check it out.</p>
+
+        <p><strong>Nag:</strong> Great! Maybe we can find Chocolate Corner there.</p>
+
+        <p class="voice-status" role="status" aria-live="polite">
+          The conversation will play automatically.
+        </p>
+      </div>
+
+      <button class="primary-button" id="story-next" type="button">
+        Let's check the shop directory →
+      </button>
+    </div>
+
+    <div class="game-art">
+      <div class="word-board" style="
+        display:grid;
+        gap:12px;
+        width:290px;
+        padding:22px;
+        border:6px solid #e5bd79;
+        border-radius:16px;
+        background:#fffaf0;
+        box-shadow:0 12px 25px rgba(0,0,0,.12);
+      ">
+        <div style="text-align:center">
+          <div style="font-size:34px">🏬</div>
+          <h2 style="margin:5px 0;color:#315f4d">
+            CITY SQUARE MALL
+          </h2>
+          <p style="margin:0;font-size:12px;font-weight:800">
+            SHOP DIRECTORY
+          </p>
+        </div>
+
+        <div style="
+          padding:12px;
+          border:1px solid #e5dfd0;
+          border-radius:9px;
+          background:white;
+          line-height:2;
+          font-size:13px;
+        ">
+          <div>🍫 Chocolate Corner</div>
+          <div>👗 Fashion Hub</div>
+          <div>📚 Book Paradise</div>
+          <div>🎮 Game Zone</div>
+          <div>🧸 Kids Kingdom</div>
+          <div style="color:#8a8a8a">... many more shops</div>
+        </div>
+
+        <div style="
+          padding:10px;
+          border-radius:8px;
+          background:#e5f0e8;
+          color:#315f4d;
+          text-align:center;
+          font-size:12px;
+          font-weight:800;
+        ">
+          FIND YOUR FAVOURITE SHOP!
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+    
+<section class="lesson-screen" data-screen="1" hidden>
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">STEP 2 · THE MALL DIRECTORY</p>
+      <h1 tabindex="-1">Find Chocolate Corner!</h1>
+    </div>
+    <button class="back-button" data-back="0" type="button">
+      ← Story
+    </button>
+  </div>
+
+  <div class="panel">
+    <div style="text-align:center;margin-bottom:20px">
+      <p class="eyebrow">CITY SQUARE MALL</p>
+      <h2>SHOP DIRECTORY</h2>
+      <p>45 shops · All floors</p>
+    </div>
+
+    <div style="
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:10px;
+    ">
+
+      <div class="shop-entry">01. Fashion Hub <small>Ground Floor</small></div>
+      <div class="shop-entry">02. The Toy Store <small>Ground Floor</small></div>
+      <div class="shop-entry">03. Book Paradise <small>First Floor</small></div>
+      <div class="shop-entry">04. Sweet Treats <small>First Floor</small></div>
+      <div class="shop-entry">05. Game Zone <small>Second Floor</small></div>
+      <div class="shop-entry">06. Chocolate World <small>Second Floor</small></div>
+      <div class="shop-entry">07. Kids Kingdom <small>Ground Floor</small></div>
+      <div class="shop-entry">08. Fresh Basket <small>First Floor</small></div>
+      <div class="shop-entry">09. Style Studio <small>Second Floor</small></div>
+      <div class="shop-entry">10. Home Essentials <small>Third Floor</small></div>
+      <div class="shop-entry">11. Tech Square <small>First Floor</small></div>
+      <div class="shop-entry">12. The Shoe Store <small>Ground Floor</small></div>
+      <div class="shop-entry">13. Beauty Palace <small>Second Floor</small></div>
+      <div class="shop-entry">14. Pizza Point <small>Third Floor</small></div>
+      <div class="shop-entry">15. Trendy Wear <small>First Floor</small></div>
+      <div class="shop-entry">16. The Coffee House <small>Ground Floor</small></div>
+      <div class="shop-entry">17. Gadget Galaxy <small>Second Floor</small></div>
+      <div class="shop-entry">18. Happy Pets <small>Third Floor</small></div>
+      <div class="shop-entry">19. Sports World <small>First Floor</small></div>
+      <div class="shop-entry">20. The Gift Gallery <small>Ground Floor</small></div>
+      <div class="shop-entry">21. Daily Needs <small>Second Floor</small></div>
+      <div class="shop-entry">22. Ice Cream Island <small>First Floor</small></div>
+      <div class="shop-entry">23. Fashion Street <small>Third Floor</small></div>
+      <div class="shop-entry">24. The Music Shop <small>Second Floor</small></div>
+      <div class="shop-entry">25. Toy Planet <small>First Floor</small></div>
+      <div class="shop-entry">26. Green Grocers <small>Ground Floor</small></div>
+      <div class="shop-entry">27. Smart Phones <small>Third Floor</small></div>
+      <div class="shop-entry">28. The Book Nook <small>Second Floor</small></div>
+      <div class="shop-entry">29. Cake Studio <small>First Floor</small></div>
+      <div class="shop-entry">30. Urban Styles <small>Ground Floor</small></div>
+      <div class="shop-entry">31. The Chocolate Factory <small>Third Floor</small></div>
+      <div class="shop-entry">32. Chocolate Corner <small>First Floor</small></div>
+      <div class="shop-entry">33. Movie Magic <small>Second Floor</small></div>
+      <div class="shop-entry">34. The Flower Shop <small>Ground Floor</small></div>
+      <div class="shop-entry">35. Denim District <small>Third Floor</small></div>
+      <div class="shop-entry">36. Royal Jewels <small>First Floor</small></div>
+      <div class="shop-entry">37. The Art Corner <small>Second Floor</small></div>
+      <div class="shop-entry">38. Quick Bites <small>Ground Floor</small></div>
+      <div class="shop-entry">39. Travel Store <small>Third Floor</small></div>
+      <div class="shop-entry">40. The Watch House <small>First Floor</small></div>
+      <div class="shop-entry">41. Trendy Bags <small>Second Floor</small></div>
+      <div class="shop-entry">42. Daily Fashion <small>Ground Floor</small></div>
+      <div class="shop-entry">43. The Stationery Shop <small>Third Floor</small></div>
+      <div class="shop-entry">44. Snack Station <small>First Floor</small></div>
+      <div class="shop-entry">45. Movie Snacks <small>Second Floor</small></div>
+
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:20px;margin-bottom:20px;margin-left:10px;margin-right:10px">
+    <p class="eyebrow">TEAM MALL EXPLORERS</p>
+
+    <p><strong>Chiru:</strong> There are 45 shops! Let's look through the list one by one.</p>
+
+    <p><strong>Mary:</strong> I have checked so many names, but I still haven't found it!</p>
+
+    <p><strong>Nag:</strong> This is taking too much time. There must be an easier way.</p>
+
+    <p><strong>Ram:</strong> I agree! Searching through all these names is difficult.</p>
+
+    <p><strong>Nisha:</strong> Don't worry, team. Let's think of a smarter way to find our shop.</p>
+
+    <p class="voice-status" role="status" aria-live="polite">
+      The conversation will play automatically.
+    </p>
+
+    <button class="primary-button" id="concept-next" type="button">
+      Find a smarter way →
+    </button>
+  </div>
+</section>
+
+
+    
+<section class="lesson-screen" data-screen="2" hidden>
+
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">STEP 3 · CONCEPT LEARNING</p>
+      <h1 tabindex="-1">Meet match and search!</h1>
+    </div>
+    <button class="back-button" data-back="1" type="button">
+      ← Directory
+    </button>
+  </div>
+
+  <div class="page3-intro panel">
+    <h2>Nisha has a clever trick!</h2>
+    <p>
+      Instead of checking every shop name manually, we can use
+      Python's regular expression functions to look for words.
+      Let's understand two useful functions!
+    </p>
+  </div>
+
+  <div class="animation-lessons">
+
+    <!-- MATCH ANIMATION -->
+    <article class="panel animation-card">
+      <div class="animation-card-heading">
+        <span class="animation-number">01</span>
+        <div>
+          <p class="eyebrow">CHECK THE BEGINNING</p>
+          <h2>match</h2>
+        </div>
+      </div>
+
+      <div class="animation-image">
+        <img
+          src="match-animation.gif"
+          alt="Animation showing re.match checking whether Shopping appears at the beginning of the text."
+        >
+      </div>
+
+      <div class="animation-explanation">
+        <h3>What is happening?</h3>
+        <p>
+          <code>match</code> checks whether the pattern
+          appears right at the <strong>beginning</strong> of the text.
+        </p>
+
+        <div class="code-example">
+          <code>text = "Shopping at Phoenix Mall is fun"</code>
+          <code>re.match(r"Shopping", text)</code>
+        </div>
+
+        <p class="example-result">
+          <span>✓</span>
+          Match found! Because "Shopping" is at the beginning.
+        </p>
+      </div>
+    </article>
+
+    <!-- SEARCH ANIMATION -->
+    <article class="panel animation-card">
+      <div class="animation-card-heading">
+        <span class="animation-number search-number">02</span>
+        <div>
+          <p class="eyebrow">LOOK THROUGH THE TEXT</p>
+          <h2>search</h2>
+        </div>
+      </div>
+
+      <div class="animation-image">
+        <img
+          src="search-animation.gif"
+          alt="Animation showing re.search looking for the word mall inside a sentence."
+        >
+      </div>
+
+      <div class="animation-explanation">
+        <h3>What is happening?</h3>
+        <p>
+          <code>search</code> looks throughout the text
+          to find the pattern. It does not have to be at the beginning.
+        </p>
+
+        <div class="code-example">
+          <code>text = "We went to the mall today"</code>
+          <code>re.search(r"mall", text)</code>
+        </div>
+
+        <p class="example-result">
+          <span>✓</span>
+          Match found! Because "mall" appears inside the sentence.
+        </p>
+      </div>
+    </article>
+
+  </div>
+
+  <div class="page3-takeaway panel">
+    <p class="eyebrow">LET'S REMEMBER!</p>
+    <div class="takeaway-row">
+      <div>
+        <strong>match</strong>
+        <p>Checks only at the beginning of the text.</p>
+      </div>
+      <div>
+        <strong>search</strong>
+        <p>Looks anywhere in the text for a match.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel friends-explanation">
+    <p class="eyebrow">TEAM MALL EXPLORERS</p>
+    <p><strong>Mary:</strong> Oh! So match checks the beginning of the sentence!</p>
+    <p><strong>Ram:</strong> And search can find a word even if it comes later!</p>
+    <p><strong>Nag:</strong> That's much easier than checking everything manually.</p>
+    <p><strong>Nisha:</strong> Exactly! Now let's use what we learned.</p>
+  </div>
+
+  <div class="stage-next-action">
+    <p>Ready to put your knowledge into practice?</p>
+    <button class="primary-button" id="solution-next" type="button">
+      Let's practise! →
+    </button>
+  </div>
+
+</section>
+
+  
+</section>
+
+    <section class="lesson-screen" data-screen="3" hidden>
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">STEP 4 · CODE BUILDER</p>
+      <h1 tabindex="-1">Build the code!</h1>
+    </div>
+    <button class="back-button" data-back="2" type="button">
+      ← Concept Learning
+    </button>
+  </div>
+
+  <div class="panel builder-intro">
+    <p class="eyebrow">RAM NEEDS YOUR HELP!</p>
+    <h2>Can you find the Chocolate shops?</h2>
+    <p>
+      The mall directory has many shops. Arrange the Python code blocks
+      in the correct order to find every shop whose name contains
+      the word <strong>Chocolate</strong>.
+    </p>
+    <div class="builder-hint">
+      <span>💡</span>
+      Drag each block into the numbered spaces below. You can also tap
+      a block and then tap a space.
+    </div>
+  </div>
+
+  <div class="code-builder-layout">
+    <section class="panel code-block-bank">
+      <div class="builder-section-heading">
+        <h2>Code blocks</h2>
+        <span>Drag these ↓</span>
+      </div>
+
+      <div id="code-blocks" class="code-blocks">
+        <div class="draggable-code" draggable="true" data-code="4" tabindex="0">
+          <span class="drag-handle">⠿</span>
+          <code>    print(shop)</code>
+        </div>
+
+        <div class="draggable-code" draggable="true" data-code="1" tabindex="0">
+          <span class="drag-handle">⠿</span>
+          <code>shops = ["Chocolate World", "The Chocolate Factory", "Chocolate Corner", "The Toy Store"]</code>
+        </div>
+
+        <div class="draggable-code" draggable="true" data-code="3" tabindex="0">
+          <span class="drag-handle">⠿</span>
+          <code>    if re.search(r"Chocolate", shop):</code>
+        </div>
+
+        <div class="draggable-code" draggable="true" data-code="0" tabindex="0">
+          <span class="drag-handle">⠿</span>
+          <code>import re</code>
+        </div>
+
+        <div class="draggable-code" draggable="true" data-code="2" tabindex="0">
+          <span class="drag-handle">⠿</span>
+          <code>for shop in shops:</code>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel code-drop-panel">
+      <div class="builder-section-heading">
+        <h2>Your Python program</h2>
+        <button class="text-button" id="reset-code-builder" type="button">
+          ↻ Reset
+        </button>
+      </div>
+
+      <p class="drop-instruction">
+        Place the blocks in the correct order:
+      </p>
+
+      <div id="code-drop-area" class="code-drop-area">
+        <div class="code-slot" data-slot="0">
+          <span class="slot-number">1</span>
+          <span class="slot-placeholder">Drop the first code block here</span>
+        </div>
+        <div class="code-slot" data-slot="1">
+          <span class="slot-number">2</span>
+          <span class="slot-placeholder">Drop the second code block here</span>
+        </div>
+        <div class="code-slot" data-slot="2">
+          <span class="slot-number">3</span>
+          <span class="slot-placeholder">Drop the third code block here</span>
+        </div>
+        <div class="code-slot" data-slot="3">
+          <span class="slot-number">4</span>
+          <span class="slot-placeholder">Drop the fourth code block here</span>
+        </div>
+        <div class="code-slot" data-slot="4">
+          <span class="slot-number">5</span>
+          <span class="slot-placeholder">Drop the fifth code block here</span>
+        </div>
+      </div>
+
+      <p id="builder-feedback" class="feedback" role="status" aria-live="polite">
+        Your code blocks are waiting to be arranged!
+      </p>
+
+      <button class="primary-button run-builder-button" id="check-built-code" type="button">
+        Run Code →
+      </button>
+
+      <div class="builder-output" id="builder-output" hidden>
+        <h3>Program output</h3>
+        <pre id="builder-output-text"></pre>
+      </div>
+    </section>
+  </div>
+
+  <div class="panel friends-explanation">
+    <p class="eyebrow">TEAM MALL EXPLORERS</p>
+    <p><strong>Ram:</strong> I think I can build this program!</p>
+    <p><strong>Nisha:</strong> Remember, first we import Regex, then prepare the shop list and search through it.</p>
+    <p><strong>Mary:</strong> Let's see whether we can find all the Chocolate shops!</p>
+  </div>
+
+  <div class="stage-next-action">
+    <p id="code-complete" role="status">Finish the puzzle to complete this challenge.</p>
+  </div>
+  <a class="back-home" href="./index.html" aria-label="Back to chapter selection">
+    <span class="back-home-icon" aria-hidden="true">🏠</span><span>Home</span>
+  </a>
+</section>
+    <footer class="page-footer"><span class="footer-mark">M</span><p id="footer-message">Team Mall Explorers discover the word game.</p><span class="milestone" id="milestone">STEP 1 OF 4</span></footer>
+  </main>
+
+  <script>
+    const screens = [...document.querySelectorAll("[data-screen]")];
+    const progress = [...document.querySelectorAll("[data-progress]")];
+    function showStage(index) {
+      screens.forEach((screen, i) => screen.hidden = i !== index);
+      progress.forEach((step, i) => {
+        step.classList.toggle("active", i === index);
+        step.classList.toggle("complete", i < index);
+      });
+      document.getElementById("milestone").textContent = `STEP ${index + 1} OF 4`;
+      document.querySelector(`[data-screen="${index}"] h1`)?.focus();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      playStageDialogue(index);
+    }
+    document.getElementById("story-next").onclick = () => showStage(1);
+    document.querySelectorAll("[data-back]").forEach(button => button.onclick = () => showStage(Number(button.dataset.back)));
+    document.getElementById("concept-next").onclick = () => showStage(2);
+    document.getElementById("solution-next").onclick = () => showStage(3);
+    const speakerGenders = {
+      "Game Host": "male",
+      Chiru: "male",
+      Mary: "female",
+      Nag: "male",
+      Nisha: "female",
+    };
+    const genderVoiceNames = {
+      male: /\b(david|mark|daniel|james|george|fred|guy|ryan|male|man)\b/i,
+      female: /\b(zira|jenny|aria|samantha|karen|susan|hazel|libby|sonia|female|woman)\b/i,
+    };
+    let speechRunId = 0;
+    let activeSpeechCard = null;
+    function stopDialogueSpeech() {
+      speechRunId++;
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+      if (activeSpeechCard) {
+        activeSpeechCard.querySelector(".voice-status").textContent = "Conversation stopped.";
+        activeSpeechCard = null;
+      }
+    }
+    function getSpeakerVoice(gender) {
+      const voices = window.speechSynthesis.getVoices();
+      const englishVoices = voices.filter(voice => voice.lang.toLowerCase().startsWith("en"));
+      const matcher = genderVoiceNames[gender];
+      if (!matcher) return englishVoices.find(voice => voice.default) || englishVoices[0] || voices[0];
+      return englishVoices.find(voice => matcher.test(voice.name))
+        || voices.find(voice => matcher.test(voice.name))
+        || englishVoices.find(voice => voice.default)
+        || englishVoices[0]
+        || voices[0];
+    }
+    function playStageDialogue(index) {
+      stopDialogueSpeech();
+      const card = document.querySelector(`[data-screen="${index}"] .dialogue-card`);
+      if (!card) return;
+      const lines = [...card.querySelectorAll("p")].filter(line => line.querySelector("strong"));
+      if (!lines.length) return;
+      const status = card.querySelector(".voice-status");
+      if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) {
+        status.textContent = "Voice playback is not supported in this browser.";
+        return;
+      }
+      const runId = speechRunId;
+      activeSpeechCard = card;
+      status.textContent = "The conversation is starting...";
+      let remaining = lines.length;
+      let playbackFailed = false;
+      lines.forEach(line => {
+        const speakerLabel = line.querySelector("strong");
+        const speaker = speakerLabel.textContent.replace(/:$/, "").trim();
+        const gender = speakerGenders[speaker];
+        const voice = getSpeakerVoice(gender);
+        const utterance = new SpeechSynthesisUtterance(line.textContent.slice(speakerLabel.textContent.length).trim());
+        if (voice) {
+          utterance.voice = voice;
+          utterance.lang = voice.lang;
+        }
+        if (gender && (!voice || !genderVoiceNames[gender].test(voice.name))) {
+          utterance.pitch = gender === "female" ? 1.18 : 0.88;
+        }
+        utterance.onstart = () => {
+          if (speechRunId === runId) status.textContent = `${speaker} is speaking.`;
+        };
+        utterance.onend = () => {
+          if (speechRunId !== runId) return;
+          remaining--;
+          if (remaining === 0) {
+            activeSpeechCard = null;
+            status.textContent = playbackFailed ? "Some dialogue could not be played." : "Conversation finished.";
+          }
+        };
+        utterance.onerror = event => {
+          if (speechRunId !== runId) return;
+          playbackFailed = true;
+          remaining--;
+          status.textContent = `Voice playback error: ${event.error}.`;
+          if (remaining === 0) activeSpeechCard = null;
+        };
+        window.speechSynthesis.speak(utterance);
+      });
+    }
+    const codeBank = document.getElementById("code-blocks");
+    const slots = [...document.querySelectorAll(".code-slot")];
+    const builderFeedback = document.getElementById("builder-feedback");
+    const builderOutput = document.getElementById("builder-output");
+    const builderOutputText = document.getElementById("builder-output-text");
+    const codeComplete = document.getElementById("code-complete");
+    let selectedBlock = null;
+    let draggedBlock = null;
+
+    function getBlock(codeId) {
+      return codeBank.querySelector(`[data-code="${codeId}"]`) || document.querySelector(`.code-slot [data-code="${codeId}"]`);
+    }
+    function placeBlock(block, slot) {
+      if (!block || !slot) return;
+      const previous = slot.querySelector(".draggable-code");
+      if (previous) codeBank.append(previous);
+      slot.replaceChildren();
+      slot.append(block);
+      slot.classList.add("filled");
+      slot.setAttribute("aria-label", `Position ${Number(slot.dataset.slot) + 1}: ${block.innerText.trim()}`);
+      selectedBlock = null;
+      document.querySelectorAll(".draggable-code").forEach(item => item.classList.remove("selected"));
+      updateBuilder();
+    }
+    function updateBuilder() {
+      const filled = slots.filter(slot => slot.querySelector(".draggable-code")).length;
+      builderOutput.hidden = true;
+      if (filled < slots.length) {
+        builderFeedback.textContent = `${filled} of ${slots.length} blocks placed. Keep going!`;
+        builderFeedback.className = "feedback";
+      } else {
+        builderFeedback.textContent = "All blocks placed. Run your program to check the order.";
+        builderFeedback.className = "feedback";
+      }
+    }
+    codeBank.addEventListener("dragstart", event => {
+      draggedBlock = event.target.closest(".draggable-code");
+      if (draggedBlock) event.dataTransfer.setData("text/plain", draggedBlock.dataset.code);
+    });
+    codeBank.addEventListener("click", event => {
+      const block = event.target.closest(".draggable-code");
+      if (!block) return;
+      document.querySelectorAll(".draggable-code").forEach(item => item.classList.remove("selected"));
+      selectedBlock = block;
+      block.classList.add("selected");
+      builderFeedback.textContent = "Now tap a numbered space to place this block.";
+    });
+    codeBank.addEventListener("keydown", event => {
+      if ((event.key === "Enter" || event.key === " ") && event.target.closest(".draggable-code")) {
+        event.preventDefault();
+        event.target.closest(".draggable-code").click();
+      }
+    });
+    slots.forEach(slot => {
+      slot.addEventListener("dragover", event => { event.preventDefault(); slot.classList.add("drop-ready"); });
+      slot.addEventListener("dragleave", () => slot.classList.remove("drop-ready"));
+      slot.addEventListener("drop", event => {
+        event.preventDefault();
+        slot.classList.remove("drop-ready");
+        const block = draggedBlock || getBlock(event.dataTransfer.getData("text/plain"));
+        placeBlock(block, slot);
+        draggedBlock = null;
+      });
+      slot.addEventListener("click", () => {
+        if (selectedBlock) placeBlock(selectedBlock, slot);
+        else if (slot.querySelector(".draggable-code")) {
+          codeBank.append(slot.querySelector(".draggable-code"));
+          slot.classList.remove("filled");
+          slot.innerHTML = `<span class="slot-number">${Number(slot.dataset.slot) + 1}</span><span class="slot-placeholder">Drop a code block here</span>`;
+          updateBuilder();
+        }
+      });
+    });
+    document.getElementById("reset-code-builder").onclick = () => {
+      [...document.querySelectorAll(".code-slot .draggable-code")].forEach(block => codeBank.append(block));
+      slots.forEach((slot, index) => {
+        slot.classList.remove("filled", "drop-ready");
+        slot.innerHTML = `<span class="slot-number">${index + 1}</span><span class="slot-placeholder">Drop a code block here</span>`;
+      });
+      builderOutput.hidden = true;
+      codeComplete.textContent = "Finish the puzzle to complete this challenge.";
+      builderFeedback.textContent = "Your code blocks are waiting to be arranged!";
+      builderFeedback.className = "feedback";
+    };
+    document.getElementById("check-built-code").onclick = () => {
+      const order = slots.map(slot => slot.querySelector(".draggable-code")?.dataset.code);
+      if (order.some(code => code === undefined)) {
+        builderFeedback.textContent = "Place all five code blocks before running the program.";
+        builderFeedback.className = "feedback error";
+        return;
+      }
+      builderOutput.hidden = false;
+      if (order.join(",") === "0,1,2,3,4") {
+        builderOutputText.textContent = "Chocolate World\nThe Chocolate Factory\nChocolate Corner";
+        builderFeedback.textContent = "Great work! Your code is in the right order and found all three shops.";
+        builderFeedback.className = "feedback success";
+        codeComplete.textContent = "Challenge complete! You found the Chocolate shops.";
+      } else {
+        builderOutputText.textContent = "The code did not run in the right order yet.";
+        builderFeedback.textContent = "Not quite. Think about what the program needs first, then try again.";
+        builderFeedback.className = "feedback error";
+        codeComplete.textContent = "Keep arranging the blocks, then run the program again.";
+      }
+    };
+    playStageDialogue(0);
+    updateBuilder();
+  </script>
+</body>
+</html>
