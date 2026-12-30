@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meera’s Royal Ledger</title>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<style>
+:root{--ink:#2d211d;--bg:#fbf8f3;--card:#fffdf9;--accent:#c9521f;--line:#eadfd2;--soft:#fdf0e2;--muted:#75655c}
+body{margin:0;font:16px/1.65 "Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+main{max-width:1100px;margin:auto;padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+header,nav{grid-column:1/-1}header{color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:12px}h1{color:var(--accent);margin:0;font-size:26px}
+h2{margin:0 0 8px;font-size:28px;line-height:1.25}h3{margin:18px 0 4px;font-size:17px}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;min-width:0;box-shadow:0 6px 20px #5a30100d}
+.shop{text-align:center;padding:12px}.shop div{overflow-x:auto}
+.kicker{color:var(--accent);font-weight:700;font-size:13px}.lead{color:var(--muted);font-size:17px}
+.quote{border-left:4px solid var(--accent);background:var(--soft);padding:10px 14px;border-radius:0 10px 10px 0;font-style:italic}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.facts div{border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center}.facts b{display:block;font-size:18px}
+.tip{border:1px dashed var(--accent);border-radius:10px;padding:8px 12px}
+pre{background:var(--ink);color:#fdf3e7;padding:14px;border-radius:10px;white-space:pre-wrap;font-size:14px}
+button,select{font:inherit;padding:9px 16px;border-radius:10px;border:1px solid var(--accent);background:var(--card);color:var(--ink)}
+button{cursor:pointer;background:var(--accent);color:#fff}
+nav button{background:var(--card);color:var(--muted);border-color:var(--line);border-radius:20px;margin:2px;padding:4px 12px}
+nav button[aria-current]{background:var(--accent);color:#fff}
+#say{background:var(--soft);border-radius:14px;padding:12px;font-weight:600}
+@media(max-width:700px){main{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.msg{background:var(--soft);border-radius:14px 14px 14px 4px;padding:9px 13px;margin:8px 40px 8px 0;animation:in .4s both}
+.msg.me{background:var(--card);border:1px solid var(--line);margin:8px 0 8px 40px}.tip{margin:10px 0}#say{display:none}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.turn{font-weight:700;color:var(--accent)}#icon{display:none}
+textarea{box-sizing:border-box;width:100%;font:14px/1.5 Consolas,monospace;background:var(--ink);color:#fdf3e7;border-radius:10px;padding:12px}
+nav button:disabled{opacity:.45;cursor:not-allowed}
+</style></head><body><main>
+<header><h1>Meera’s Royal Ledger</h1>Craft and spice orders from Jaipur. Learn JSON and CSV.</header>
+<nav id="nav"></nav>
+<section class="shop"><div id="art"></div><p id="say"></p><div id="icon"></div></section>
+<section id="page" aria-live="polite"></section>
+</main><script src="scene.js"></script><script src="lesson.js"></script></body></html>
