@@ -1,0 +1,1 @@
+{"type":"module","scripts":{"serve":"python -m http.server 5500"}}
